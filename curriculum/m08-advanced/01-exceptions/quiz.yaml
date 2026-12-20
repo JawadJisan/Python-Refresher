@@ -1,0 +1,46 @@
+questions:
+  - type: mcq
+    q: Why is a bare `except:` a problem?
+    choices: ["It's slow", "It catches everything, including typos and Ctrl+C, hiding real bugs", "It's a SyntaxError", "It only catches ValueError"]
+    answer: 1
+    explain: Catch the specific exceptions you expect.
+  - type: output
+    q: What does this print?
+    code: |
+      try:
+          x = int("5")
+      except ValueError:
+          print("bad")
+      else:
+          print("ok", x)
+      finally:
+          print("done")
+    answer: "ok 5\ndone"
+    explain: else runs when no exception happened; finally always runs.
+  - type: output
+    q: What does this print?
+    code: |
+      def f():
+          try:
+              return "try"
+          finally:
+              print("cleanup")
+
+      print(f())
+    answer: "cleanup\ntry"
+    explain: finally runs before the function actually returns.
+  - type: mcq
+    q: How do you define your own exception type?
+    choices: ["class MyError(Exception): pass", "class MyError(BaseException)", "def MyError(): raise", "exception MyError"]
+    answer: 0
+    explain: Subclass Exception (or your app's base error).
+  - type: mcq
+    q: What does `raise ConfigError("bad") from err` add?
+    choices: ["Nothing", "It records err as the cause, shown in the traceback", "It suppresses err", "It retries"]
+    answer: 1
+    explain: The original error is kept on __cause__.
+  - type: mcq
+    q: "With `class InsufficientFunds(BankError)`, which handler catches it?"
+    choices: ["except BankError", "except InsufficientFunds", "except Exception", "All of these"]
+    answer: 3
+    explain: except matches the class and all its parents.

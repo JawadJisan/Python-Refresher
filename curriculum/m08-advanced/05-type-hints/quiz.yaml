@@ -1,0 +1,26 @@
+questions:
+  - type: mcq
+    q: "What happens at runtime when you call `def f(x: int)` as `f(\"hi\")`?"
+    choices: ["TypeError", "It runs: hints aren't enforced by Python", "The string is converted to int", "SyntaxError"]
+    answer: 1
+    explain: Type checkers, editors and libraries use hints; the interpreter ignores them.
+  - type: mcq
+    q: "What's the modern way to write \"a list of strings or None\"?"
+    choices: ["List[str] or None", "list[str] | None", "Optional(list, str)", "[str]?"]
+    answer: 1
+    explain: Built-in generics plus the | union.
+  - type: mcq
+    q: "Which describes the shape of a JSON dict like {\"name\": str, \"age\": int}?"
+    choices: ["dict[str, Any]", "TypedDict", "NamedTuple", "Literal"]
+    answer: 1
+    explain: TypedDict is the closest thing to a TS interface for dicts.
+  - type: mcq
+    q: How does FastAPI know a path parameter must be an int?
+    choices: ["Magic", "It reads the function's type hints at runtime", "From a config file", "It guesses"]
+    answer: 1
+    explain: Hints are data that frameworks can inspect.
+  - type: mcq
+    q: "What does `Literal[\"GET\", \"POST\"]` mean?"
+    choices: ["Any string", "Only the exact values GET or POST", "A list of two strings", "A tuple"]
+    answer: 1
+    explain: It's like a string-union type in TS.

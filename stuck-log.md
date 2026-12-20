@@ -313,3 +313,35 @@ class Shop:
 - **Problem:** `Laptop("Dell", 16)` raised `TypeError: Laptop() takes no arguments`.
 - **Cause:** The constructor was spelled `__int__`, so Python treated it as an ordinary method and used the default `__init__`.
 - **Fix:** Spell it `__init__`. Watch for one-underscore and missing-letter variants (`_init_`, `__intit__`).
+
+### A bare `except:` hides unrelated bugs
+- **Module:** m08-advanced
+- **Tags:** exceptions, debugging
+- **Source:** basics__exception.py
+- **Problem:** The program printed "error happent" for a typo (`NameError`), not just for division by zero, and the real bug went unnoticed.
+- **Cause:** A bare `except:` catches **every** exception, including NameError, TypeError and even Ctrl+C.
+- **Fix:** Catch what you expect, `except ZeroDivisionError:`, and let everything else crash with a traceback.
+
+### A decorator without `functools.wraps` renames the function
+- **Module:** m08-advanced
+- **Tags:** decorators, functools
+- **Source:** classic
+- **Problem:** Logs and FastAPI route names showed `wrapper` instead of the real function name, and the docstring disappeared.
+- **Cause:** The decorator returned its inner `wrapper` function, which has its own `__name__` and `__doc__`.
+- **Fix:** Decorate the inner function with `@functools.wraps(func)`.
+
+### A generator can only be used once
+- **Module:** m08-advanced
+- **Tags:** generators, iterators
+- **Source:** classic
+- **Problem:** The second loop over the results printed nothing, and there was no error.
+- **Cause:** Generators (and `zip`, `map`, `filter`, file objects) are iterators. Once they reach the end, they stay exhausted.
+- **Fix:** Call the generator function again for a fresh iterator, or store `list(gen)` if you need the values twice.
+
+### Type hints don't validate anything at runtime
+- **Module:** m08-advanced
+- **Tags:** type hints, validation
+- **Source:** classic
+- **Problem:** `def f(age: int)` happily accepted `"thirty"`, and the bug surfaced far away.
+- **Cause:** Python ignores annotations when running code. Only tools (mypy, pyright, editors) and libraries that read them (Pydantic, FastAPI) act on them.
+- **Fix:** Run a type checker in CI, and validate external input with Pydantic (M12) or explicit checks.

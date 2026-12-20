@@ -1,0 +1,36 @@
+questions:
+  - type: mcq
+    q: "What is `@timer` above `def slow(): ...` equivalent to?"
+    choices: ["slow = timer()", "slow = timer(slow)", "timer = slow(timer)", "slow.timer()"]
+    answer: 1
+    explain: The decorator receives the function and its return value replaces it.
+  - type: mcq
+    q: Why use functools.wraps inside a decorator?
+    choices: ["Speed", "To keep the original function's __name__ and __doc__", "It's required syntax", "To cache results"]
+    answer: 1
+    explain: Without it, the function is reported as "wrapper".
+  - type: output
+    q: What does this print?
+    code: |
+      def twice(func):
+          def wrapper(*args):
+              return func(*args) * 2
+          return wrapper
+
+      @twice
+      def three():
+          return 3
+
+      print(three())
+    answer: "6"
+    explain: The wrapper calls the original and doubles its result.
+  - type: mcq
+    q: "Why does `@retry(times=3)` need an extra layer of functions?"
+    choices: ["It doesn't", "retry(3) is called first and must return the real decorator", "For speed", "Because of **kwargs"]
+    answer: 1
+    explain: That's a decorator factory, with three levels in total.
+  - type: mcq
+    q: "In which order do stacked decorators apply? `@a` / `@b` / `def f`"
+    choices: ["a(b(f))", "b(a(f))", "Both at once", "Only a"]
+    answer: 0
+    explain: The one closest to the function wraps first.

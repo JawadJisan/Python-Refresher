@@ -1,0 +1,34 @@
+questions:
+  - type: mcq
+    q: What does calling a generator function return?
+    choices: ["The first yielded value", "A generator object; the body hasn't run yet", "A list", "None"]
+    answer: 1
+    explain: The body runs on each next() until the next yield.
+  - type: output
+    q: What does this print?
+    code: |
+      def gen():
+          yield 1
+          yield 2
+
+      g = gen()
+      print(list(g), list(g))
+    answer: "[1, 2] []"
+    explain: Generators can be consumed only once.
+  - type: output
+    q: What does this print?
+    code: |
+      import itertools
+      print(list(itertools.islice(itertools.count(10), 3)))
+    answer: "[10, 11, 12]"
+    explain: islice takes the first n items, even from an infinite iterator.
+  - type: mcq
+    q: Why read a large file with a generator rather than building a list?
+    choices: ["Generators are always faster", "Constant memory: only one line is in memory at a time", "Lists can't hold strings", "It's required"]
+    answer: 1
+    explain: Laziness keeps memory flat however big the input is.
+  - type: mcq
+    q: What does `yield from pages` do?
+    choices: ["Returns pages", "Yields each item of pages in turn", "Copies pages", "Raises StopIteration"]
+    answer: 1
+    explain: It delegates to another iterable.

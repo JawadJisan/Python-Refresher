@@ -1,0 +1,33 @@
+questions:
+  - type: mcq
+    q: What does `with open(path) as f:` guarantee?
+    choices: ["The file exists", "The file is closed when the block ends, even after an exception", "The file is read entirely", "Nothing"]
+    answer: 1
+    explain: __exit__ always runs.
+  - type: mcq
+    q: "In a @contextmanager function, where does the with-block's code run?"
+    choices: ["Before the function", "At the yield", "After return", "In a thread"]
+    answer: 1
+    explain: Setup comes before yield and cleanup after it, ideally in finally.
+  - type: mcq
+    q: What happens if __exit__ returns True?
+    choices: ["The block repeats", "The exception (if any) is suppressed", "The program exits", "Nothing special"]
+    answer: 1
+    explain: Return False (or None) to let errors propagate.
+  - type: output
+    q: What does this print?
+    code: |
+      from contextlib import suppress
+
+      with suppress(ZeroDivisionError):
+          print("a")
+          1 / 0
+          print("b")
+      print("c")
+    answer: "a\nc"
+    explain: The rest of the block is skipped and the error is swallowed.
+  - type: mcq
+    q: Which test helper you've already used is a context manager?
+    choices: ["assert", "pytest.raises", "monkeypatch.setattr", "capsys.readouterr"]
+    answer: 1
+    explain: "`with pytest.raises(ValueError):` checks the block raises."
