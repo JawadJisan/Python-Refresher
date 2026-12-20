@@ -1,0 +1,123 @@
+# Stuck log
+
+My running list of Python problems I got stuck on. The playground's **Common pitfalls** page is built
+from this file, so keep the format:
+
+```
+### Short title of the problem
+- **Module:** m07-oop
+- **Tags:** classes, mutability
+- **Source:** where I hit it (file path, project, or "classic")
+- **Problem:** what I saw
+- **Cause:** why it happened
+- **Fix:** what to do instead
+
+Optional code blocks / extra notes go here, until the next ### heading.
+```
+
+The first entries were collected from my original practice code during the reorganization.
+
+---
+
+### A class-level list is shared by every object
+- **Module:** m07-oop
+- **Tags:** classes, mutability, class-variables
+- **Source:** curriculum/m07-oop/originals/classobj__shop.py
+- **Problem:** `jisan.cart` already contained Jawad's "T Shart" and "Shorts" before Jisan added anything.
+- **Cause:** `cart = []` was written in the class body, so there is **one** list attached to the class and every instance's `self.cart.append(...)` mutates that same list. In JS terms it behaves like putting the array on the prototype.
+- **Fix:** Create mutable state per object inside `__init__`: `self.cart = []`. For dataclasses use `field(default_factory=list)`.
+
+```python
+class Shop:
+    def __init__(self, buyer):
+        self.buyer = buyer
+        self.cart = []   # each shopper gets their own list
+```
+
+### A typo in a private attribute name crashes later, not where you typed it
+- **Module:** m07-oop
+- **Tags:** classes, encapsulation, attributeerror
+- **Source:** curriculum/m07-oop/originals/oop__encapsulation.py
+- **Problem:** `deposit()` raised `AttributeError: 'Bank' object has no attribute '_Bank____balance'`.
+- **Cause:** I wrote `self.____balance` (four underscores) instead of `self.__balance`. Python doesn't declare attributes up front, so the typo only explodes when the line runs. Double-underscore names are also *name-mangled* to `_Bank__balance`, which makes the error message confusing.
+- **Fix:** Use a single underscore (`self._balance`) for "internal" state plus `@property` for read access; let Ruff/your editor flag unknown attributes; cover every method with at least one test.
+
+### Naming a variable `list`, `sum`, `str` or `input` breaks the built-in
+- **Module:** m04-collections
+- **Tags:** naming, builtins, shadowing
+- **Source:** curriculum/m04-collections/originals/basics__list.py, curriculum/m02-control-flow/originals/basics__forLoop.py
+- **Problem:** After `list = [10, 15, 20]`, calling `list("abc")` fails with `TypeError: 'list' object is not callable`. Same for `sum = 0` then `sum([1, 2])`.
+- **Cause:** Built-ins are just names in the outermost (B) scope of LEGB. Assigning the same name in your module hides them.
+- **Fix:** Use descriptive names: `numbers`, `total`, `text`. Ruff rule `A001` (flake8-builtins) can catch this.
+
+### A file named `string.py` (or `random.py`, `json.py`) hijacks the standard library
+- **Module:** m06-modules
+- **Tags:** imports, modules, shadowing
+- **Source:** curriculum/m03-strings/originals/mosh__string.py (was fromMosh/string.py)
+- **Problem:** `import random` in another file gives `AttributeError: module 'random' has no attribute 'randint'`.
+- **Cause:** Python searches the script's own folder first, so your `random.py` is imported instead of the real module.
+- **Fix:** Never name your files after stdlib or installed packages. Rename, then delete the stale `__pycache__/`.
+
+### `from module import *` makes names collide silently
+- **Module:** m06-modules
+- **Tags:** imports, namespaces, datetime
+- **Source:** curriculum/m06-modules/originals/basics__builtInModules.py
+- **Problem:** `from math import *`, `from random import *`, `from datetime import *` all dumped names into one namespace; `print(datetime.day)` printed `<attribute 'day' of 'datetime.date' objects>` instead of today's day.
+- **Cause:** `*` imports overwrite each other with no warning, and `datetime.day` is an attribute on the *class*; you need an instance like `datetime.now().day`.
+- **Fix:** `import math`, `import random`, `from datetime import datetime` and use qualified names: `math.ceil`, `random.randint`, `datetime.now().day`.
+
+### Stray text in a `.py` file means nothing runs at all
+- **Module:** m00-setup
+- **Tags:** syntax, tracebacks
+- **Source:** curriculum/m06-modules/originals/basics__autoType.py
+- **Problem:** The script did nothing and showed `SyntaxError: invalid syntax` pointing at the last line `hello world`.
+- **Cause:** Python parses the whole file before running line 1. One invalid line (here, typed output pasted into the file) stops everything; JS behaves the same way.
+- **Fix:** Read the traceback's last line and the `^` marker first. Keep notes in `#` comments.
+
+### `"a"` mode appends without a newline; `"w"` mode wipes the file
+- **Module:** m09-files-time
+- **Tags:** files, io
+- **Source:** curriculum/m09-files-time/originals/basics__file.py + message.txt
+- **Problem:** `message.txt` ended up as `I lover youI lover you` on one line.
+- **Cause:** `write()` writes exactly the string you give it, with no automatic `\n`. `"w"` truncates first; `"a"` appends to the end.
+- **Fix:** Write `"text\n"` explicitly (or use `print(..., file=f)`), and choose the mode on purpose.
+
+### Relative file paths depend on where you run Python from
+- **Module:** m09-files-time
+- **Tags:** files, pathlib, cwd
+- **Source:** curriculum/m09-files-time/originals/basics__file.py
+- **Problem:** `open("message.txt")` worked when running from `basics/` but raised `FileNotFoundError` when VS Code ran it from the repo root.
+- **Cause:** Relative paths are resolved against the **current working directory**, not the script's folder.
+- **Fix:** Build paths from the script location: `Path(__file__).parent / "message.txt"`.
+
+### A bare `except:` hides the real bug
+- **Module:** m08-advanced
+- **Tags:** exceptions, debugging
+- **Source:** curriculum/m08-advanced/originals/basics__exception.py
+- **Problem:** "error happent" was printed, but I didn't know *which* error. Typos (`NameError`) and even Ctrl+C get swallowed the same way.
+- **Cause:** `except:` catches everything, including `KeyboardInterrupt` and `SystemExit`.
+- **Fix:** Catch the specific error and keep the message: `except ZeroDivisionError as e: print(f"Can't divide: {e}")`.
+
+### `is` is not `==`, and `if x is True` is usually wrong
+- **Module:** m02-control-flow
+- **Tags:** operators, truthiness, identity
+- **Source:** curriculum/m02-control-flow/originals/basics__operators.py
+- **Problem:** `if value is True:` skipped values like `1` or a non-empty list that I expected to count as true.
+- **Cause:** `is` checks *identity* (same object), like JS `Object.is`; `==` checks equality. Truthiness is a third thing: `if value:`.
+- **Fix:** Use `if value:` / `if not value:` for truthiness, `==` for equality, and keep `is` for `None` (`if x is None`).
+
+### `__repr__` that prints instead of returning
+- **Module:** m07-oop
+- **Tags:** classes, magic-methods
+- **Source:** curriculum/m07-oop/originals/classobj__school.py
+- **Problem:** `print(phitron)` printed the whole school and then the odd line "All Done for now".
+- **Cause:** `__repr__` must **return** a string; Python prints that return value. Printing inside it is a side effect.
+- **Fix:** Build the text and return it, e.g. `return "\n".join([...])`. Use `__str__` for user-facing text, `__repr__` for debugging.
+
+### `input()` always returns a string
+- **Module:** m01-basics
+- **Tags:** input, type-casting
+- **Source:** classic (see curriculum/m01-basics/originals/mosh__typeConversion.py for the right way)
+- **Problem:** `age = input("Age: "); print(age + 1)` raises `TypeError: can only concatenate str (not "int") to str`.
+- **Cause:** Unlike JS, Python never coerces `"20" + 1` automatically.
+- **Fix:** Convert explicitly: `age = int(input("Age: "))`, and handle `ValueError` for bad input.

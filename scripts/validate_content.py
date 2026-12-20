@@ -1,0 +1,162 @@
+"""Check that every lesson and project in curriculum/ has all its required parts.
+
+Run:  uv run python scripts/validate_content.py
+Exit code 1 (with a list of problems) if anything is missing.
+
+Lesson contract (curriculum/mNN-slug/NN-lesson-slug/):
+  lesson.md      frontmatter: title, summary, runtime (browser|local), optional packages
+                 sections: ## The idea, ## JS → Python, ## Examples, ## Common mistakes, ## Teach it
+  examples/      at least one .py file
+  exercises/     3-5 exNN_*.py starters, each with solutions/<same>.py and tests/test_<same>.py
+  quiz.yaml      5-10 questions (types: mcq, output, short)
+
+Project contract (curriculum/mNN-slug/projects/<slug>/):
+  SPEC.md (frontmatter: title, summary, runtime), GUIDE.md, starter/, solution/, tests/
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+CURRICULUM = ROOT / "curriculum"
+
+LESSON_SECTIONS = ["The idea", "JS → Python", "Examples", "Common mistakes", "Teach it"]
+QUIZ_TYPES = {"mcq", "output", "short"}
+RUNTIMES = {"browser", "local"}
+
+problems: list[str] = []
+
+
+def problem(path: Path, msg: str) -> None:
+    problems.append(f"{path.relative_to(ROOT).as_posix()}: {msg}")
+
+
+def frontmatter(path: Path) -> tuple[dict, str]:
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        problem(path, "missing YAML frontmatter")
+        return {}, text
+    return yaml.safe_load(m.group(1)) or {}, m.group(2)
+
+
+def check_meta(path: Path, meta: dict) -> None:
+    for key in ("title", "summary", "runtime"):
+        if not meta.get(key):
+            problem(path, f"frontmatter missing '{key}'")
+    if meta.get("runtime") and meta["runtime"] not in RUNTIMES:
+        problem(path, f"runtime must be one of {sorted(RUNTIMES)}")
+
+
+def check_quiz(path: Path) -> None:
+    if not path.exists():
+        problem(path, "missing")
+        return
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    qs = data.get("questions") or []
+    if not 5 <= len(qs) <= 10:
+        problem(path, f"needs 5-10 questions, has {len(qs)}")
+    for i, q in enumerate(qs, 1):
+        t = q.get("type")
+        if t not in QUIZ_TYPES:
+            problem(path, f"Q{i}: type must be one of {sorted(QUIZ_TYPES)}")
+            continue
+        if not q.get("q") or "answer" not in q or not q.get("explain"):
+            problem(path, f"Q{i}: needs q, answer and explain")
+        if t == "mcq":
+            choices = q.get("choices") or []
+            if len(choices) < 2 or not isinstance(q.get("answer"), int):
+                problem(path, f"Q{i}: mcq needs choices and an integer answer index")
+            elif not 0 <= q["answer"] < len(choices):
+                problem(path, f"Q{i}: answer index out of range")
+        if t == "output" and not q.get("code"):
+            problem(path, f"Q{i}: output question needs code")
+
+
+def check_lesson(lesson: Path) -> None:
+    md = lesson / "lesson.md"
+    if not md.exists():
+        problem(lesson, "missing lesson.md")
+        return
+    meta, body = frontmatter(md)
+    check_meta(md, meta)
+    headings = re.findall(r"^## (.+?)\s*$", body, re.M)
+    for section in LESSON_SECTIONS:
+        if section not in headings:
+            problem(md, f"missing section '## {section}'")
+
+    for ref in re.findall(r"file=(\S+?)(?:\s|`)", body):
+        if not (lesson / ref).exists():
+            problem(md, f"embeds missing file {ref}")
+
+    examples = list((lesson / "examples").glob("*.py"))
+    if not examples:
+        problem(lesson, "needs at least one examples/*.py")
+
+    starters = sorted((lesson / "exercises").glob("ex*.py"))
+    if not 3 <= len(starters) <= 5:
+        problem(lesson, f"needs 3-5 exercises, has {len(starters)}")
+    for starter in starters:
+        name = starter.stem
+        if not (lesson / "solutions" / f"{name}.py").exists():
+            problem(starter, "no matching solution")
+        if not (lesson / "tests" / f"test_{name}.py").exists():
+            problem(starter, "no matching test")
+        text = starter.read_text(encoding="utf-8")
+        if not text.lstrip().startswith('"""'):
+            problem(starter, "must start with a docstring (it is the exercise prompt)")
+
+    check_quiz(lesson / "quiz.yaml")
+
+
+def check_project(project: Path) -> None:
+    spec = project / "SPEC.md"
+    if spec.exists():
+        meta, _ = frontmatter(spec)
+        check_meta(spec, meta)
+    else:
+        problem(project, "missing SPEC.md")
+    if not (project / "GUIDE.md").exists():
+        problem(project, "missing GUIDE.md")
+    for d in ("starter", "solution", "tests"):
+        if not (project / d).is_dir() or not any((project / d).iterdir()):
+            problem(project, f"missing or empty {d}/")
+
+
+def main() -> int:
+    modules = sorted(p for p in CURRICULUM.iterdir() if p.is_dir())
+    lessons = projects = 0
+    for module in modules:
+        meta_file = module / "module.yaml"
+        if not meta_file.exists():
+            # Modules that only hold originals so far are allowed while the course is built.
+            if any(p.name != "originals" for p in module.iterdir()):
+                problem(module, "missing module.yaml")
+            continue
+        meta = yaml.safe_load(meta_file.read_text(encoding="utf-8")) or {}
+        for key in ("title", "summary"):
+            if not meta.get(key):
+                problem(meta_file, f"missing '{key}'")
+        for lesson in sorted(p for p in module.iterdir() if re.match(r"\d\d-", p.name)):
+            check_lesson(lesson)
+            lessons += 1
+        for project in sorted((module / "projects").glob("*/")):
+            check_project(project)
+            projects += 1
+
+    if problems:
+        print(f"{len(problems)} problem(s):")
+        for p in problems:
+            print(f"  - {p}")
+        return 1
+    print(f"OK: {lessons} lessons, {projects} projects checked.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
