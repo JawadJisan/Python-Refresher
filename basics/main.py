@@ -1,0 +1,1 @@
+print("The quick brown fox jomps over the lazy dog")
