@@ -29,5 +29,14 @@ extend-exclude = ["curriculum/*/originals", "site"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "A"]
+# Teaching code favours explicit if/else blocks over one-line ternaries.
+ignore = ["SIM108"]
 # Starter files contain intentionally-unused parameters and TODO stubs.
-per-file-ignores = { "**/exercises/*.py" = ["ARG001", "F841"], "**/starter/*.py" = ["ARG001", "F841"] }
+per-file-ignores = { "**/exercises/*.py" = ["ARG001", "F841", "F821"], "**/starter/*.py" = ["ARG001", "F841"] }
+
+[tool.ruff.lint.isort]
+known-first-party = ["pyrefresh_testing"]
+
+[tool.ruff.format]
+# Examples and lesson markdown use hand-aligned comments for readability.
+exclude = ["**/examples/**", "*.md"]

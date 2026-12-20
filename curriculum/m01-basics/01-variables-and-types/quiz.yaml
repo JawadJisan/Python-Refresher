@@ -1,0 +1,38 @@
+questions:
+  - type: mcq
+    q: "Which is the correct way to create a variable in Python?"
+    choices: ["let count = 0", "var count = 0", "count = 0", "int count = 0"]
+    answer: 2
+    explain: There's no declaration keyword; the first assignment creates the name.
+  - type: short
+    q: "What is Python's single equivalent of JS `null` and `undefined`?"
+    answer: ["None"]
+    explain: None is the one 'no value' object. Note the capital N.
+  - type: output
+    q: What does this print?
+    code: |
+      x, y = 1, 2
+      x, y = y, x
+      print(x, y)
+    answer: "2 1"
+    explain: The right side builds the pair (2, 1) first, then unpacks it into x and y.
+  - type: output
+    q: What does this print?
+    code: |
+      print(type(10 / 2).__name__)
+    answer: "float"
+    explain: "`/` always returns a float, even when the result is whole. Use `//` for integer division."
+  - type: mcq
+    q: "Which name follows Python conventions for a variable?"
+    choices: ["isSingle", "IsSingle", "is_single", "is-single"]
+    answer: 2
+    explain: Variables and functions use snake_case. `is-single` isn't even a valid name.
+  - type: output
+    q: What does this print?
+    code: |
+      a = [1]
+      b = a
+      b.append(2)
+      print(a)
+    answer: "[1, 2]"
+    explain: a and b are two names for the same list object.

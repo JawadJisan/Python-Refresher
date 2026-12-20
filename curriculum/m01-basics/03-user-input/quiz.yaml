@@ -1,0 +1,29 @@
+questions:
+  - type: mcq
+    q: "What type does `input()` return when the user types 42?"
+    choices: ["int", "float", "str", "It depends on what's typed"]
+    answer: 2
+    explain: input() always returns a str. Cast it yourself.
+  - type: output
+    q: "The user types `  yes ` (with spaces). What does this print?"
+    code: |
+      answer = input()
+      print(answer == "yes", answer.strip() == "yes")
+    answer: "False True"
+    explain: The raw string keeps the spaces until you strip() them.
+  - type: mcq
+    q: Why put the logic in `greeting(name)` and the input() call in `main()`?
+    choices: ["It runs faster", "The logic can be tested without typing anything", "input() only works inside main()", "Python requires a main function"]
+    answer: 1
+    explain: Pure functions take values and return values, so tests can call them directly.
+  - type: output
+    q: What does this print?
+    code: |
+      a, b = "8 5".split()
+      print(a + b)
+    answer: "85"
+    explain: split() gives strings; + on strings concatenates. Cast with int() first.
+  - type: short
+    q: Which pytest fixture lets a test replace `input` with a fake function?
+    answer: ["monkeypatch"]
+    explain: "monkeypatch.setattr(\"builtins.input\", fake) swaps it for the duration of the test."

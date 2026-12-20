@@ -1,0 +1,43 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      price = 1234.5
+      print(f"{price:,.2f}")
+    answer: "1,234.50"
+    explain: ", adds thousands separators; .2f gives exactly two decimals."
+  - type: output
+    q: What does this print?
+    code: |
+      name = "Ada"
+      print("Hi {name}")
+    answer: "Hi {name}"
+    explain: Without the f prefix it's a plain string.
+  - type: output
+    q: What does this print?
+    code: |
+      print(f"{7:03d}")
+    answer: "007"
+    explain: 0 pads with zeros, 3 is the width, d means integer.
+  - type: output
+    q: What does this print?
+    code: |
+      x = 10
+      print(f"{x=}")
+    answer: "x=10"
+    explain: The = specifier prints the expression and its value, which is great for debugging.
+  - type: mcq
+    q: "Which spec right-aligns text in a 10-character column?"
+    choices: [":<10", ":>10", ":^10", ":10r"]
+    answer: 1
+    explain: "> right, < left, ^ centre."
+  - type: output
+    q: What does this print?
+    code: |
+      print(f"{0.25:.0%}")
+    answer: "25%"
+    explain: The % spec multiplies by 100 and adds the sign.
+  - type: short
+    q: "How do you print a literal `{` inside an f-string?"
+    answer: ["{{"]
+    explain: Double it, {{ or }}.

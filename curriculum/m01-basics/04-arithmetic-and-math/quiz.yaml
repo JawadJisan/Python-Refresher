@@ -1,0 +1,39 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      print(7 / 2, 7 // 2)
+    answer: "3.5 3"
+    explain: "/ is true division; // is floor division."
+  - type: output
+    q: What does this print?
+    code: |
+      print(-7 // 2)
+    answer: "-4"
+    explain: // floors toward negative infinity. JS's Math.trunc would give -3.
+  - type: output
+    q: What does this print?
+    code: |
+      print(round(2.5), round(3.5))
+    answer: "2 4"
+    explain: Banker's rounding sends .5 to the nearest even number.
+  - type: mcq
+    q: How do you increment `count` by one?
+    choices: ["count++", "++count", "count += 1", "count =+ 1"]
+    answer: 2
+    explain: "There's no ++. Note that `count =+ 1` just assigns +1!"
+  - type: short
+    q: Which function returns both the quotient and the remainder as a pair?
+    answer: ["divmod", "divmod()"]
+    explain: divmod(130, 60) == (2, 10)
+  - type: mcq
+    q: What's the right way to check whether 0.1 + 0.2 equals 0.3?
+    choices: ["0.1 + 0.2 == 0.3", "math.isclose(0.1 + 0.2, 0.3)", "int(0.1 + 0.2) == 0", "str(0.1 + 0.2) == '0.3'"]
+    answer: 1
+    explain: Float arithmetic is approximate; isclose compares with a tolerance.
+  - type: output
+    q: What does this print?
+    code: |
+      print(type(6 / 3).__name__)
+    answer: "float"
+    explain: Even when it divides evenly, / returns a float (2.0).

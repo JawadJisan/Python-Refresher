@@ -1,0 +1,29 @@
+questions:
+  - type: mcq
+    q: Where do you start reading a Python traceback?
+    choices: ["The first line", "The last line", "The middle frame", "Whichever frame is in a library"]
+    answer: 1
+    explain: The last line has the exception type and message. Frames above it go from oldest to newest call.
+  - type: short
+    q: "Which exception does `int(\"abc\")` raise?"
+    answer: ["ValueError"]
+    explain: The type is fine (a str), but the value can't be turned into an int.
+  - type: short
+    q: "Which exception does `{\"a\": 1}[\"b\"]` raise?"
+    answer: ["KeyError"]
+    explain: Missing dict keys raise KeyError. Use `.get("b")` if a missing key is OK.
+  - type: mcq
+    q: "`'Total: ' + 5` raises which error?"
+    choices: ["ValueError", "TypeError", "SyntaxError", "It works and gives 'Total: 5'"]
+    answer: 1
+    explain: Python never coerces int to str implicitly. Use str(5) or an f-string.
+  - type: mcq
+    q: "You see `AttributeError: 'NoneType' object has no attribute 'append'`. Most likely cause?"
+    choices: ["append is misspelled", "A variable you expected to be a list is None, often from a function with no return", "Lists don't have append", "You need to import list"]
+    answer: 1
+    explain: Something returned None, e.g. `items = items.sort()` or a function that forgot to return.
+  - type: mcq
+    q: A file has a SyntaxError on line 50. How much of the file runs?
+    choices: ["Lines 1-49", "None of it", "Everything except line 50", "It depends on indentation"]
+    answer: 1
+    explain: Python parses the whole file before running anything, so a SyntaxError means zero lines execute.

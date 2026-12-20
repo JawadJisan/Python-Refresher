@@ -1,0 +1,33 @@
+questions:
+  - type: mcq
+    q: Which command runs a script inside the project's virtual environment, creating it if needed?
+    choices: ["python app.py", "pip run app.py", "uv run app.py", "node app.py"]
+    answer: 2
+    explain: "`uv run` makes sure `.venv` exists and is up to date, then runs the file with it."
+  - type: output
+    q: What does this print?
+    code: |
+      print(1, 2, 3, sep="-", end="!")
+    answer: "1-2-3!"
+    explain: "`sep` goes between values and `end` replaces the default newline."
+  - type: output
+    q: What does this print?
+    code: |
+      x = print("hi")
+      print(x)
+    answer: "hi\nNone"
+    explain: "print() shows its arguments, then returns None."
+  - type: mcq
+    q: What defines a block (like a function body) in Python?
+    choices: ["Curly braces", "The `end` keyword", "A colon plus indentation", "Semicolons"]
+    answer: 2
+    explain: "The line before the block ends with `:` and the block is the indented lines below it."
+  - type: short
+    q: Which file is Python's equivalent of package.json in a uv project?
+    answer: ["pyproject.toml"]
+    explain: "pyproject.toml holds the project's metadata, dependencies and tool settings."
+  - type: mcq
+    q: "`def f(): print(5)`. What is `f()`'s return value?"
+    choices: ["5", "'5'", "None", "It raises an error"]
+    answer: 2
+    explain: "Without a `return` statement a function returns None. Printing is only a side effect."

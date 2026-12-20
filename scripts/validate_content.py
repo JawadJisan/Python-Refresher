@@ -4,7 +4,8 @@ Run:  uv run python scripts/validate_content.py
 Exit code 1 (with a list of problems) if anything is missing.
 
 Lesson contract (curriculum/mNN-slug/NN-lesson-slug/):
-  lesson.md      frontmatter: title, summary, runtime (browser|local), optional packages
+  lesson.md      frontmatter: title, summary, runtime (browser|local), optional packages, originals
+                 runnable example embeds: a line like  [▶ examples/hello.py](examples/hello.py)
                  sections: ## The idea, ## JS → Python, ## Examples, ## Common mistakes, ## Teach it
   examples/      at least one .py file
   exercises/     3-5 exNN_*.py starters, each with solutions/<same>.py and tests/test_<same>.py
@@ -90,7 +91,8 @@ def check_lesson(lesson: Path) -> None:
         if section not in headings:
             problem(md, f"missing section '## {section}'")
 
-    for ref in re.findall(r"file=(\S+?)(?:\s|`)", body):
+    # Runnable embeds look like:  [▶ examples/hello.py](examples/hello.py)
+    for ref in re.findall(r"^\[▶[^\]]*\]\(([^)]+)\)", body, re.M):
         if not (lesson / ref).exists():
             problem(md, f"embeds missing file {ref}")
 

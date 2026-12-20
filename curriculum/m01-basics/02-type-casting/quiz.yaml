@@ -1,0 +1,33 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      print("5" * 2)
+    answer: "55"
+    explain: "str * int repeats the string. There's no numeric coercion like JS's \"5\" * 2 === 10."
+  - type: mcq
+    q: "What happens with `\"5\" + 2`?"
+    choices: ["'52'", "7", "TypeError", "ValueError"]
+    answer: 2
+    explain: Python won't implicitly convert between str and int.
+  - type: output
+    q: What does this print?
+    code: |
+      print(int(3.99), round(3.99))
+    answer: "3 4"
+    explain: int() truncates toward zero; round() rounds.
+  - type: output
+    q: What does this print?
+    code: |
+      print(bool("False"))
+    answer: "True"
+    explain: Any non-empty string is truthy, whatever it says.
+  - type: short
+    q: "Which exception does `int(\"3.5\")` raise?"
+    answer: ["ValueError"]
+    explain: int() only parses whole-number strings. Use float() first if you need to.
+  - type: mcq
+    q: "Which of these is truthy?"
+    choices: ["0", "\"\"", "[]", "[0]"]
+    answer: 3
+    explain: A list containing anything (even 0) is non-empty, so it's truthy.
