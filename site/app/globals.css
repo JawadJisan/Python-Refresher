@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* Dark mode is a class on <html>, toggled by ThemeToggle (and set before paint in layout). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens: warm editorial look from rust.ai2x.net, Python accents
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #f6f3ed;
+  --surface: #fffdf9;
+  --surface-2: #efeae1;
+  --ink: #201d1a;
+  --muted: #6b635a;
+  --line: #e2dbcf;
+  --accent: #2f6ca8;          /* Python blue */
+  --accent-strong: #24578a;
+  --accent-soft: #e2ebf5;
+  --accent-ink: #ffffff;
+  --yellow: #f2c14e;          /* Python yellow */
+  --yellow-soft: #fbf0cf;
+  --ok: #2e7d4f;
+  --ok-soft: #e1f1e6;
+  --bad: #b3403a;
+  --bad-soft: #f8e3e1;
+
+  /* Code panels stay dark (plum) in both themes */
+  --code-bg: #241c2a;
+  --code-bg-2: #2d2334;
+  --code-line: #3d3146;
+  --code-fg: #ede6f0;
+  --code-muted: #9a8fa3;
+}
+
+.dark {
+  --bg: #15120f;
+  --surface: #1e1a17;
+  --surface-2: #27221e;
+  --ink: #eee8df;
+  --muted: #a69d92;
+  --line: #322c27;
+  --accent: #74a9dd;
+  --accent-strong: #9cc3ea;
+  --accent-soft: #1d2a37;
+  --accent-ink: #0f1720;
+  --yellow: #f2c14e;
+  --yellow-soft: #3a311b;
+  --ok: #6cc391;
+  --ok-soft: #1b2e22;
+  --bad: #ec8a83;
+  --bad-soft: #3a201e;
+  --code-bg: #1d1622;
+  --code-bg-2: #251c2b;
+  --code-line: #352a3d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-yellow: var(--yellow);
+  --color-yellow-soft: var(--yellow-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-code: var(--code-bg);
+  --color-code-2: var(--code-bg-2);
+  --color-code-line: var(--code-line);
+  --color-code-fg: var(--code-fg);
+  --color-code-muted: var(--code-muted);
+
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), Consolas, monospace;
+}
+
+/* Text-size control (A− / A / A+) */
+html { font-size: 16px; }
+html[data-size="sm"] { font-size: 14.5px; }
+html[data-size="lg"] { font-size: 18px; }
+
+html { scroll-padding-top: 5rem; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection { background: var(--yellow-soft); }
+
+/* ------------------------------------------------------------------
+   Prose: lesson / spec / guide markdown
+   ------------------------------------------------------------------ */
+.prose { line-height: 1.7; font-size: 1.0625rem; }
+.prose > * + * { margin-top: 1rem; }
+.prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 3rem;
+  padding-top: 0.25rem;
+}
+.prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 650;
+  margin-top: 2rem;
+}
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose ul { list-style: disc; padding-left: 1.4rem; }
+.prose ol { list-style: decimal; padding-left: 1.4rem; }
+.prose li + li { margin-top: 0.35rem; }
+.prose li::marker { color: var(--muted); }
+.prose strong { font-weight: 650; }
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.08em 0.35em;
+}
+.prose blockquote {
+  border-left: 3px solid var(--yellow);
+  background: var(--yellow-soft);
+  padding: 0.75rem 1rem;
+  border-radius: 0 10px 10px 0;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  display: block;
+  overflow-x: auto;
+}
+.prose th, .prose td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose th { font-weight: 650; background: var(--surface-2); }
+.prose details {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+}
+.prose summary { cursor: pointer; font-weight: 600; }
+
+/* Static code blocks (shiki output) */
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  background: transparent !important;
+}
+
+/* CodeMirror inside the plum panels */
+.cm-editor { background: transparent !important; font-size: 0.875rem; }
+.cm-editor.cm-focused { outline: none !important; }
+.cm-scroller { font-family: var(--font-mono) !important; line-height: 1.65 !important; }
+
+/* ------------------------------------------------------------------
+   Buttons, eyebrows, cards
+   ------------------------------------------------------------------ */
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink transition hover:border-ink/30 hover:bg-surface-2 disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink transition hover:bg-accent-strong disabled:opacity-50;
+  }
+  .btn-dark {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-code-line px-3 py-1.5 text-sm text-code-fg transition hover:border-code-muted hover:bg-white/5 disabled:opacity-50;
+  }
+  .eyebrow {
+    @apply font-mono text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-muted;
+  }
+}
