@@ -114,7 +114,8 @@ def check_lesson(lesson: Path, reference: bool = False) -> None:
         if not (lesson / ref).exists():
             problem(md, f"embeds missing file {ref}")
 
-    examples = list((lesson / "examples").glob("*.py"))
+    # rglob: examples/<folder>/ holds multi-file programs (main.py + its modules)
+    examples = list((lesson / "examples").rglob("*.py"))
     if not examples:
         problem(lesson, "needs at least one examples/*.py")
 

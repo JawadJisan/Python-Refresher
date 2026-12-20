@@ -1,0 +1,28 @@
+questions:
+  - type: mcq
+    q: Why is `from math import *` discouraged?
+    choices: ["It's slower", "It hides where names come from and can silently shadow your own names", "It doesn't work for math", "It imports only functions"]
+    answer: 1
+    explain: Explicit imports keep the code readable and avoid collisions.
+  - type: mcq
+    q: You created `random.py` in your project. What happens on `import random` in that folder?
+    choices: ["The standard module is imported", "Your file is imported instead", "ImportError", "Python merges both"]
+    answer: 1
+    explain: The script's folder comes first on sys.path, so your file shadows the stdlib module.
+  - type: output
+    q: What does this print?
+    code: |
+      import math as m
+      print(m.ceil(4.1), m.floor(4.9))
+    answer: "5 4"
+    explain: ceil rounds up, floor rounds down; as gives the module a short alias.
+  - type: mcq
+    q: How do you install a third-party package like requests in a uv project?
+    choices: ["import requests --install", "uv add requests", "npm install requests", "python get requests"]
+    answer: 1
+    explain: uv add installs it and records it in pyproject.toml.
+  - type: mcq
+    q: "What happens the second time a program runs `import config`?"
+    choices: ["The file runs again", "Python reuses the already-loaded module", "ImportError", "It reloads from disk"]
+    answer: 1
+    explain: Modules are cached in sys.modules after the first import.

@@ -1,0 +1,25 @@
+questions:
+  - type: mcq
+    q: What makes a folder a regular Python package?
+    choices: ["A package.json", "An __init__.py file", "A setup.py", "Being named src"]
+    answer: 1
+    explain: __init__.py runs when the package is imported and can re-export its API.
+  - type: mcq
+    q: "Inside `store/cart.py`, how do you import `apply_discount` from `store/pricing.py` relatively?"
+    choices: ["from pricing import apply_discount", "from .pricing import apply_discount", "import ./pricing", "from store/pricing import apply_discount"]
+    answer: 1
+    explain: A leading dot means "this package".
+  - type: mcq
+    q: What does `__all__` control?
+    choices: ["Which files are in the package", "What `from pkg import *` exports", "Private attributes", "Test discovery"]
+    answer: 1
+    explain: It also documents the intended public API.
+  - type: mcq
+    q: "Running `python store/cart.py` gives \"attempted relative import with no known parent package\". What's the fix?"
+    choices: ["Delete __init__.py", "Run it as a module from the project root, `python -m store.cart`", "Use import *", "Rename the file"]
+    answer: 1
+    explain: Relative imports need Python to know the file is part of a package.
+  - type: short
+    q: Which standard-library module imports a module from a string name?
+    answer: ["importlib"]
+    explain: importlib.import_module("store.pricing").

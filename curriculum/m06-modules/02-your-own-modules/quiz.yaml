@@ -1,0 +1,25 @@
+questions:
+  - type: mcq
+    q: "When is `__name__ == \"__main__\"` true?"
+    choices: ["Always", "When the file is run directly", "When the file is imported", "Only inside main()"]
+    answer: 1
+    explain: An imported module gets its own name, like "greetings", as __name__.
+  - type: mcq
+    q: What happens to a module's top-level print() when you import it?
+    choices: ["Nothing", "It runs once, on the first import", "It runs on every import", "It raises an error"]
+    answer: 1
+    explain: Importing executes the module once; later imports reuse the cache.
+  - type: mcq
+    q: Why do all the projects in this course put the program in main() behind the guard?
+    choices: ["Speed", "So tests can import the functions without starting the program", "Python requires it", "To hide the code"]
+    answer: 1
+    explain: The guard separates "library" from "program".
+  - type: mcq
+    q: Where does `sys.argv[1:]` come from?
+    choices: ["Environment variables", "The command-line arguments after the script name", "input()", "pyproject.toml"]
+    answer: 1
+    explain: sys.argv[0] is the script; the rest are its arguments.
+  - type: short
+    q: Which standard-library module parses command-line options like --shout?
+    answer: ["argparse"]
+    explain: argparse is Python's built-in equivalent of commander or yargs.

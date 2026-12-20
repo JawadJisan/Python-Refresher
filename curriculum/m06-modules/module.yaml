@@ -1,0 +1,2 @@
+title: Modules & packages
+summary: import styles, the standard library, writing your own modules and packages, the __main__ guard, and virtual environments with uv, ending with a multi-file banking app.

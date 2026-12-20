@@ -37,7 +37,7 @@ ignore = ["SIM108", "B905"]
 "**/exercises/*.py" = ["ARG001", "F841", "F821", "F401", "F823", "B006"]
 "**/starter/**/*.py" = ["ARG001", "F841", "F401"]
 # Examples demonstrate behaviour on purpose: legacy % and .format(), `"a b".split()`, bare expressions.
-"**/examples/*.py" = ["SIM222", "SIM223", "SIM905", "B018", "UP003", "UP031", "UP032", "UP034"]
+"**/examples/**/*.py" = ["I001", "SIM222", "SIM223", "SIM905", "B018", "UP003", "UP031", "UP032", "UP034"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["pyrefresh_testing"]

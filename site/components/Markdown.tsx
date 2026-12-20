@@ -47,9 +47,16 @@ export default function Markdown({ children, files = [], runtime = "browser", pa
     "runnable-example": ({ src }: { src: string }) => {
       const file = files.find((f) => f.path === src);
       if (!file) return <p className="text-bad">Missing example: {src}</p>;
+      // An example inside its own folder (examples/greeter/main.py) is a multi-file program:
+      // bring its sibling files along as tabs so `import greetings` works.
+      const folder = file.path.split("/").length > 2 ? file.path.slice(0, file.path.lastIndexOf("/") + 1) : null;
+      const group = folder
+        ? [file, ...files.filter((f) => f.path.startsWith(folder) && f.path !== file.path)]
+        : [file];
       return (
         <CodeRunner
-          files={[{ path: file.path, code: file.code }]}
+          files={group.map((f) => ({ path: f.path, code: f.code }))}
+          entry={file.path}
           runtime={runtime}
           packages={packages}
           localCommand={`uv run ${baseDir}/${file.path}`}

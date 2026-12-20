@@ -249,3 +249,35 @@ class Shop:
 - **Problem:** After shuffling, `cards` was `None`.
 - **Cause:** `random.shuffle` (like `list.sort`) works **in place** and returns `None`.
 - **Fix:** Call it on its own line, `random.shuffle(cards)`, or use `random.sample(cards, len(cards))` for a new list.
+
+### `from datetime import *` then `datetime.day` prints nonsense
+- **Module:** m06-modules
+- **Tags:** imports, star import, datetime
+- **Source:** basics__builtInModules.py
+- **Problem:** `print(datetime.day)` printed `<attribute 'day' of 'datetime.date' objects>` instead of today's day.
+- **Cause:** The star import brought in the **class** `datetime`, so `.day` is the attribute descriptor on the class, not a value. Star imports also hide where names come from.
+- **Fix:** `from datetime import datetime`, then `datetime.now().day`. Prefer explicit imports over `*`.
+
+### A file named after a module shadows it
+- **Module:** m06-modules
+- **Tags:** imports, sys.path, naming
+- **Source:** classic
+- **Problem:** `import random` followed by `random.randint(1, 6)` failed with `AttributeError: module 'random' has no attribute 'randint'`.
+- **Cause:** The project had its own `random.py`. The script's folder comes first on `sys.path`, so Python imported that file instead of the standard library.
+- **Fix:** Rename the file (e.g. `dice.py`) and delete any stale `__pycache__`.
+
+### Importing a module runs its top-level code
+- **Module:** m06-modules
+- **Tags:** imports, __main__, testing
+- **Source:** classic
+- **Problem:** Running the tests hung and waited for keyboard input.
+- **Cause:** The module called `input()` and `print()` at the top level, and importing a module runs it from top to bottom.
+- **Fix:** Put the program in `main()` and call it only under `if __name__ == "__main__":`.
+
+### `attempted relative import with no known parent package`
+- **Module:** m06-modules
+- **Tags:** packages, relative imports
+- **Source:** classic
+- **Problem:** `python store/cart.py` failed on `from .pricing import ...`.
+- **Cause:** Run as a plain script, `cart.py` isn't part of a package, so a leading dot means nothing.
+- **Fix:** Run from the project root as a module, `python -m store.cart`, or run the real entry point (`main.py`) that imports the package.
