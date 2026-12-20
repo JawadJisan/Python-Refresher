@@ -1,0 +1,38 @@
+questions:
+  - type: mcq
+    q: Which method controls what `print(obj)` shows?
+    choices: ["__print__", "__str__ (falling back to __repr__)", "__repr__ only", "toString"]
+    answer: 1
+    explain: print uses str(); without __str__ it uses __repr__.
+  - type: output
+    q: What does this print?
+    code: |
+      class Box:
+          def __init__(self, n):
+              self.n = n
+          def __len__(self):
+              return self.n
+
+      print(len(Box(3)), bool(Box(0)))
+    answer: "3 False"
+    explain: Without __bool__, truthiness falls back to __len__.
+  - type: mcq
+    q: What should __eq__ return for a type it doesn't know how to compare?
+    choices: ["False", "None", "NotImplemented", "raise TypeError"]
+    answer: 2
+    explain: NotImplemented lets Python try the other side and then fall back cleanly.
+  - type: mcq
+    q: "You defined `__eq__` but not `__hash__`. What happens with `{obj}`?"
+    choices: ["Works normally", "TypeError: unhashable type", "Duplicates allowed", "Python generates __hash__"]
+    answer: 1
+    explain: Defining __eq__ sets __hash__ to None unless you define it too.
+  - type: mcq
+    q: What's wrong with the original School.__repr__?
+    choices: ["Nothing", "It prints instead of returning the text", "It's too long", "It uses f-strings"]
+    answer: 1
+    explain: __repr__ must return a string without side effects.
+  - type: mcq
+    q: Which method lets `3 * v` work when `v` is your class and `3` is an int?
+    choices: ["__mul__", "__rmul__", "__imul__", "__times__"]
+    answer: 1
+    explain: int.__mul__ returns NotImplemented, so Python tries v.__rmul__(3).

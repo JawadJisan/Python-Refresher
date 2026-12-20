@@ -1,0 +1,31 @@
+questions:
+  - type: mcq
+    q: What is duck typing?
+    choices: ["Checking types with isinstance", "If an object has the method you call, it works, whatever its class", "Inheriting from a Duck class", "Type hints"]
+    answer: 1
+    explain: Python cares about behaviour, not about what a class inherits from.
+  - type: output
+    q: What does this print?
+    code: |
+      class A:
+          def go(self): return "a"
+      class B:
+          def go(self): return "b"
+      print("".join(x.go() for x in [A(), B(), A()]))
+    answer: "aba"
+    explain: A and B share no parent, yet the same call works on both.
+  - type: mcq
+    q: What does EAFP stand for?
+    choices: ["Every attribute follows protocol", "Easier to ask forgiveness than permission", "Explicit argument function passing", "Error after first pass"]
+    answer: 1
+    explain: Try the operation and handle the exception, rather than checking first.
+  - type: mcq
+    q: Which tool describes a duck-typed interface for type checkers, like a TypeScript interface?
+    choices: ["abc.ABC", "typing.Protocol", "dataclass", "enum.Enum"]
+    answer: 1
+    explain: Protocol is structural, so classes don't have to inherit from it.
+  - type: mcq
+    q: "What's wrong with `if isinstance(s, Circle): ... elif isinstance(s, Square): ...` chains?"
+    choices: ["They're slow", "Every new shape means editing this code; the behaviour belongs in each class", "isinstance is deprecated", "Nothing"]
+    answer: 1
+    explain: Polymorphism keeps the calling code closed to changes.

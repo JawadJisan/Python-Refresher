@@ -281,3 +281,35 @@ class Shop:
 - **Problem:** `python store/cart.py` failed on `from .pricing import ...`.
 - **Cause:** Run as a plain script, `cart.py` isn't part of a package, so a leading dot means nothing.
 - **Fix:** Run from the project root as a module, `python -m store.cart`, or run the real entry point (`main.py`) that imports the package.
+
+### A class-level list shared by every object
+- **Module:** m07-oop
+- **Tags:** classes, class attributes, mutability
+- **Source:** classobj__shop.py
+- **Problem:** Items added to Jawad's cart also appeared in Jisan's cart.
+- **Cause:** `cart = []` in the class body is a **class** attribute, so there's one list for every instance. `self.cart.append(...)` mutates that shared list.
+- **Fix:** Create per-object data in `__init__`: `self.cart = []`.
+
+### Forgetting `super().__init__()` in a subclass
+- **Module:** m07-oop
+- **Tags:** inheritance, super
+- **Source:** classic
+- **Problem:** `phone.brand` raised `AttributeError: 'Phone' object has no attribute 'brand'`.
+- **Cause:** The child defined its own `__init__`, so Python never ran the parent's, and the parent's attributes were never set.
+- **Fix:** Call `super().__init__(brand, price, ...)` in the child's `__init__`.
+
+### `__repr__` that prints instead of returning
+- **Module:** m07-oop
+- **Tags:** dunder methods, repr
+- **Source:** classobj__school.py
+- **Problem:** `print(school)` printed the whole school, then the words "All Done for now".
+- **Cause:** `__repr__`/`__str__` must **return** a string. The method printed as a side effect and returned a placeholder.
+- **Fix:** Build the lines in a list and `return "\n".join(lines)`.
+
+### Typos in dunder names fail silently
+- **Module:** m07-oop
+- **Tags:** classes, __init__
+- **Source:** classic
+- **Problem:** `Laptop("Dell", 16)` raised `TypeError: Laptop() takes no arguments`.
+- **Cause:** The constructor was spelled `__int__`, so Python treated it as an ordinary method and used the default `__init__`.
+- **Fix:** Spell it `__init__`. Watch for one-underscore and missing-letter variants (`_init_`, `__intit__`).

@@ -1,0 +1,33 @@
+questions:
+  - type: mcq
+    q: What does a @classmethod receive as its first argument?
+    choices: ["The instance (self)", "The class (cls)", "Nothing", "The parent class"]
+    answer: 1
+    explain: That's why it can create new objects with cls(...).
+  - type: mcq
+    q: What's the most common use of @classmethod?
+    choices: ["Private methods", "Alternative constructors like from_string / from_csv", "Speed", "Properties"]
+    answer: 1
+    explain: Examples include datetime.fromisoformat and dict.fromkeys.
+  - type: output
+    q: What does this print?
+    code: |
+      class A:
+          @classmethod
+          def make(cls):
+              return cls()
+
+      class B(A): pass
+      print(type(B.make()).__name__)
+    answer: "B"
+    explain: cls is the class the method was called on.
+  - type: mcq
+    q: When is @staticmethod appropriate?
+    choices: ["When the method needs self", "For a helper that needs neither the instance nor the class", "Always", "For constructors"]
+    answer: 1
+    explain: If it doesn't belong to the class at all, a module-level function is fine too.
+  - type: mcq
+    q: Why `return cls(...)` instead of `return User(...)` in a classmethod?
+    choices: ["It's shorter", "So subclasses get instances of the subclass", "User is undefined there", "No reason"]
+    answer: 1
+    explain: Hard-coding the class breaks inheritance.

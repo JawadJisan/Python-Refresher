@@ -1,0 +1,40 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      class Shop:
+          cart = []
+          def add(self, item):
+              self.cart.append(item)
+
+      a, b = Shop(), Shop()
+      a.add("pen")
+      print(b.cart)
+    answer: "['pen']"
+    explain: cart is a class attribute, so every Shop shares the same list.
+  - type: output
+    q: What does this print?
+    code: |
+      class Dog:
+          species = "canine"
+
+      rex = Dog()
+      rex.species = "robot"
+      print(Dog.species, rex.species)
+    answer: "canine robot"
+    explain: Assigning through the instance creates an instance attribute that hides the class one.
+  - type: mcq
+    q: Where should a per-object list like a cart be created?
+    choices: ["In the class body", "In __init__ via self.cart = []", "As a global", "In a static method"]
+    answer: 1
+    explain: Each call to __init__ makes a fresh list for that object.
+  - type: mcq
+    q: "In `__init__`, which line correctly increments a shared class counter `count`?"
+    choices: ["self.count += 1", "count += 1", "Ticket.count += 1", "global count"]
+    answer: 2
+    explain: self.count += 1 writes an instance attribute and leaves the class counter unchanged.
+  - type: mcq
+    q: How does Python look up `obj.attr`?
+    choices: ["Class first, then instance", "Instance first, then class, then parent classes", "Only the instance", "Only the class"]
+    answer: 1
+    explain: That's why class attributes work as shared defaults.

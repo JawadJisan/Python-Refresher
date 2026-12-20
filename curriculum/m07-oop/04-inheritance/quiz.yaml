@@ -1,0 +1,38 @@
+questions:
+  - type: mcq
+    q: How do you declare that Phone inherits from Gadget?
+    choices: ["class Phone extends Gadget:", "class Phone(Gadget):", "class Phone < Gadget:", "class Phone: inherits Gadget"]
+    answer: 1
+    explain: The parent class goes in parentheses.
+  - type: mcq
+    q: What happens if a child's __init__ never calls super().__init__()?
+    choices: ["Python calls it automatically", "The parent's attributes are never set", "SyntaxError", "Nothing changes"]
+    answer: 1
+    explain: Python calls only the child's __init__; the parent setup must be called explicitly.
+  - type: output
+    q: What does this print?
+    code: |
+      class A:
+          def hi(self):
+              return "A"
+
+      class B(A):
+          def hi(self):
+              return "B+" + super().hi()
+
+      print(B().hi())
+    answer: "B+A"
+    explain: The override extends the parent's method via super().
+  - type: output
+    q: What does this print?
+    code: |
+      class Animal: pass
+      class Dog(Animal): pass
+      print(isinstance(Dog(), Animal), issubclass(Animal, Dog))
+    answer: "True False"
+    explain: A Dog is an Animal, but not the other way round.
+  - type: mcq
+    q: "A Car has an Engine. What's the better design?"
+    choices: ["class Car(Engine)", "class Engine(Car)", "Car stores an Engine object in an attribute (composition)", "Multiple inheritance"]
+    answer: 2
+    explain: Use inheritance for "is a" and composition for "has a".

@@ -1,0 +1,37 @@
+questions:
+  - type: mcq
+    q: How do you create an instance of `class Phone`?
+    choices: ["new Phone()", "Phone()", "Phone.new()", "create Phone()"]
+    answer: 1
+    explain: Python has no new keyword; calling the class creates an object.
+  - type: mcq
+    q: What is `self`?
+    choices: ["A keyword like this", "The object the method was called on, passed explicitly as the first parameter", "The class", "A global variable"]
+    answer: 1
+    explain: obj.method(x) is Phone.method(obj, x).
+  - type: mcq
+    q: "`def call(): ...` inside a class, then `phone.call()`. What happens?"
+    choices: ["It works", "TypeError: call() takes 0 positional arguments but 1 was given", "NameError", "It returns None"]
+    answer: 1
+    explain: Python passes the object as the first argument, and there's no parameter to receive it.
+  - type: output
+    q: What does this print?
+    code: |
+      class Box:
+          def __init__(self, size):
+              self.size = size
+
+          def grow(self):
+              self.size += 1
+
+      a = Box(1)
+      b = Box(1)
+      a.grow()
+      print(a.size, b.size)
+    answer: "2 1"
+    explain: Each instance has its own attributes.
+  - type: mcq
+    q: What's the Python naming convention?
+    choices: ["class phone / def SendSms", "class Phone / def send_sms", "class PHONE / def sendSMS", "Anything goes"]
+    answer: 1
+    explain: CapWords for classes, snake_case for functions, methods and attributes (PEP 8).

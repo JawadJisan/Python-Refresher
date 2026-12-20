@@ -1,0 +1,32 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      class A:
+          def who(self): return "A"
+      class B:
+          def who(self): return "B"
+      class C(B, A): pass
+      print(C().who())
+    answer: "B"
+    explain: The MRO goes left to right; B comes before A.
+  - type: mcq
+    q: "In multiple inheritance, what does `super()` refer to?"
+    choices: ["Always the first parent", "The next class in the instance's MRO", "object", "All parents at once"]
+    answer: 1
+    explain: It can even be a sibling class, which is why cooperative __init__ works.
+  - type: mcq
+    q: What's a mixin?
+    choices: ["A metaclass", "A small class that adds one ability and is combined with a real base class", "A copy of a class", "An abstract class"]
+    answer: 1
+    explain: Examples include ReprMixin, JsonMixin and LoginRequiredMixin (Django).
+  - type: mcq
+    q: How do you see the order Python searches for methods?
+    choices: ["dir(cls)", "cls.__mro__ or cls.mro()", "vars(cls)", "type(cls)"]
+    answer: 1
+    explain: __mro__ is a tuple of classes in lookup order.
+  - type: mcq
+    q: "In a diamond (D(B, C), where both B and C extend A), how many times does A.__init__ run with cooperative super()?"
+    choices: ["0", "1", "2", "3"]
+    answer: 1
+    explain: Each class appears once in the MRO, so A runs exactly once.

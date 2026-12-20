@@ -68,6 +68,9 @@ export default function CodeRunner({
 
   const active = files.find((f) => f.path === activePath) ?? files[0];
   const entryPath = entry ?? files[0]?.path;
+  // Tab label: the path relative to the entry's folder, so store/__init__.py stays distinguishable
+  const baseDir = entryPath ? entryPath.slice(0, entryPath.lastIndexOf("/") + 1) : "";
+  const label = (p: string) => (baseDir && p.startsWith(baseDir) ? p.slice(baseDir.length) : p.split("/").pop());
   const edited = files.some((f, i) => f.code !== initialFiles[i].code);
 
   const onChange = (code: string) => {
@@ -119,13 +122,14 @@ export default function CodeRunner({
         {files.map((f) => (
           <button
             key={f.path}
+            title={f.path}
             type="button"
             onClick={() => setActivePath(f.path)}
             className={`rounded-md px-2 py-0.5 transition ${
               f.path === active?.path ? "bg-code text-code-fg" : "text-code-muted hover:text-code-fg"
             }`}
           >
-            {f.path.split("/").pop()}
+            {label(f.path)}
           </button>
         ))}
         {isLocal && (

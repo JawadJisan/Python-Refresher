@@ -1,0 +1,28 @@
+questions:
+  - type: mcq
+    q: When do you find out that a subclass forgot to implement an abstract method?
+    choices: ["Never", "When the missing method is called", "When you try to create an instance", "At import time"]
+    answer: 2
+    explain: Instantiating an incomplete subclass raises TypeError.
+  - type: mcq
+    q: What's needed for @abstractmethod to have any effect?
+    choices: ["Nothing", "The class must inherit from ABC (or use ABCMeta)", "A docstring", "A Protocol"]
+    answer: 1
+    explain: Without ABC the decorator is ignored.
+  - type: mcq
+    q: "ABC vs Protocol: which is structural (no inheritance needed)?"
+    choices: ["ABC", "Protocol", "Both", "Neither"]
+    answer: 1
+    explain: Protocol matches on shape; ABC requires subclassing.
+  - type: output
+    q: What does this print?
+    code: |
+      from collections.abc import Sequence
+      print(isinstance("abc", Sequence), isinstance({1}, Sequence))
+    answer: "True False"
+    explain: Strings are sequences; sets are not ordered or indexable.
+  - type: mcq
+    q: Can an abstract class have normal (concrete) methods?
+    choices: ["No", "Yes; subclasses inherit them", "Only static ones", "Only __init__"]
+    answer: 1
+    explain: That's the template-method pattern, with shared logic calling abstract steps.

@@ -1,0 +1,37 @@
+questions:
+  - type: mcq
+    q: What does a single leading underscore (`_branch`) mean?
+    choices: ["Truly private", "Internal by convention; Python doesn't stop access", "A class attribute", "A constant"]
+    answer: 1
+    explain: Python relies on convention; linters warn about touching _names from outside.
+  - type: mcq
+    q: "With `self.__balance = 10` inside class Bank, how can outside code still read it?"
+    choices: ["It can't", "obj.__balance", "obj._Bank__balance", "Bank.balance"]
+    answer: 2
+    explain: Double underscores trigger name-mangling, not real privacy.
+  - type: output
+    q: What does this print?
+    code: |
+      class Circle:
+          def __init__(self, r):
+              self.r = r
+
+          @property
+          def diameter(self):
+              return self.r * 2
+
+      c = Circle(3)
+      c.r = 5
+      print(c.diameter)
+    answer: "10"
+    explain: A property is computed on every access.
+  - type: mcq
+    q: What happens when you assign to a property that has no setter?
+    choices: ["The value is stored", "AttributeError", "Nothing", "TypeError"]
+    answer: 1
+    explain: A property without a setter is read-only.
+  - type: mcq
+    q: "Inside the `balance` setter, why store the value in `self._balance` rather than `self.balance`?"
+    choices: ["Style only", "self.balance = value would call the setter again and recurse forever", "Underscores are faster", "Properties can't be assigned"]
+    answer: 1
+    explain: The property name is the public face; the underscore name is the storage.
