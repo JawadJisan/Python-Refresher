@@ -1,0 +1,36 @@
+questions:
+  - type: mcq
+    q: How do you write JS's `else if` in Python?
+    choices: ["else if", "elseif", "elif", "else: if"]
+    answer: 2
+    explain: "`elif` is one keyword."
+  - type: output
+    q: What does this print?
+    code: |
+      score = 95
+      if score >= 60:
+          print("D")
+      elif score >= 90:
+          print("A")
+    answer: "D"
+    explain: Only the first matching branch runs, so order specific → general.
+  - type: output
+    q: What does this print?
+    code: |
+      print(1 == "1", 1 == 1.0)
+    answer: "False True"
+    explain: Python never coerces strings to numbers; int and float with the same value are equal.
+  - type: mcq
+    q: Which is the idiomatic range check?
+    choices: ["x >= 0 && x <= 10", "0 <= x <= 10", "x in 0..10", "x.between(0, 10)"]
+    answer: 1
+    explain: Comparisons chain in Python.
+  - type: short
+    q: Which keyword fills an empty block so the code is still valid?
+    answer: ["pass"]
+    explain: "`pass` does nothing; it's a placeholder."
+  - type: mcq
+    q: When should you use `is` in a comparison?
+    choices: ["For all equality checks", "For strings", "For None (x is None)", "Never"]
+    answer: 2
+    explain: "`is` checks identity. Use it for singletons like None; use == for values."

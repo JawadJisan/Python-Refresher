@@ -1,0 +1,34 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      print(bool([]), bool("0"), bool(" "))
+    answer: "False True True"
+    explain: Empty containers are falsy; any non-empty string (even "0") is truthy.
+  - type: output
+    q: What does this print?
+    code: |
+      print("" or "guest")
+    answer: "guest"
+    explain: "`or` returns the first truthy operand (or the last one)."
+  - type: mcq
+    q: What's wrong with `if day == "sat" or "sun":`?
+    choices: ["Nothing", "It's always true", "It's a SyntaxError", "It only matches sun"]
+    answer: 1
+    explain: '"sun" on its own is truthy. Use `day in ("sat", "sun")`.'
+  - type: mcq
+    q: What's the Pythonic way to check that a list has items?
+    choices: ["if len(items) > 0:", "if items.length:", "if items:", "if items != []:"]
+    answer: 2
+    explain: An empty list is falsy, so `if items:` reads naturally.
+  - type: short
+    q: Which operator checks membership, e.g. whether 3 is in a list?
+    answer: ["in"]
+    explain: "`3 in [1, 2, 3]` is True. `not in` is the negation."
+  - type: output
+    q: What does this print?
+    code: |
+      count = 0
+      print(count or 10)
+    answer: "10"
+    explain: 0 is falsy, so a real zero is replaced. Use `is None` when 0 is a valid value.

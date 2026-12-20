@@ -62,7 +62,13 @@ def check_quiz(path: Path) -> None:
     if not path.exists():
         problem(path, "missing")
         return
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as err:
+        mark = getattr(err, "problem_mark", None)
+        where = f" (line {mark.line + 1})" if mark else ""
+        problem(path, f"invalid YAML{where}: quote values containing ': ' or starting with a backtick")
+        return
     qs = data.get("questions") or []
     if not 5 <= len(qs) <= 10:
         problem(path, f"needs 5-10 questions, has {len(qs)}")

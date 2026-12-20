@@ -1,0 +1,33 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      n = 3
+      while n > 0:
+          n -= 1
+      print(n)
+    answer: "0"
+    explain: The loop stops once n > 0 is false, at n == 0.
+  - type: mcq
+    q: How do you write a do...while loop in Python?
+    choices: ["do: ... while cond", "while True: ... if not cond: break", "repeat ... until cond", "loop: ..."]
+    answer: 1
+    explain: Python has no do...while; while True with a break is the idiom.
+  - type: mcq
+    q: When is `while` a better fit than `for`?
+    choices: ["Iterating over a list", "Repeating exactly 10 times", "Retrying until the input is valid", "Looping over a range"]
+    answer: 2
+    explain: Use while when you don't know the number of iterations up front.
+  - type: output
+    q: What does this print?
+    code: |
+      i = 0
+      while i < 3:
+          print(i)
+          i += 1
+    answer: "0\n1\n2"
+    explain: "i goes 0, 1, 2; at 3 the condition is false."
+  - type: short
+    q: Which keyword exits a while True loop immediately?
+    answer: ["break"]
+    explain: "`break` leaves the innermost loop."

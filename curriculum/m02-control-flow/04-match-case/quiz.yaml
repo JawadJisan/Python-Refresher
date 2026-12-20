@@ -1,0 +1,37 @@
+questions:
+  - type: mcq
+    q: What's the `match` equivalent of `default:`?
+    choices: ["case default:", "case else:", "case _:", "else:"]
+    answer: 2
+    explain: "`_` is the wildcard pattern; it always matches and binds nothing."
+  - type: mcq
+    q: How do you match 1 or 2 in a single case?
+    choices: ["case 1, 2:", "case 1 or 2:", "case 1 | 2:", "case [1, 2]:"]
+    answer: 2
+    explain: "`|` combines alternatives. `case [1, 2]:` would match a two-item list!"
+  - type: output
+    q: What does this print?
+    code: |
+      OK = 200
+      match 404:
+          case OK:
+              print("ok", OK)
+    answer: "ok 404"
+    explain: A bare name is a capture pattern; it matches anything and rebinds OK. (Adding another case after it is even a SyntaxError, "makes remaining patterns unreachable".) Use literals or dotted names.
+  - type: output
+    q: What does this print?
+    code: |
+      match "take lamp key".split():
+          case ["take", *items]:
+              print(len(items))
+    answer: "2"
+    explain: "*items collects the remaining elements as a list: ['lamp', 'key']."
+  - type: mcq
+    q: 'Does `case {"type": "circle"}:` match `{"type": "circle", "r": 2}`?'
+    choices: ["Yes, extra keys are ignored", "No, keys must match exactly", "Only with **rest", "SyntaxError"]
+    answer: 0
+    explain: Mapping patterns only check the listed keys.
+  - type: short
+    q: Which Python version introduced match-case (major.minor)?
+    answer: ["3.10"]
+    explain: Structural pattern matching landed in Python 3.10 (PEP 634).

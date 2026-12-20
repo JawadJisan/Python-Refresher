@@ -1,0 +1,39 @@
+questions:
+  - type: mcq
+    q: When does the `else` block of a for loop run?
+    choices: ["When the loop body raised an error", "When the loop ended without hitting break", "Only when the list was empty", "Never, it's a syntax error"]
+    answer: 1
+    explain: Think of it as "no break".
+  - type: output
+    q: What does this print?
+    code: |
+      for n in [1, 2, 3]:
+          if n == 5:
+              break
+      else:
+          print("not found")
+    answer: "not found"
+    explain: The loop finished normally, so else runs.
+  - type: output
+    q: What does this print?
+    code: |
+      for n in range(5):
+          if n % 2:
+              continue
+          print(n, end=" ")
+    answer: "0 2 4"
+    explain: Odd numbers are truthy for n % 2, so they're skipped. (Trailing spaces don't count.)
+  - type: mcq
+    q: Python has no labeled break. How do you exit two nested loops at once?
+    choices: ["break 2", "break outer", "Put the loops in a function and return", "exit()"]
+    answer: 2
+    explain: return leaves every loop in the function. A flag variable also works but is clunkier.
+  - type: output
+    q: What does this print?
+    code: |
+      for x in []:
+          break
+      else:
+          print("else ran")
+    answer: "else ran"
+    explain: An empty loop never breaks, so else runs.

@@ -121,3 +121,43 @@ class Shop:
 - **Problem:** `age = input("Age: "); print(age + 1)` raises `TypeError: can only concatenate str (not "int") to str`.
 - **Cause:** Unlike JS, Python never coerces `"20" + 1` automatically.
 - **Fix:** Convert explicitly: `age = int(input("Age: "))`, and handle `ValueError` for bad input.
+
+### `case NAME:` in a match captures everything
+- **Module:** m02-control-flow
+- **Tags:** match-case, patterns
+- **Source:** classic
+- **Problem:** With `OK = 200`, a `match status:` that has `case OK:` first treated 404 as OK, and Python refused to compile the cases after it ("makes remaining patterns unreachable").
+- **Cause:** A bare name in a pattern is a **capture pattern**. It doesn't compare against your variable; it matches anything and rebinds the name.
+- **Fix:** Use literals (`case 200:`) or dotted names (`case Status.OK:` with an `Enum`, `case http.HTTPStatus.OK:`), which are compared by value.
+
+### `if day == "sat" or "sun":` is always true
+- **Module:** m02-control-flow
+- **Tags:** truthiness, operators
+- **Source:** classic
+- **Problem:** Every day of the week was treated as the weekend.
+- **Cause:** It parses as `(day == "sat") or "sun"`, and the non-empty string `"sun"` is truthy.
+- **Fix:** `if day in ("sat", "sun"):`
+
+### `x = value or default` throws away a real 0
+- **Module:** m02-control-flow
+- **Tags:** truthiness, defaults
+- **Source:** classic
+- **Problem:** `count = user_count or 10` turned a legitimate `0` into 10.
+- **Cause:** `or` returns the right side whenever the left side is falsy, and `0`, `""` and `[]` are all falsy. Python has no `??` operator.
+- **Fix:** `count = 10 if user_count is None else user_count`.
+
+### `continue` before the counter update makes a `while` loop hang
+- **Module:** m02-control-flow
+- **Tags:** loops, while
+- **Source:** curriculum/m02-control-flow/originals/basics__whileLoop.py
+- **Problem:** A `while` loop that skips one value with `continue` never finishes.
+- **Cause:** If `i += 1` comes after the `continue`, the skipped iteration never moves the counter forward, so the same value is skipped forever.
+- **Fix:** Update the counter first, as the original file does, or use `for i in range(...)`, which can't forget to advance.
+
+### A default argument like `sleep=time.sleep` is fixed when the function is defined
+- **Module:** m02-control-flow
+- **Tags:** testing, functions, defaults
+- **Source:** curriculum/m02-control-flow/projects/countdown-timer
+- **Problem:** Monkeypatching `time.sleep` in a test didn't stop `countdown()` from really sleeping.
+- **Cause:** Default values are evaluated **once**, when `def` runs, so the parameter still points at the original function.
+- **Fix:** Pass the fake explicitly (`countdown(3, sleep=fake)`), patch the caller's lookup, or use `sleep=None` and resolve it inside the function.

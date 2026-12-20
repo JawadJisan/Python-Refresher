@@ -1,0 +1,29 @@
+questions:
+  - type: mcq
+    q: "Which is Python's version of `cond ? a : b`?"
+    choices: ["cond ? a : b", "a if cond else b", "if cond then a else b", "cond and a or b"]
+    answer: 1
+    explain: Value-if-true comes first. (`cond and a or b` is an old hack that breaks when a is falsy.)
+  - type: output
+    q: What does this print?
+    code: |
+      n = 1
+      print(f"{n} file{'' if n == 1 else 's'}")
+    answer: "1 file"
+    explain: The ternary picks '' because n == 1.
+  - type: output
+    q: What does this print?
+    code: |
+      print(max(0, min(150, 100)))
+    answer: "100"
+    explain: min caps at 100, max floors at 0, so it clamps.
+  - type: mcq
+    q: What's wrong with `x = 5 if ready`?
+    choices: ["Nothing", "Missing else, so SyntaxError", "It sets x to None when not ready", "ready must be a bool"]
+    answer: 1
+    explain: An expression must always produce a value, so the else is required.
+  - type: mcq
+    q: When should you use an if statement instead of a conditional expression?
+    choices: ["Never", "When the branches perform actions or get long", "When values are strings", "Only inside functions"]
+    answer: 1
+    explain: Conditional expressions are for choosing a value, not for running side effects.

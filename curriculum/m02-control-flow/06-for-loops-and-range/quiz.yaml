@@ -1,0 +1,36 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      print(list(range(1, 10, 3)))
+    answer: "[1, 4, 7]"
+    explain: Start 1, step 3, stop before 10.
+  - type: output
+    q: What does this print?
+    code: |
+      print(list(range(3, 0, -1)))
+    answer: "[3, 2, 1]"
+    explain: A negative step counts down; stop (0) is still excluded.
+  - type: mcq
+    q: Which loop gives you both the index and the item?
+    choices: ["for i, x in items:", "for i, x in enumerate(items):", "for (i, x) of items:", "for x in range(items):"]
+    answer: 1
+    explain: enumerate yields (index, item) pairs.
+  - type: mcq
+    q: How do you loop over 1 to 10 inclusive?
+    choices: ["range(10)", "range(1, 10)", "range(1, 11)", "range(1..10)"]
+    answer: 2
+    explain: The stop value is excluded, so use 11.
+  - type: output
+    q: What does this print?
+    code: |
+      for ch in "abc":
+          pass
+      print(ch)
+    answer: "c"
+    explain: The loop variable survives the loop with its last value.
+  - type: mcq
+    q: Why is naming a variable `sum` (like the old forLoop.py) a problem?
+    choices: ["It's a reserved keyword", "It hides the built-in sum() function", "Variables can't be called sum", "It isn't a problem"]
+    answer: 1
+    explain: Built-ins aren't keywords, so you can overwrite them, but then sum([1, 2]) fails.
