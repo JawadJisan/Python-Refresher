@@ -209,3 +209,43 @@ class Shop:
 - **Problem:** After `if groups["x"]:` the dict suddenly contained `"x": []`.
 - **Cause:** A `defaultdict` calls its factory on **any** lookup of a missing key, including reads.
 - **Fix:** Check membership with `"x" in groups`, or read with `groups.get("x")`, which doesn't insert.
+
+### A function that prints instead of returning
+- **Module:** m05-functions
+- **Tags:** functions, return, None
+- **Source:** basics__function.py (`doubleIt`)
+- **Problem:** `doubleIt(5) + 1` crashed with `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'`.
+- **Cause:** The function used `print(...)` and had no `return`, so it returned `None`. Printing shows text, but gives the caller nothing.
+- **Fix:** `return num * 2`, and leave printing to `main()`.
+
+### Mutable default argument shared between calls
+- **Module:** m05-functions
+- **Tags:** functions, defaults, mutability
+- **Source:** classic
+- **Problem:** `add_item("b")` returned `['a', 'b']` even though only `"b"` was passed.
+- **Cause:** A default value is evaluated **once**, when `def` runs. A `[]` default is the same list on every call.
+- **Fix:** `def add_item(item, items=None):` then `if items is None: items = []`.
+
+### `UnboundLocalError` when updating a global inside a function
+- **Module:** m05-functions
+- **Tags:** scope, global
+- **Source:** basics__scope.py (`buyThings`)
+- **Problem:** `balance = balance - price` inside a function raised `UnboundLocalError: cannot access local variable 'balance'`.
+- **Cause:** Assigning to a name anywhere in a function makes it local for the **whole** function, so the read on the right side finds an unset local.
+- **Fix:** Pass the value in and return the new one (`balance = buy(balance, price)`). `global balance` works too, but it hides state and makes testing harder.
+
+### Lambdas created in a loop all use the last value
+- **Module:** m05-functions
+- **Tags:** closures, lambda, late binding
+- **Source:** classic
+- **Problem:** `[lambda x: x * i for i in range(3)]` produced three functions that all multiplied by 2.
+- **Cause:** Closures capture the **variable**, not its value at creation time. By the time they run, `i` is 2.
+- **Fix:** Bind the current value as a default: `lambda x, i=i: x * i`.
+
+### `cards = random.shuffle(cards)` sets cards to None
+- **Module:** m05-functions
+- **Tags:** random, in-place, None
+- **Source:** classic
+- **Problem:** After shuffling, `cards` was `None`.
+- **Cause:** `random.shuffle` (like `list.sort`) works **in place** and returns `None`.
+- **Fix:** Call it on its own line, `random.shuffle(cards)`, or use `random.sample(cards, len(cards))` for a new list.

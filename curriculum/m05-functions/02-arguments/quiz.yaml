@@ -1,0 +1,36 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      def f(x, items=[]):
+          items.append(x)
+          return items
+
+      f(1)
+      print(f(2))
+    answer: "[1, 2]"
+    explain: The default list is created once and shared between calls. Use items=None.
+  - type: mcq
+    q: Which signature is valid?
+    choices: ["def f(a=1, b):", "def f(a, b=1):", "def f(a=1, *, b):", "Both B and C"]
+    answer: 3
+    explain: A required parameter can't follow a default one, except keyword-only parameters after *.
+  - type: mcq
+    q: "In `def save(data, *, overwrite=False)`, how must overwrite be passed?"
+    choices: ["Positionally only", "By keyword only: save(d, overwrite=True)", "Either way", "It can't be changed"]
+    answer: 1
+    explain: Everything after a bare * is keyword-only.
+  - type: output
+    q: What does this print?
+    code: |
+      def tag(text, open="<b>", close="</b>"):
+          return open + text + close
+
+      print(tag("hi", close="!"))
+    answer: "<b>hi!"
+    explain: Only close was overridden.
+  - type: mcq
+    q: What happens when you call a function with too few arguments?
+    choices: ["The missing ones are undefined", "The missing ones are None", "TypeError", "Nothing"]
+    answer: 2
+    explain: Python checks arity at call time, unlike JS.

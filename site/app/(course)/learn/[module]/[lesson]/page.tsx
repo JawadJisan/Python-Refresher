@@ -39,7 +39,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[module]/
   const hasQuiz = lesson.quiz.length > 0;
   const codeHtml = Object.fromEntries(
     await Promise.all(
-      lesson.quiz.flatMap((q, i) => (q.type === "output" ? [highlight(q.code, "python").then((html) => [i, html] as const)] : [])),
+      lesson.quiz.flatMap((q, i) => (q.code ? [highlight(q.code, "python").then((html) => [i, html] as const)] : [])),
     ),
   );
 

@@ -32,7 +32,7 @@ export default function Quiz({
 }: {
   itemId: string;
   questions: QuizQuestion[];
-  /** Pre-highlighted code for "output" questions, by index */
+  /** Pre-highlighted code for questions that have a `code` block, by index */
   codeHtml: Record<number, string>;
   totalExercises: number;
 }) {
@@ -79,7 +79,7 @@ export default function Quiz({
                 <Inline text={q.q} />
               </p>
 
-              {q.type === "output" && (
+              {q.code && (
                 <div
                   className="code-block mb-3 overflow-hidden rounded-xl bg-code"
                   dangerouslySetInnerHTML={{ __html: codeHtml[i] ?? "" }}

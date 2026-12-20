@@ -1,0 +1,32 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      square = lambda n: n * n
+      print(square(4))
+    answer: "16"
+    explain: A lambda is a function with an implicit return.
+  - type: mcq
+    q: How do you sort a list of dicts by their "age" key?
+    choices: ["sorted(users, key='age')", "sorted(users, key=lambda u: u['age'])", "sorted(users, lambda a, b: a['age'] - b['age'])", "users.sort('age')"]
+    answer: 1
+    explain: key takes one item and returns the value to compare by.
+  - type: output
+    q: What does this print?
+    code: |
+      words = ["kiwi", "fig", "banana"]
+      print(sorted(words, key=len))
+    answer: "['fig', 'kiwi', 'banana']"
+    explain: len is already a function; no lambda needed.
+  - type: mcq
+    q: Which can a lambda NOT contain?
+    choices: ["A conditional expression", "A function call", "A statement like if/for/return", "Arithmetic"]
+    answer: 2
+    explain: A lambda's body is a single expression.
+  - type: output
+    q: What does this print?
+    code: |
+      pairs = [("b", 2), ("a", 2), ("c", 1)]
+      print(sorted(pairs, key=lambda p: (-p[1], p[0])))
+    answer: "[('a', 2), ('b', 2), ('c', 1)]"
+    explain: The number descends (negated), then the name ascends.

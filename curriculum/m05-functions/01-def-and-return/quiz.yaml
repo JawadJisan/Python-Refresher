@@ -1,0 +1,35 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      def greet(name):
+          print("hi", name)
+
+      result = greet("Ada")
+      print(result)
+    answer: "hi Ada\nNone"
+    explain: greet prints, but returns nothing, so result is None.
+  - type: output
+    q: What does this print?
+    code: |
+      def pair():
+          return 1, 2
+
+      a, b = pair()
+      print(b, type(pair()).__name__)
+    answer: "2 tuple"
+    explain: return a, b returns one tuple.
+  - type: mcq
+    q: What does a Python function return if it has no return statement?
+    choices: ["undefined", "0", "None", "an empty string"]
+    answer: 2
+    explain: The implicit return value is None.
+  - type: mcq
+    q: Why should most functions return values instead of printing them?
+    choices: ["print is slow", "Returned values can be tested, combined and reused", "print is deprecated", "It's required by Python"]
+    answer: 1
+    explain: Printing is a side effect for humans; returning lets code use the result.
+  - type: short
+    q: What do you call the triple-quoted string on the first line of a function body?
+    answer: ["docstring", "a docstring", "doc string"]
+    explain: Docstrings document functions and appear in help().

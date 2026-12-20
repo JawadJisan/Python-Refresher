@@ -21,9 +21,9 @@ export interface Exercise {
 }
 
 export type QuizQuestion =
-  | { type: "mcq"; q: string; choices: string[]; answer: number; explain: string }
+  | { type: "mcq"; q: string; code?: string; choices: string[]; answer: number; explain: string }
   | { type: "output"; q: string; code: string; answer: string; explain: string }
-  | { type: "short"; q: string; answer: string[]; explain: string };
+  | { type: "short"; q: string; code?: string; answer: string[]; explain: string };
 
 export interface Heading {
   depth: 2 | 3;

@@ -1,0 +1,30 @@
+questions:
+  - type: mcq
+    q: Which values can `random.randint(1, 6)` return?
+    choices: ["0 to 5", "1 to 5", "1 to 6", "0 to 6"]
+    answer: 2
+    explain: randint includes both ends, unlike range.
+  - type: output
+    q: What does this print?
+    code: |
+      import random
+      cards = [1, 2, 3]
+      result = random.shuffle(cards)
+      print(result)
+    answer: "None"
+    explain: shuffle works in place and returns None.
+  - type: mcq
+    q: How do you make random results repeatable in a test?
+    choices: ["random.repeat()", "Use a seed, e.g. random.Random(42)", "Call random twice", "You can't"]
+    answer: 1
+    explain: The same seed produces the same sequence.
+  - type: mcq
+    q: Which module should generate a password-reset token?
+    choices: ["random", "secrets", "math", "string"]
+    answer: 1
+    explain: random is predictable; secrets is for security.
+  - type: mcq
+    q: "What's the difference between `random.sample(deck, 5)` and `random.choices(deck, k=5)`?"
+    choices: ["None", "sample never repeats an item; choices can", "choices never repeats an item; sample can", "sample is weighted"]
+    answer: 1
+    explain: sample is without replacement; choices is with replacement (and can be weighted).

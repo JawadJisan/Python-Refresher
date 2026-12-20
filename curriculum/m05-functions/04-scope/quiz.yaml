@@ -1,0 +1,51 @@
+questions:
+  - type: mcq
+    q: What does this raise?
+    code: |
+      total = 10
+
+      def add(n):
+          total = total + n
+
+      add(5)
+    choices: ["NameError", "UnboundLocalError", "TypeError", "Nothing, total becomes 15"]
+    answer: 1
+    explain: Assigning to total inside add makes it local for the whole function, so reading it first fails.
+  - type: output
+    q: What does this print?
+    code: |
+      for i in range(3):
+          pass
+      print(i)
+    answer: "2"
+    explain: Loops don't create a scope; i is still around.
+  - type: mcq
+    q: What does LEGB stand for?
+    choices: ["Local, Enclosing, Global, Built-in", "List, Enum, Generator, Boolean", "Local, External, Global, Base", "Lambda, Enclosing, Global, Built-in"]
+    answer: 0
+    explain: The order Python searches for a name.
+  - type: output
+    q: What does this print?
+    code: |
+      def outer():
+          n = 0
+          def inner():
+              nonlocal n
+              n += 1
+              return n
+          inner()
+          return inner()
+
+      print(outer())
+    answer: "2"
+    explain: nonlocal lets inner rebind outer's n; it's called twice.
+  - type: output
+    q: What does this print?
+    code: |
+      items = []
+      def add(x):
+          items.append(x)
+      add(1)
+      print(items)
+    answer: "[1]"
+    explain: Mutating a global object doesn't need global; only rebinding the name does.

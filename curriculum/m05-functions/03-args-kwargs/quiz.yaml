@@ -1,0 +1,38 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      def f(*args):
+          print(type(args).__name__, args)
+
+      f(1, 2)
+    answer: "tuple (1, 2)"
+    explain: "*args collects positional arguments into a tuple."
+  - type: output
+    q: What does this print?
+    code: |
+      def f(**kwargs):
+          print(kwargs)
+
+      f(a=1, b=2)
+    answer: "{'a': 1, 'b': 2}"
+    explain: "**kwargs collects keyword arguments into a dict."
+  - type: output
+    q: What does this print?
+    code: |
+      def all_sum(num1, num2, *numbers):
+          return numbers
+
+      print(all_sum(45, 45, 50))
+    answer: "(50,)"
+    explain: The first two arguments fill num1 and num2; only the rest go into *numbers.
+  - type: mcq
+    q: "Given `nums = [1, 2, 3]`, which call passes three separate arguments?"
+    choices: ["f(nums)", "f(*nums)", "f(**nums)", "f([*nums])"]
+    answer: 1
+    explain: A single star at the call site spreads an iterable into positional arguments.
+  - type: mcq
+    q: Which signature order is valid?
+    choices: ["def f(**kw, *args)", "def f(*args, a, **kw)", "def f(**kw, a)", "def f(*args, *more)"]
+    answer: 1
+    explain: Regular params, then *args, then keyword-only params, then **kwargs.

@@ -87,12 +87,13 @@ function dedent(text: string): string {
 function normaliseQuiz(raw: unknown): QuizQuestion[] {
   const questions = ((raw as { questions?: unknown[] })?.questions ?? []) as Record<string, unknown>[];
   return questions.map((q) => {
-    const base = { q: String(q.q ?? ""), explain: String(q.explain ?? "") };
+    const code = q.code ? String(q.code).replace(/\n$/, "") : undefined;
+    const base = { q: String(q.q ?? ""), explain: String(q.explain ?? ""), ...(code ? { code } : {}) };
     if (q.type === "mcq") {
       return { type: "mcq", ...base, choices: (q.choices as unknown[]).map(String), answer: Number(q.answer) };
     }
     if (q.type === "output") {
-      return { type: "output", ...base, code: String(q.code ?? "").replace(/\n$/, ""), answer: String(q.answer) };
+      return { type: "output", ...base, code: code ?? "", answer: String(q.answer) };
     }
     const answers = Array.isArray(q.answer) ? q.answer : [q.answer];
     return { type: "short", ...base, answer: answers.map(String) };
