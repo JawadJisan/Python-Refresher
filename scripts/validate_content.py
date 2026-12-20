@@ -62,8 +62,15 @@ def check_quiz(path: Path) -> None:
     if not path.exists():
         problem(path, "missing")
         return
+    text = path.read_text(encoding="utf-8")
+    # The site parses YAML with the stricter JS `yaml` package, which rejects an unquoted
+    # value containing ": " (PyYAML lets some through). Catch it here first.
+    for n, line in enumerate(text.splitlines(), 1):
+        m = re.match(r"\s*-?\s*(\w+): (.*)$", line)
+        if m and m.group(2)[:1] not in ("'", '"', "|", ">", "[", "{") and ": " in m.group(2):
+            problem(path, f"line {n}: quote the value of '{m.group(1)}' (it contains ': ')")
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        data = yaml.safe_load(text) or {}
     except yaml.YAMLError as err:
         mark = getattr(err, "problem_mark", None)
         where = f" (line {mark.line + 1})" if mark else ""

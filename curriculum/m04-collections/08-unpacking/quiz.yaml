@@ -1,0 +1,34 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      first, *rest = [1, 2, 3]
+      print(first, rest)
+    answer: "1 [2, 3]"
+    explain: The starred name collects the remaining items as a list.
+  - type: output
+    q: What does this print?
+    code: |
+      a, b = 1, 2
+      a, b = b, a
+      print(a, b)
+    answer: "2 1"
+    explain: The right side (b, a) is built first, then unpacked.
+  - type: mcq
+    q: What does `a, b = [1, 2, 3]` do?
+    choices: ["a=1, b=2", "a=1, b=[2, 3]", "ValueError: too many values to unpack", "a=[1, 2], b=3"]
+    answer: 2
+    explain: The counts must match unless you use a starred name.
+  - type: output
+    q: What does this print?
+    code: |
+      print({**{"a": 1, "b": 2}, "b": 3})
+    answer: "{'a': 1, 'b': 3}"
+    explain: Later keys win when spreading dicts.
+  - type: output
+    q: What does this print?
+    code: |
+      *init, last = "abc"
+      print(init, last)
+    answer: "['a', 'b'] c"
+    explain: Strings are iterable too; the starred part is a list.

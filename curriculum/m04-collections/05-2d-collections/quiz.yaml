@@ -1,0 +1,32 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      grid = [[0] * 2] * 2
+      grid[0][0] = 9
+      print(grid)
+    answer: "[[9, 0], [9, 0]]"
+    explain: Both rows are the same list object. Build rows with a comprehension instead.
+  - type: output
+    q: What does this print?
+    code: |
+      grid = [[1, 2, 3], [4, 5, 6]]
+      print(grid[1][0], len(grid), len(grid[0]))
+    answer: "4 2 3"
+    explain: grid[row][col]; 2 rows, 3 columns.
+  - type: output
+    q: What does this print?
+    code: |
+      print(list(zip(*[[1, 2], [3, 4]])))
+    answer: "[(1, 3), (2, 4)]"
+    explain: zip(*grid) pairs up the columns, which is a transpose (as tuples).
+  - type: mcq
+    q: How do you safely copy a grid so editing the copy doesn't affect the original?
+    choices: ["grid.copy()", "grid[:]", "[row[:] for row in grid]", "list(grid)"]
+    answer: 2
+    explain: The first, second and fourth only copy the outer list; the rows are still shared.
+  - type: mcq
+    q: Which expression gives the names from `users`, a list of dicts?
+    choices: ["users.name", "users['name']", "[u['name'] for u in users]", "users.map('name')"]
+    answer: 2
+    explain: A list comprehension over the records.

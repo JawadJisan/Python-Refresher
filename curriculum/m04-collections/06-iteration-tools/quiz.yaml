@@ -1,0 +1,37 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      print(list(zip([1, 2, 3], "ab")))
+    answer: "[(1, 'a'), (2, 'b')]"
+    explain: zip stops at the shortest input.
+  - type: output
+    q: What does this print?
+    code: |
+      print(sorted(["b", "C", "a"]))
+    answer: "['C', 'a', 'b']"
+    explain: Uppercase letters sort before lowercase. Use key=str.lower.
+  - type: mcq
+    q: What's the difference between `items.sort()` and `sorted(items)`?
+    choices: ["None", "sort() works on any iterable", "sorted() returns a new list; sort() changes items and returns None", "sorted() is in place"]
+    answer: 2
+    explain: Prefer sorted() unless you deliberately want to modify the list.
+  - type: output
+    q: What does this print?
+    code: |
+      scores = {"ada": 90, "bo": 95}
+      print(max(scores), max(scores, key=scores.get))
+    answer: "bo bo"
+    explain: max(d) compares keys ("bo" > "ada"); key=d.get compares values. Here both happen to be bo.
+  - type: output
+    q: What does this print?
+    code: |
+      pairs = enumerate("ab")
+      print(list(pairs), list(pairs))
+    answer: "[(0, 'a'), (1, 'b')] []"
+    explain: Iterators are consumed once.
+  - type: mcq
+    q: Which call checks that every score is above 50?
+    choices: ["all(s > 50 for s in scores)", "any(s > 50 for s in scores)", "scores.every(s > 50)", "min(scores > 50)"]
+    answer: 0
+    explain: all() is True only if every item is truthy.

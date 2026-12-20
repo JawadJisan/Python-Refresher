@@ -1,0 +1,39 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      items = [3, 1, 2]
+      result = items.sort()
+      print(result, items)
+    answer: "None [1, 2, 3]"
+    explain: Methods that modify a list in place return None.
+  - type: output
+    q: What does this print?
+    code: |
+      a = [1, 2]
+      b = a
+      b.append(3)
+      print(a)
+    answer: "[1, 2, 3]"
+    explain: b = a doesn't copy; both names point to one list.
+  - type: mcq
+    q: Which is the Python version of JS's `arr.push(x)`?
+    choices: ["arr.push(x)", "arr.add(x)", "arr.append(x)", "arr.insert(x)"]
+    answer: 2
+    explain: append adds one item to the end; extend adds many.
+  - type: mcq
+    q: What happens with `[1, 2].remove(5)`?
+    choices: ["Nothing", "Returns False", "ValueError", "Returns -1"]
+    answer: 2
+    explain: remove raises when the value isn't there; check `in` first.
+  - type: output
+    q: What does this print?
+    code: |
+      nums = [10, 20, 30]
+      print(nums.pop(), nums)
+    answer: "30 [10, 20]"
+    explain: pop removes and returns the last item.
+  - type: short
+    q: Name one way to make a shallow copy of a list called `a`.
+    answer: ["a.copy()", "a[:]", "list(a)", "copy", "a.copy"]
+    explain: a.copy(), a[:] and list(a) all create a new list with the same items.

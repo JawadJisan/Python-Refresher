@@ -1,0 +1,38 @@
+questions:
+  - type: mcq
+    q: What does `d["missing"]` do when the key isn't there?
+    choices: ["Returns None", "Returns undefined", "Raises KeyError", "Returns an empty string"]
+    answer: 2
+    explain: Use d.get("missing") or d.get("missing", default) for a soft lookup.
+  - type: output
+    q: What does this print?
+    code: |
+      d = {"a": 1}
+      print(d.get("b", 0) + d.get("a", 0))
+    answer: "1"
+    explain: get returns the default 0 for "b" and 1 for "a".
+  - type: mcq
+    q: How do you loop over keys AND values?
+    choices: ["for k, v in d:", "for k, v in d.items():", "for (k, v) of d:", "for k, v in d.entries():"]
+    answer: 1
+    explain: items() yields (key, value) pairs.
+  - type: output
+    q: What does this print?
+    code: |
+      print({"a": 1, "b": 2} | {"b": 3})
+    answer: "{'a': 1, 'b': 3}"
+    explain: The | merge creates a new dict; values from the right side win.
+  - type: mcq
+    q: Which of these can NOT be a dict key?
+    choices: ['"name"', "42", "(1, 2)", "[1, 2]"]
+    answer: 3
+    explain: Lists are mutable, so they're unhashable.
+  - type: output
+    q: What does this print?
+    code: |
+      groups = {}
+      groups.setdefault("x", []).append(1)
+      groups.setdefault("x", []).append(2)
+      print(groups)
+    answer: "{'x': [1, 2]}"
+    explain: setdefault only inserts the default the first time and returns the existing list after that.

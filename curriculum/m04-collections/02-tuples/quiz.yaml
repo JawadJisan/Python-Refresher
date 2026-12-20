@@ -1,0 +1,29 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      x = 1, 2
+      print(type(x).__name__)
+    answer: "tuple"
+    explain: The comma makes the tuple; parentheses are optional.
+  - type: mcq
+    q: Which of these is a one-item tuple?
+    choices: ["(5)", "(5,)", "[5]", "tuple 5"]
+    answer: 1
+    explain: Without the trailing comma, (5) is just 5 in parentheses.
+  - type: output
+    q: What does this print?
+    code: |
+      print(sorted([(2, "b"), (1, "z"), (2, "a")]))
+    answer: "[(1, 'z'), (2, 'a'), (2, 'b')]"
+    explain: Tuples compare by first item, then the second, and so on.
+  - type: mcq
+    q: What does `t = ([1], [2]); t[0].append(9)` do?
+    choices: ["TypeError, tuples are immutable", "Works: t becomes ([1, 9], [2])", "Creates a new tuple", "SyntaxError"]
+    answer: 1
+    explain: The tuple can't change which objects it holds, but a list inside it is still mutable.
+  - type: mcq
+    q: Why can a tuple be a dict key when a list can't?
+    choices: ["Tuples are smaller", "Tuples are immutable (hashable)", "Lists are ordered", "Dicts only accept tuples"]
+    answer: 1
+    explain: Keys must be hashable, which requires immutability.

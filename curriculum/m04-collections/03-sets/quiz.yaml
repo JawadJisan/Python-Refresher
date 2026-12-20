@@ -1,0 +1,31 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      print(type({}).__name__, type(set()).__name__)
+    answer: "dict set"
+    explain: "{} is an empty dict; use set() for an empty set."
+  - type: output
+    q: What does this print?
+    code: |
+      a = {1, 2, 3}
+      b = {2, 3, 4}
+      print(sorted(a & b), sorted(a - b))
+    answer: "[2, 3] [1]"
+    explain: "& is intersection, - is difference."
+  - type: mcq
+    q: Why prefer `x in some_set` over `x in some_list` in a big loop?
+    choices: ["Sets are sorted", "Set lookup is O(1), list lookup is O(n)", "Lists can't use in", "No difference"]
+    answer: 1
+    explain: Sets use hashing; lists are scanned item by item.
+  - type: mcq
+    q: Which removes an item WITHOUT raising if it's missing?
+    choices: ["s.remove(x)", "s.discard(x)", "s.pop(x)", "del s[x]"]
+    answer: 1
+    explain: discard is forgiving; remove raises KeyError.
+  - type: output
+    q: What does this print?
+    code: |
+      print(list(dict.fromkeys([3, 1, 3, 2, 1])))
+    answer: "[3, 1, 2]"
+    explain: dict keys are unique and keep insertion order, so you get an order-preserving dedupe.

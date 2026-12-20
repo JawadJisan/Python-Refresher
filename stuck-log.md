@@ -185,3 +185,27 @@ class Shop:
 - **Problem:** After calling `course.upper()` and `course.replace(...)`, `course` still printed the original text.
 - **Cause:** Strings are immutable. Every method returns a **new** string, and the result was discarded.
 - **Fix:** Assign the result: `course = course.upper()`.
+
+### `[[0] * 3] * 3` puts the same row in the grid three times
+- **Module:** m04-collections
+- **Tags:** lists, 2d, aliasing
+- **Source:** classic
+- **Problem:** Setting `board[0][0] = "X"` put an X in the first column of every row.
+- **Cause:** `* 3` copies the **reference** to the inner list, not the list itself, so all three rows are one object.
+- **Fix:** Build each row separately: `[[0] * 3 for _ in range(3)]`.
+
+### `b = a` doesn't copy a list
+- **Module:** m04-collections
+- **Tags:** lists, aliasing, mutability
+- **Source:** classic
+- **Problem:** Appending to `b` also changed `a`, and a function that appended to its argument changed the caller's list.
+- **Cause:** Assignment and argument passing bind another **name** to the same object. Nothing is copied (same as JS arrays).
+- **Fix:** Copy explicitly when you need independence: `b = a.copy()`, `a[:]` or `list(a)`. Use `copy.deepcopy` for nested data.
+
+### Just reading a missing key on a `defaultdict` creates it
+- **Module:** m04-collections
+- **Tags:** dicts, defaultdict
+- **Source:** classic
+- **Problem:** After `if groups["x"]:` the dict suddenly contained `"x": []`.
+- **Cause:** A `defaultdict` calls its factory on **any** lookup of a missing key, including reads.
+- **Fix:** Check membership with `"x" in groups`, or read with `groups.get("x")`, which doesn't insert.

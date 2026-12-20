@@ -1,0 +1,36 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      from collections import Counter
+      c = Counter("banana")
+      print(c["a"], c["z"])
+    answer: "3 0"
+    explain: Missing keys read as 0 in a Counter.
+  - type: mcq
+    q: How do you create a dict that auto-creates an empty list for new keys?
+    choices: ["defaultdict(list())", "defaultdict(list)", "dict(default=list)", "{}.setdefault(list)"]
+    answer: 1
+    explain: Pass the factory function itself, not a call to it.
+  - type: mcq
+    q: Why use a deque instead of a list as a queue?
+    choices: ["It's sorted", "popleft() is O(1); list.pop(0) is O(n)", "It's immutable", "Lists can't remove items"]
+    answer: 1
+    explain: Removing from the front of a list shifts every other item.
+  - type: output
+    q: What does this print?
+    code: |
+      from collections import deque
+      d = deque(maxlen=2)
+      for x in [1, 2, 3]:
+          d.append(x)
+      print(list(d))
+    answer: "[2, 3]"
+    explain: With maxlen, the oldest item falls off.
+  - type: output
+    q: What does this print?
+    code: |
+      from collections import Counter
+      print(Counter("aab").most_common(1))
+    answer: "[('a', 2)]"
+    explain: most_common(n) returns (item, count) pairs.
