@@ -1,0 +1,28 @@
+questions:
+  - type: mcq
+    q: What does opening a file with mode "w" do to existing content?
+    choices: ["Appends to it", "Erases it immediately", "Fails", "Keeps it until you write"]
+    answer: 1
+    explain: Use "a" to add to the end, or "x" to refuse to overwrite.
+  - type: mcq
+    q: "Why did the original message.txt end up as \"I lover youI lover you\"?"
+    choices: ["A Windows bug", "write() doesn't add a newline", "The file was opened twice", "UTF-8"]
+    answer: 1
+    explain: Add \n yourself, or use print(..., file=f).
+  - type: mcq
+    q: Why pass encoding="utf-8" explicitly?
+    choices: ["It's faster", "The default depends on the OS (often cp1252 on Windows)", "Python requires it", "For binary files"]
+    answer: 1
+    explain: An explicit encoding makes the file portable.
+  - type: output
+    q: What does this print?
+    code: |
+      lines = ["a\n", "b\n"]
+      print([line == "a" for line in lines], [line.rstrip("\n") == "a" for line in lines])
+    answer: "[False, False] [True, False]"
+    explain: Lines read from a file keep their newline character.
+  - type: mcq
+    q: What's the most memory-friendly way to process a 5 GB log file?
+    choices: ["f.read()", "f.readlines()", "for line in f:", "Path.read_text()"]
+    answer: 2
+    explain: Iterating over the file reads one line at a time.

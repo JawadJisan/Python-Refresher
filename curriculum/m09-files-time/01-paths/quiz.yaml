@@ -1,0 +1,29 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      from pathlib import PurePosixPath
+      p = PurePosixPath("data/2026/report.csv")
+      print(p.name, p.stem, p.suffix)
+    answer: "report.csv report .csv"
+    explain: name is the last part, stem drops the suffix, suffix includes the dot.
+  - type: mcq
+    q: How do you join path parts with pathlib?
+    choices: ['Path("a") + "b"', 'Path("a") / "b"', 'Path.join("a", "b")', '"a" & "b"']
+    answer: 1
+    explain: The / operator is overloaded (a dunder method from M7!).
+  - type: mcq
+    q: How do you reliably find a data file that sits next to your script?
+    choices: ['open("data.csv")', 'Path(__file__).parent / "data.csv"', 'Path.cwd() / "data.csv"', 'Path.home() / "data.csv"']
+    answer: 1
+    explain: Relative paths depend on where the program was started from.
+  - type: mcq
+    q: Which call creates nested folders without failing if they already exist?
+    choices: ["p.mkdir()", "p.mkdir(parents=True, exist_ok=True)", "os.mkdir(p)", "p.touch()"]
+    answer: 1
+    explain: It's the equivalent of mkdir -p.
+  - type: mcq
+    q: "What's wrong with the string \"C:\\new\\table.csv\"?"
+    choices: ["Nothing", "\\n and \\t are escape sequences (newline and tab)", "Windows paths are not allowed", "It needs quotes"]
+    answer: 1
+    explain: Use forward slashes, a raw string, or Path.

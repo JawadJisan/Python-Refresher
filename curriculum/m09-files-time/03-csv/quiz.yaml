@@ -1,0 +1,27 @@
+questions:
+  - type: mcq
+    q: Why not parse CSV with line.split(",")?
+    choices: ["It's slow", "Fields can contain quoted commas, quotes and newlines", "split doesn't work on strings", "It's deprecated"]
+    answer: 1
+    explain: The csv module handles quoting properly.
+  - type: mcq
+    q: Which argument prevents blank lines between rows on Windows?
+    choices: ['encoding="utf-8"', 'newline=""', 'mode="wb"', 'delimiter=","']
+    answer: 1
+    explain: The csv module manages line endings itself.
+  - type: mcq
+    q: What type is row["score"] from a DictReader?
+    choices: ["int", "float", "str", "It depends on the value"]
+    answer: 2
+    explain: CSV is text; convert values yourself.
+  - type: output
+    q: What does this print?
+    code: |
+      print(sorted(["9", "10", "100"]))
+    answer: "['10', '100', '9']"
+    explain: Strings compare character by character, so sort with key=int.
+  - type: mcq
+    q: How do you parse CSV that's already in a string?
+    choices: ["csv.reader(text)", "csv.DictReader(io.StringIO(text))", "json.loads(text)", "text.csv()"]
+    answer: 1
+    explain: StringIO makes a string behave like a file.
