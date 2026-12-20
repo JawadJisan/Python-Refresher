@@ -1,0 +1,34 @@
+questions:
+  - type: output
+    q: What does this print?
+    code: |
+      s = "Python"
+      print(s[-1], s[:2], s[-3:])
+    answer: "n Py hon"
+    explain: Negative indexes count from the end; slices exclude stop.
+  - type: output
+    q: What does this print?
+    code: |
+      print("hello"[::-1])
+    answer: "olleh"
+    explain: A step of -1 walks backwards through the whole string.
+  - type: mcq
+    q: What does `"abc"[1:100]` do?
+    choices: ["IndexError", 'Returns "bc"', 'Returns ""', 'Returns "abc"']
+    answer: 1
+    explain: Slices clamp to the string's bounds and never raise.
+  - type: mcq
+    q: What does `"abc"[5]` do?
+    choices: ["IndexError", 'Returns ""', "Returns None", 'Returns "c"']
+    answer: 0
+    explain: A single index out of range raises IndexError; only slices are forgiving.
+  - type: output
+    q: What does this print?
+    code: |
+      print("0123456789"[1:8:3])
+    answer: "147"
+    explain: Start at index 1, step 3, stop before index 8.
+  - type: short
+    q: How many characters does `s[2:7]` contain (assuming s is long enough)?
+    answer: ["5", "five"]
+    explain: A slice has stop - start items.

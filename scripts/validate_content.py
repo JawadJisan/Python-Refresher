@@ -67,7 +67,8 @@ def check_quiz(path: Path) -> None:
     except yaml.YAMLError as err:
         mark = getattr(err, "problem_mark", None)
         where = f" (line {mark.line + 1})" if mark else ""
-        problem(path, f"invalid YAML{where}: quote values containing ': ' or starting with a backtick")
+        hint = "quote values containing ': ' or starting with a backtick"
+        problem(path, f"invalid YAML{where}: {hint}")
         return
     qs = data.get("questions") or []
     if not 5 <= len(qs) <= 10:

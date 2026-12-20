@@ -1,0 +1,34 @@
+questions:
+  - type: mcq
+    q: Why should regex patterns be raw strings, like r"\d+"?
+    choices: ["They run faster", "So backslashes reach the regex engine unchanged", "Regex requires them", "To allow Unicode"]
+    answer: 1
+    explain: 'Without r, "\b" becomes a backspace character instead of a word boundary.'
+  - type: mcq
+    q: Which function checks that the WHOLE string matches?
+    choices: ["re.match", "re.search", "re.fullmatch", "re.findall"]
+    answer: 2
+    explain: re.match only anchors at the start; fullmatch anchors both ends.
+  - type: output
+    q: What does this print?
+    code: |
+      import re
+      print(re.findall(r"\d+", "a1b22c333"))
+    answer: "['1', '22', '333']"
+    explain: findall returns every match as a list of strings.
+  - type: output
+    q: What does this print?
+    code: |
+      import re
+      print(re.sub(r"\s+", "-", "a  b   c"))
+    answer: "a-b-c"
+    explain: Unlike JS, re.sub replaces all matches by default.
+  - type: mcq
+    q: What does re.search return when there's no match?
+    choices: ['""', "False", "None", "It raises an error"]
+    answer: 2
+    explain: Check `if m:` before calling m.group().
+  - type: short
+    q: Which inline group syntax names a group "year" in Python?
+    answer: ["(?P<year>...)", "?P<year>", "(?P<year>)"]
+    explain: Python uses (?P<name>...), and you read it with m["year"].

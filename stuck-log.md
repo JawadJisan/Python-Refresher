@@ -161,3 +161,27 @@ class Shop:
 - **Problem:** Monkeypatching `time.sleep` in a test didn't stop `countdown()` from really sleeping.
 - **Cause:** Default values are evaluated **once**, when `def` runs, so the parameter still points at the original function.
 - **Fix:** Pass the fake explicitly (`countdown(3, sleep=fake)`), patch the caller's lookup, or use `sleep=None` and resolve it inside the function.
+
+### `re.match` accepts `"12abc"` as a number
+- **Module:** m03-strings
+- **Tags:** regex, validation
+- **Source:** classic
+- **Problem:** A "digits only" check with `re.match(r"\d+", text)` let `"12abc"` through.
+- **Cause:** `re.match` anchors only at the **start** of the string. Anything can follow the match.
+- **Fix:** Validate with `re.fullmatch(r"\d+", text)`, or anchor both ends with `^...$` (and beware that `$` also matches before a trailing newline).
+
+### `"\b"` in a regex is a backspace, not a word boundary
+- **Module:** m03-strings
+- **Tags:** regex, strings, escapes
+- **Source:** classic
+- **Problem:** `re.findall("\bcat\b", "a cat")` found nothing.
+- **Cause:** In a normal string literal, `\b` is the backspace character (`\x08`), so the regex engine never sees a word boundary.
+- **Fix:** Always write patterns as raw strings: `r"\bcat\b"`.
+
+### `s.upper()` on its own line does nothing
+- **Module:** m03-strings
+- **Tags:** strings, immutability
+- **Source:** curriculum/m03-strings/originals/mosh__string.py
+- **Problem:** After calling `course.upper()` and `course.replace(...)`, `course` still printed the original text.
+- **Cause:** Strings are immutable. Every method returns a **new** string, and the result was discarded.
+- **Fix:** Assign the result: `course = course.upper()`.

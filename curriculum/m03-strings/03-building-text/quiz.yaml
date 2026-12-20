@@ -1,0 +1,28 @@
+questions:
+  - type: mcq
+    q: How do you left-align `name` to a width stored in the variable `w`?
+    choices: ['f"{name:<w}"', 'f"{name:<{w}}"', 'f"{name}.ljust(w)"', 'f"{name:w<}"']
+    answer: 1
+    explain: Nested braces evaluate w inside the format spec.
+  - type: output
+    q: What does this print?
+    code: |
+      print("7".zfill(3), "hi".center(6, "*"))
+    answer: "007 **hi**"
+    explain: zfill pads with zeros on the left; center pads both sides.
+  - type: output
+    q: What does this print?
+    code: |
+      print("%s has %d cats" % ("Ada", 3))
+    answer: "Ada has 3 cats"
+    explain: The legacy printf-style operator. You'll still see it in logging calls.
+  - type: mcq
+    q: Which module wraps long text to a given width?
+    choices: ["string", "wrap", "textwrap", "fmt"]
+    answer: 2
+    explain: textwrap.wrap / fill / shorten / dedent.
+  - type: mcq
+    q: What's the best way to build a big multi-line string in a loop?
+    choices: ["s += line + '\\n' each time", "Append to a list, then '\\n'.join(lines)", "Use print with end=''", "Use a global variable"]
+    answer: 1
+    explain: join once at the end. It's clearer and avoids repeated string copies.
