@@ -9,7 +9,8 @@ course for teaching. Every lesson is short and ends with something to *do*:
 - A **recall quiz**, **common mistakes**, and a **"teach it"** note for running it in class
 - ⭐ **Projects** come with a spec, starter code, a step-by-step guide, tests and a solution
 
-The interactive playground in [`site/`](site/) runs all of this in the browser with Pyodide.
+**Live playground: https://python-refresher-phi.vercel.app** (source in [`site/`](site/)). It runs all of
+this in the browser with Pyodide, so students only need the link.
 
 ## Quick start
 

@@ -10,6 +10,7 @@ const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: [
 const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://python-refresher-phi.vercel.app"),
   title: { default: "Python Refresher: see it run", template: "%s · Python Refresher" },
   description:
     "Fast, interactive Python refreshers for JavaScript developers: runnable examples, exercises with tests, quizzes and projects, all in the browser.",
