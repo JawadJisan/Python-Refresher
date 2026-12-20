@@ -26,6 +26,18 @@ Work on an exercise: open `…/exercises/ex01_*.py`, read the docstring, replace
 Stuck? Peek at `…/solutions/`. Hit a confusing bug? Add it to [`stuck-log.md`](stuck-log.md); it
 becomes a card on the playground's **Common pitfalls** page.
 
+## Run the playground site
+
+```bash
+cd site
+npm install
+npm run dev                  # http://localhost:3000, content is read from ../curriculum
+npm run build                # static build (what Vercel runs)
+```
+
+Edit any `lesson.md`, `quiz.yaml` or exercise and the site picks it up on reload. The first **Run**
+downloads Pyodide (~10 MB, cached by the browser after that).
+
 ## Repo layout
 
 ```
