@@ -118,6 +118,10 @@ export default async function LessonPage({ params }: PageProps<"/learn/[module]/
                 totalExercises={lesson.exercises.length}
                 hasQuiz={hasQuiz}
                 prompt={<Markdown tryable={false}>{ex.prompt}</Markdown>}
+                packages={lesson.packages}
+                localCommand={
+                  lesson.exerciseRuntime === "local" ? `uv run pytest ${lesson.dir}/tests/test_${ex.name}.py` : undefined
+                }
               />
             ))}
           </section>

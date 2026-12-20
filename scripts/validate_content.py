@@ -13,6 +13,9 @@ Lesson contract (curriculum/mNN-slug/NN-lesson-slug/):
 
 Project contract (curriculum/mNN-slug/projects/<slug>/):
   SPEC.md (frontmatter: title, summary, runtime), GUIDE.md, starter/, solution/, tests/
+
+Reference modules (module.yaml has `kind: reference`, e.g. the PyQt5 module) are code + docs to
+run locally: exercises and project tests are optional there, everything else still applies.
 """
 
 from __future__ import annotations
@@ -50,8 +53,9 @@ def check_meta(path: Path, meta: dict) -> None:
     for key in ("title", "summary", "runtime"):
         if not meta.get(key):
             problem(path, f"frontmatter missing '{key}'")
-    if meta.get("runtime") and meta["runtime"] not in RUNTIMES:
-        problem(path, f"runtime must be one of {sorted(RUNTIMES)}")
+    for key in ("runtime", "exercise_runtime"):
+        if meta.get(key) and meta[key] not in RUNTIMES:
+            problem(path, f"{key} must be one of {sorted(RUNTIMES)}")
 
 
 def check_quiz(path: Path) -> None:
@@ -79,7 +83,7 @@ def check_quiz(path: Path) -> None:
             problem(path, f"Q{i}: output question needs code")
 
 
-def check_lesson(lesson: Path) -> None:
+def check_lesson(lesson: Path, reference: bool = False) -> None:
     md = lesson / "lesson.md"
     if not md.exists():
         problem(lesson, "missing lesson.md")
@@ -101,7 +105,7 @@ def check_lesson(lesson: Path) -> None:
         problem(lesson, "needs at least one examples/*.py")
 
     starters = sorted((lesson / "exercises").glob("ex*.py"))
-    if not 3 <= len(starters) <= 5:
+    if not (reference and not starters) and not 3 <= len(starters) <= 5:
         problem(lesson, f"needs 3-5 exercises, has {len(starters)}")
     for starter in starters:
         name = starter.stem
@@ -116,7 +120,7 @@ def check_lesson(lesson: Path) -> None:
     check_quiz(lesson / "quiz.yaml")
 
 
-def check_project(project: Path) -> None:
+def check_project(project: Path, reference: bool = False) -> None:
     spec = project / "SPEC.md"
     if spec.exists():
         meta, _ = frontmatter(spec)
@@ -125,7 +129,7 @@ def check_project(project: Path) -> None:
         problem(project, "missing SPEC.md")
     if not (project / "GUIDE.md").exists():
         problem(project, "missing GUIDE.md")
-    for d in ("starter", "solution", "tests"):
+    for d in ("starter", "solution") if reference else ("starter", "solution", "tests"):
         if not (project / d).is_dir() or not any((project / d).iterdir()):
             problem(project, f"missing or empty {d}/")
 
@@ -144,11 +148,12 @@ def main() -> int:
         for key in ("title", "summary"):
             if not meta.get(key):
                 problem(meta_file, f"missing '{key}'")
+        reference = meta.get("kind") == "reference"
         for lesson in sorted(p for p in module.iterdir() if re.match(r"\d\d-", p.name)):
-            check_lesson(lesson)
+            check_lesson(lesson, reference)
             lessons += 1
         for project in sorted((module / "projects").glob("*/")):
-            check_project(project)
+            check_project(project, reference)
             projects += 1
 
     if problems:

@@ -29,12 +29,16 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[proj
   const mod = getModule(project.moduleSlug)!;
   const { prev, next } = getNeighbours(project.id);
 
-  // Single-file projects get a live editor wired to the project's tests.
-  const starter = project.starter[0];
+  // Browser projects get a live editor wired to the project's tests. Multi-file projects get
+  // one tab per file; main.py (or the file with the game loop) opens first.
+  const editable = project.starter.filter((f) => f.path.endsWith(".py"));
+  const starter = editable.find((f) => f.path === "main.py") ?? editable[0];
+  const others = editable.filter((f) => f !== starter);
   const name = starter?.path.replace(/\.py$/, "") ?? "";
-  const test = project.tests.find((t) => t.path.startsWith("test_"));
+  const test = project.tests.find((t) => /(^|\/)test_[^/]*\.py$/.test(t.path));
   const solution = project.solution.find((s) => s.path === starter?.path);
-  const runnable = project.runtime === "browser" && project.starter.length === 1 && starter && test;
+  const multi = others.length > 0 || project.tests.length > 1;
+  const runnable = project.runtime === "browser" && starter && test;
 
   const toc = [
     { depth: 2 as const, text: "Spec", id: "spec" },
@@ -91,6 +95,10 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[proj
               hasQuiz={false}
               starterDir="starter"
               testFileName={test.path}
+              extraFiles={others}
+              extraSolutions={others.map((f) => project.solution.find((s) => s.path === f.path)).filter((s) => s !== undefined)}
+              tests={multi ? project.tests : undefined}
+              packages={project.packages}
             />
           ) : (
             <div className="mt-4 space-y-4">

@@ -49,6 +49,8 @@ export interface LessonMeta {
 export interface Lesson extends LessonMeta {
   dir: string;
   packages: string[];
+  /** "local" when the exercise tests need a real Python (threads, servers, GUI) */
+  exerciseRuntime: Runtime;
   body: string;
   headings: Heading[];
   examples: SourceFile[];
@@ -70,6 +72,7 @@ export interface ProjectMeta {
 
 export interface Project extends ProjectMeta {
   dir: string;
+  packages: string[];
   skills: string[];
   spec: string;
   guide: string;
