@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python multiverse</title>
+<meta name="claude:search" content="A 3D universe of Python concepts. Each module is a glowing planet, each concept a moon orbiting it, and light bridges connect every concept to the ones it builds on. Fly between worlds, send a ripple from Variables to see everything it powers, or watch a cinematic journey from variables to OOP or FastAPI. Like a space map, galaxy explorer or skill tree in 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04060c;--ink:#eef3fa;--mut:#9fb0c6;--yel:#ffd43b;--glass:rgba(10,16,30,.78);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#c{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.ui{position:fixed;z-index:2}
+#hd{left:max(3vw,16px);top:16px;max-width:min(440px,calc(100% - 32px));pointer-events:none}
+#hd h1{font-size:clamp(30px,4vw,46px)}
+#hd p{margin:8px 0 0;color:var(--mut);font-size:15px;max-width:40ch}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mut);z-index:1}
+#jr{right:max(3vw,16px);top:16px;display:flex;flex-direction:column;gap:8px;align-items:stretch;width:230px}
+#jr .t{font-size:13.5px;color:var(--mut);margin-bottom:-2px}
+.b{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:8px 14px;text-align:left;font-weight:600;font-size:15px;backdrop-filter:blur(6px)}
+.b:hover{border-color:var(--yel)}
+.b.on{background:var(--yel);color:#121212;border-color:var(--yel)}
+.b small{display:block;font-weight:400;font-size:13px;color:inherit;opacity:.75}
+#card{right:max(3vw,16px);bottom:16px;width:min(380px,calc(100% - 32px));background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(8px);transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility .5s;max-height:62vh;overflow-y:auto}
+#card.open{transform:none;visibility:visible}
+#card h2{font-size:28px;margin:2px 0 6px}
+#card .m{font-size:13.5px;font-weight:600}
+#card p{margin:0 0 10px;color:#d6e0ec;font-size:15px}
+#card pre{background:rgba(0,0,0,.45);border-radius:10px;padding:10px 12px;margin:0 0 10px;font:13px/1.5 "JetBrains Mono",monospace;overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chip{border:0;border-radius:99px;padding:5px 11px;min-height:32px;background:rgba(255,255,255,.1);color:var(--ink);font-size:13.5px;display:inline-flex;gap:6px;align-items:center}
+.chip i{width:9px;height:9px;border-radius:50%}
+.lb{font-size:13.5px;color:var(--mut);margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.row .b{flex:1 1 140px;text-align:center}
+#x{float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;margin:-6px -6px 0 8px}
+#cap{left:50%;bottom:16px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;width:min(620px,calc(100% - 32px));background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 18px;backdrop-filter:blur(8px);transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility .5s}
+#cap.open{transform:translate(-50%,0);visibility:visible}
+#cap .s{font-size:13.5px;color:var(--mut)}
+#cap h3{font-size:24px;margin:2px 0 4px}
+#cap p{margin:0;font-size:15px;color:#d6e0ec}
+#cap .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:12px;overflow:hidden}
+#cap .bar i{display:block;height:100%;background:var(--yel);width:0;transition:width .6s}
+#cap .ctl{display:flex;gap:8px;margin-top:10px}
+#cap .ctl .b{min-height:40px;text-align:center;flex:0 0 auto}
+#tip{position:fixed;z-index:3;pointer-events:none;background:#fff;color:#111;font-weight:600;font-size:14px;padding:5px 10px;border-radius:8px;display:none;white-space:nowrap}
+#help{left:max(3vw,16px);bottom:16px;font-size:13.5px;color:var(--mut);max-width:330px}
+#how{left:max(3vw,16px);bottom:56px;width:min(460px,calc(100% - 32px));background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;display:none;max-height:60vh;overflow-y:auto;backdrop-filter:blur(8px)}
+#how.open{display:block}
+#how h3{font-size:20px;margin-bottom:8px}
+#how div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+#how span{color:var(--mut)}
+@media(max-width:760px){#jr{top:auto;bottom:16px;left:16px;right:16px;width:auto;flex-direction:row;overflow-x:auto}#jr .t{display:none}#jr .b{flex:0 0 auto}#hd p{display:none}#help,#how{display:none!important}#card{bottom:84px}#cap{bottom:84px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="load">Building the Python universe…</div>
+<canvas id="c" aria-label="3D map of Python concepts as planets and moons"></canvas>
+<header class="ui" id="hd">
+  <h1>Python multiverse</h1>
+  <p>Every module is a world. Every concept is a moon. Light bridges show what each idea is built on, from a single variable all the way to FastAPI.</p>
+</header>
+<nav class="ui" id="jr" aria-label="Journeys">
+  <div class="t">Watch a journey</div>
+  <button class="b" data-j="poly">Variable to OOP<small>How a name becomes an object</small></button>
+  <button class="b" data-j="deco">Functions to decorators<small>Wrapping behaviour</small></button>
+  <button class="b" data-j="fastapi">Variable to FastAPI<small>The full road to an API</small></button>
+  <button class="b" data-r="vars">Ripple from Variables<small>See everything it powers</small></button>
+  <button class="b" id="home">Whole universe</button>
+</nav>
+<aside class="ui" id="card" aria-live="polite"></aside>
+<section class="ui" id="cap" aria-live="polite"></section>
+<div class="ui" id="help">Drag to orbit, scroll or pinch to zoom. Click a planet to land on it, a moon to open the concept. <button class="chip" id="hb" style="margin-top:6px">How it's built</button></div>
+<section class="ui" id="how">
+  <h3>Is this possible? Yes, in the browser</h3>
+  <div><b>3D engine</b><span>three.js scene: planets, moons, starfield, glow sprites</span></div>
+  <div><b>Light bridges</b><span>Bezier curves recomputed every frame as moons orbit, with pulses running along them</span></div>
+  <div><b>Ripple</b><span>Breadth-first walk over "unlocks" links, lit one depth at a time</span></div>
+  <div><b>Journeys</b><span>Topological sort of prerequisites, then a camera that flies moon to moon</span></div>
+  <div><b>Data</b><span>The same concepts.json as the 2D map, so both stay in sync</span></div>
+  <div><b>In React</b><span>@react-three/fiber and drei give the same scene as components</span></div>
+</section>
+<div id="tip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const M=[
+{id:'m1',t:'Basics',c:'#ffd43b',k:[
+ ['print','Print & comments','print() writes to the screen. # starts a comment Python ignores.','print("Hello, Python")\n# this line is ignored\nprint("a", "b", sep="-")',[]],
+ ['vars','Variables','A name that points to a value. No type declaration needed.','name = "Jawad"\nage = 27\nprint(name, age)',['print']],
+ ['types','Data types','int, float, str and bool are the core building blocks. type() tells you which.','for v in [7, 3.14, "hi", True]:\n    print(v, type(v).__name__)',['vars']],
+ ['cast','Type casting','Convert between types with int(), float(), str() and bool().','print(int("42") + 1)\nprint(str(3.5) + "!")\nprint(bool(""))',['types']],
+ ['input','User input','input() reads text from the keyboard, always as a str.','name = input("Name? ")\nage = int(input("Age? "))\nprint(f"{name} turns {age+1} next year")',['vars','cast'],false],
+ ['math','Arithmetic & math','Operators + - * / // % ** and the math module.','import math\nprint(7 // 2, 7 % 2, 2 ** 10)\nprint(math.sqrt(16), round(math.pi, 2))',['types']]]},
+{id:'m2',t:'Control flow',c:'#7ee0c3',k:[
+ ['if','if / elif / else','Run code only when a condition is True.','temp = 31\nif temp > 30:\n    print("hot")\nelif temp > 20:\n    print("warm")\nelse:\n    print("cold")',['types']],
+ ['logic','Logical operators','and, or, not combine conditions.','sunny, warm = True, False\nprint(sunny and warm, sunny or warm, not sunny)',['if']],
+ ['ternary','Conditional expressions','A one-line if: x if condition else y.','n = 7\nprint("even" if n % 2 == 0 else "odd")',['if']],
+ ['while','while loops','Repeat while a condition stays True.','n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint("liftoff")',['if']],
+ ['for','for loops','Walk over every item of a sequence. range() makes number sequences.','total = 0\nfor x in [3, 1, 4, 1, 5]:\n    total += x\n    print(x, total)',['vars']],
+ ['nested','Nested loops','A loop inside a loop, e.g. rows and columns.','for r in range(3):\n    print(" ".join(str(r*3+c) for c in range(3)))',['for']],
+ ['match','match-case','Structural pattern matching, a smarter switch.','cmd = "go north"\nmatch cmd.split():\n    case ["go", d]: print("moving", d)\n    case _: print("unknown")',['if']]]},
+{id:'m3',t:'Strings',c:'#ff9f80',k:[
+ ['strmeth','String methods','Built-in tools like upper(), strip(), split(), replace(), find().','s = "  Hello Python  "\nprint(s.strip().upper())\nprint(s.split())',['types']],
+ ['slice','Indexing & slicing','s[start:stop:step] picks parts of any sequence. Negative indexes count from the end.','s = "PYTHON!"\nprint(s[0], s[-1])\nprint(s[1:4], s[::2], s[::-1])',['strmeth']],
+ ['fstr','f-strings & format specs','Put values inside strings: f"{x:.2f}", alignment, padding, commas.','price = 1234.5\nprint(f"{price:,.2f}")\nprint(f"|{\'hi\':^8}|")',['vars']]]},
+{id:'m4',t:'Collections',c:'#a7c7ff',k:[
+ ['list','Lists','Ordered, changeable sequences: append, insert, pop, sort.','langs = ["py", "js"]\nlangs.append("go")\nlangs.sort()\nprint(langs, len(langs))',['types']],
+ ['tuple','Tuples','Ordered and unchangeable. Great for fixed records and unpacking.','point = (3, 4)\nx, y = point\nprint(x, y)',['list']],
+ ['set','Sets','Unordered collections of unique items, with fast membership tests.','a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a & b, a | b, 2 in a)',['list']],
+ ['dict','Dictionaries','Key to value maps. The workhorse of Python and of JSON.','user = {"name": "Ana", "age": 30}\nuser["city"] = "Rome"\nfor k, v in user.items():\n    print(k, v)',['list']],
+ ['comp','Comprehensions','Build lists, sets and dicts in one readable line.','squares = [n*n for n in range(6) if n % 2]\nprint(squares)\nprint({w: len(w) for w in ["ai", "llm"]})',['list','for']],
+ ['nested2d','2D collections','Lists of lists, like grids and tables.','grid = [[1, 2, 3], [4, 5, 6]]\nprint(grid[1][2])\nfor row in grid: print(row)',['list','nested']]]},
+{id:'m5',t:'Functions',c:'#f7a8d8',k:[
+ ['func','def & return','Package code under a name, pass values in, get a value back.','def area(w, h):\n    return w * h\n\nprint(area(3, 4))',['vars']],
+ ['defargs','Default arguments','Parameters with fallback values.','def greet(name, greeting="Hi"):\n    return f"{greeting}, {name}"\nprint(greet("Sam"), greet("Sam", "Yo"))',['func']],
+ ['kwargs','Keyword arguments','Pass arguments by name, in any order.','def box(w, h, d):\n    return w * h * d\nprint(box(d=2, w=3, h=4))',['func']],
+ ['star','*args & **kwargs','Accept any number of positional or named arguments.','def show(*args, **kwargs):\n    print(args, kwargs)\nshow(1, 2, mode="fast")',['kwargs','tuple','dict']],
+ ['scope','Scope (LEGB)','Where a name is visible: Local, Enclosing, Global, Built-in.','x = "global"\ndef outer():\n    x = "enclosing"\n    def inner():\n        print(x)\n    inner()\nouter()',['func']],
+ ['recur','Recursion','A function that calls itself on a smaller problem until a base case.','def fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\nprint(fact(5))',['func','if']],
+ ['lambda','Lambda functions','Tiny anonymous functions, handy as arguments.','double = lambda x: x * 2\nprint(double(21))\nprint(sorted(["bb", "a", "ccc"], key=lambda s: len(s)))',['func']]]},
+{id:'m6',t:'Modules & files',c:'#c3e88d',k:[
+ ['modules','import & modules','Reuse code from other files and the standard library.','import random\nfrom math import pi\nprint(random.choice(["a", "b"]), pi)',['func']],
+ ['main','if __name__ == "__main__"','Run code only when the file is executed directly, not when imported.','def main():\n    print("running as a script")\n\nif __name__ == "__main__":\n    main()',['modules']],
+ ['exc','Exceptions','Catch errors with try / except / finally instead of crashing.','try:\n    print(10 / 0)\nexcept ZeroDivisionError as e:\n    print("oops:", e)\nfinally:\n    print("done")',['if']],
+ ['files','Read & write files','open() with a context manager to read and write text files.','with open("notes.txt", "w") as f:\n    f.write("line 1\\n")\nwith open("notes.txt") as f:\n    print(f.read())',['exc']],
+ ['json','JSON & CSV','Turn dicts into JSON text and back. The format every API speaks.','import json\ndata = {"model": "claude", "ok": True}\ntext = json.dumps(data)\nprint(text, json.loads(text)["ok"])',['files','dict']]]},
+{id:'m7',t:'OOP',c:'#ffcb6b',k:[
+ ['class','Classes & objects','A class is a blueprint; objects are instances with their own data.','class Dog:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return f"{self.name} says woof"\nprint(Dog("Rex").speak())',['func','dict']],
+ ['classvar','Class variables','Data shared by every instance of a class.','class Student:\n    school = "PH"\n    def __init__(self, n): self.n = n\nprint(Student("A").school)',['class']],
+ ['inherit','Inheritance','A child class reuses and extends a parent class.','class Animal:\n    def eat(self): return "eating"\nclass Cat(Animal): pass\nprint(Cat().eat())',['class']],
+ ['super','super()','Call the parent class version of a method.','class A:\n    def __init__(self): self.x = 1\nclass B(A):\n    def __init__(self):\n        super().__init__(); self.y = 2\nb = B(); print(b.x, b.y)',['inherit']],
+ ['poly','Polymorphism & duck typing','Different objects answer the same method call in their own way.','class Car:  \n    def move(self): return "drive"\nclass Boat:\n    def move(self): return "sail"\nfor v in [Car(), Boat()]: print(v.move())',['inherit']],
+ ['static','Static & class methods','@staticmethod and @classmethod for helpers and alternative constructors.','class Temp:\n    def __init__(self, c): self.c = c\n    @classmethod\n    def from_f(cls, f): return cls((f - 32) / 1.8)\nprint(Temp.from_f(212).c)',['classvar']],
+ ['dunder','Magic methods','__str__, __len__, __eq__ and friends make objects feel built-in.','class Bag:\n    def __init__(self, *items): self.items = items\n    def __len__(self): return len(self.items)\nprint(len(Bag(1, 2, 3)))',['class']],
+ ['prop','@property','Getters and setters that look like plain attributes.','class Circle:\n    def __init__(self, r): self.r = r\n    @property\n    def area(self): return 3.14 * self.r ** 2\nprint(Circle(2).area)',['class']],
+ ['abc','Abstract classes','Force child classes to implement certain methods.','from abc import ABC, abstractmethod\nclass Shape(ABC):\n    @abstractmethod\n    def area(self): ...\nclass Sq(Shape):\n    def area(self): return 4\nprint(Sq().area())',['inherit']]]},
+{id:'m8',t:'Functional & iterators',c:'#89ddff',k:[
+ ['hof','Higher-order functions','Functions that take or return other functions.','def twice(f):\n    return lambda x: f(f(x))\nprint(twice(lambda n: n + 3)(10))',['func','lambda']],
+ ['mfr','map / filter / reduce','Transform, select and fold sequences.','from functools import reduce\nnums = [1, 2, 3, 4]\nprint(list(map(lambda n: n*n, nums)))\nprint(list(filter(lambda n: n % 2, nums)), reduce(lambda a, b: a+b, nums))',['hof']],
+ ['deco','Decorators','Wrap a function to add behaviour, like logging or timing. FastAPI routes are decorators.','def shout(fn):\n    def wrapper(*a, **k):\n        return fn(*a, **k).upper()\n    return wrapper\n\n@shout\ndef hello(n): return f"hello {n}"\nprint(hello("py"))',['hof','star','scope']],
+ ['iter','Iterators','Objects with __next__ that hand out one value at a time.','it = iter([10, 20, 30])\nprint(next(it), next(it))',['for','class']],
+ ['gen','Generators','yield values lazily, one at a time. The basis of streaming.','def countdown(n):\n    while n:\n        yield n\n        n -= 1\nprint(list(countdown(4)))',['iter']],
+ ['ctx','Context managers','with blocks that set up and always clean up.','from contextlib import contextmanager\n@contextmanager\ndef tag(n):\n    print(f"<{n}>"); yield; print(f"</{n}>")\nwith tag("b"): print("bold")',['files','class']]]},
+{id:'m9',t:'Concurrency & web',c:'#d4b5ff',k:[
+ ['thread','Threading','Run I/O tasks at the same time with threads.','import threading\ndef job(n): print("job", n)\nts = [threading.Thread(target=job, args=(i,)) for i in range(3)]\nfor t in ts: t.start()\nfor t in ts: t.join()',['func'],false],
+ ['requests','HTTP & APIs','Call web APIs with requests or httpx and read JSON responses.','import requests\nr = requests.get("https://api.github.com")\nprint(r.status_code, list(r.json())[:3])',['json','exc'],false],
+ ['dates','Dates & time','datetime for timestamps, durations and formatting.','from datetime import datetime, timedelta\nnow = datetime(2026, 12, 21)\nprint((now + timedelta(days=10)).strftime("%d %b %Y"))',['modules']],
+ ['asyncio','async / await','Cooperative concurrency. Many waits at once with one thread.','import asyncio\nasync def fetch(n):\n    await asyncio.sleep(0.1); return n * 2\nasync def main():\n    print(await asyncio.gather(*(fetch(i) for i in range(4))))\nawait main()',['gen','thread']]]},
+{id:'m10',t:'Typed Python',c:'#ffffff',k:[
+ ['hints','Type hints','Annotate expected types. Editors and FastAPI read them.','def add(a: int, b: int) -> int:\n    return a + b\nprint(add(2, 3), add.__annotations__)',['func','class']],
+ ['dataclass','Dataclasses','Classes for data with __init__ and __repr__ written for you.','from dataclasses import dataclass\n@dataclass\nclass User:\n    name: str\n    age: int = 0\nprint(User("Ana", 30))',['hints','class']],
+ ['pydantic','Pydantic models','Dataclasses that validate and parse input. The heart of FastAPI.','from pydantic import BaseModel\nclass Item(BaseModel):\n    name: str\n    price: float\nprint(Item(name="pen", price="2.5"))',['dataclass','dict'],false],
+ ['venv','venv & pip','Isolated environments and installing packages.','# terminal\npython -m venv .venv\nsource .venv/bin/activate\npip install fastapi uvicorn',['modules'],false]]},
+{id:'m11',t:'FastAPI',c:'#ff8fa3',k:[
+ ['fastapi','FastAPI routes','Decorated async functions become typed HTTP endpoints with auto docs.','from fastapi import FastAPI\napp = FastAPI()\n\n@app.get("/items/{item_id}")\nasync def read(item_id: int):\n    return {"id": item_id}',['deco','pydantic','asyncio','requests','venv'],false],
+ ['depends','Dependencies','Depends() injects shared logic like DB sessions and auth.','from fastapi import Depends\ndef get_db():\n    yield "db-session"\n\n@app.get("/users")\ndef users(db = Depends(get_db)):\n    return {"db": db}',['fastapi','gen'],false],
+ ['fapyd','Request & response models','Pydantic models validate the body and shape the output.','class ItemIn(BaseModel):\n    name: str\n\n@app.post("/items", response_model=ItemIn)\ndef create(item: ItemIn):\n    return item',['fastapi','pydantic'],false]]}
+];
+const C={},ALL=[];
+M.forEach((m,mi)=>m.k.forEach((k,ki)=>{const o={id:k[0],t:k[1],s:k[2],code:k[3],pre:k[4],m:m.id,mi,ki};C[o.id]=o;ALL.push(o)}));
+const MOD=Object.fromEntries(M.map((m,i)=>[m.id,{...m,i}]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const anc=id=>{const o=new Set,g=i=>C[i].pre.forEach(p=>{if(!o.has(p)){o.add(p);g(p)}});g(id);return o};
+const unl=id=>ALL.filter(c=>c.pre.includes(id));
+const topo=set=>{const seen=new Set,r=[],g=i=>{if(seen.has(i))return;seen.add(i);C[i].pre.filter(p=>set.has(p)).forEach(g);r.push(i)};[...set].sort((a,b)=>C[a].mi-C[b].mi||C[a].ki-C[b].ki).forEach(g);return r};
+
+// ---------- scene ----------
+const cv=document.getElementById('c');
+let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){document.getElementById('load').textContent='This browser has 3D (WebGL) turned off, so the universe cannot be drawn.';throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x04060c,.0016);
+const cam=new THREE.PerspectiveCamera(55,1,.1,4000);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.07;ctl.minDistance=8;ctl.maxDistance=700;ctl.autoRotate=!RM;ctl.autoRotateSpeed=.35;
+cam.position.set(0,160,330);
+S.add(new THREE.AmbientLight(0x8899bb,.55));
+const sunL=new THREE.PointLight(0xfff1c0,2.2,0,1.2);S.add(sunL);
+
+// glow texture
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+const GT=glowTex();
+const glow=(col,size,op=1)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:col,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(size,size,1);return s};
+function textSprite(txt,{size=28,weight=600,color='#ffffff',scale=1}={}){
+  const c=document.createElement('canvas'),g=c.getContext('2d');g.font=`${weight} ${size}px "Space Grotesk",Inter,sans-serif`;
+  const w=Math.ceil(g.measureText(txt).width)+24,h=size+18;c.width=w;c.height=h;
+  g.font=`${weight} ${size}px "Space Grotesk",Inter,sans-serif`;g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='rgba(4,6,12,.85)';g.strokeText(txt,12,h/2);g.fillStyle=color;g.fillText(txt,12,h/2);
+  const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set(w/h*4*scale,4*scale,1);s.renderOrder=5;return s}
+
+// starfield + nebulae
+{const n=4000,p=new Float32Array(n*3),col=new Float32Array(n*3);for(let i=0;i<n;i++){const r=600+Math.random()*1400,th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);p.set([r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th)],i*3);const w=.6+Math.random()*.4;col.set([w,w,w*(1.05)],i*3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ S.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.6,vertexColors:true,sizeAttenuation:false,fog:false})));
+ [[0x1d4e89,-500,120,-700,900],[0x7a2a4a,600,-100,-500,800],[0x0f5c55,-200,-260,500,700],[0x3a2a7a,400,300,600,700]].forEach(([c,x,y,z,s])=>{const n=glow(c,s,.35);n.position.set(x,y,z);n.material.fog=false;S.add(n)})}
+
+// the core: Python sun
+const sun=new THREE.Mesh(new THREE.SphereGeometry(14,48,48),new THREE.MeshBasicMaterial({color:0xffd43b}));S.add(sun);
+const sunG=glow(0xffc61a,90,.9);S.add(sunG);S.add(glow(0x3776ab,170,.45));
+const sunLab=textSprite('Python',{size:40,weight:700,color:'#ffd43b',scale:1.6});sunLab.position.set(0,24,0);S.add(sunLab);
+
+// worlds on a rising spiral
+const W={},pickables=[];
+M.forEach((m,i)=>{
+  const a=i*0.62*Math.PI*.95+0.4,r=78+i*21,y=-46+i*9;
+  const pos=new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r);
+  const col=new THREE.Color(m.c);
+  const grp=new THREE.Group();grp.position.copy(pos);S.add(grp);
+  const rad=6+Math.min(4,m.k.length*.45);
+  const planet=new THREE.Mesh(new THREE.SphereGeometry(rad,40,40),new THREE.MeshStandardMaterial({color:col,roughness:.55,metalness:.15,emissive:col,emissiveIntensity:.18}));
+  planet.userData={kind:'world',id:m.id};grp.add(planet);pickables.push(planet);
+  grp.add(glow(col,rad*5,.38));
+  if(['m7','m4','m10'].includes(m.id)){const ring=new THREE.Mesh(new THREE.RingGeometry(rad*1.4,rad*1.9,64),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.35,side:THREE.DoubleSide}));ring.rotation.x=Math.PI/2.4;grp.add(ring)}
+  const lab=textSprite(m.t,{size:34,weight:700,color:m.c,scale:1.25});lab.position.set(0,rad+5,0);grp.add(lab);
+  // orbit path
+  const orb=rad+9;
+  const tilt=new THREE.Euler((i%3-1)*.35,0,(i%2?.25:-.2));
+  const ringG=new THREE.BufferGeometry().setFromPoints(Array.from({length:97},(_,j)=>new THREE.Vector3(Math.cos(j/96*Math.PI*2)*orb,0,Math.sin(j/96*Math.PI*2)*orb).applyEuler(tilt)));
+  grp.add(new THREE.Line(ringG,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.18})));
+  W[m.id]={pos,grp,planet,rad,orb,tilt,col,lab};
+});
+// trail between consecutive worlds (the learning road)
+{const pts=[new THREE.Vector3()];M.forEach(m=>pts.push(W[m.id].pos));const cr=new THREE.CatmullRomCurve3(pts);
+ S.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cr.getPoints(400)),new THREE.LineDashedMaterial({color:0xffffff,transparent:true,opacity:.16,dashSize:3,gapSize:4})).computeLineDistances())}
+
+// moons
+const MO={};
+ALL.forEach(c=>{const w=W[c.m],n=MOD[c.m].k.length;
+  const mesh=new THREE.Mesh(new THREE.SphereGeometry(1.9,24,24),new THREE.MeshStandardMaterial({color:w.col,emissive:w.col,emissiveIntensity:.55,roughness:.4}));
+  mesh.userData={kind:'moon',id:c.id};S.add(mesh);pickables.push(mesh);
+  const g=glow(w.col,9,.55);S.add(g);
+  const lab=textSprite(c.t,{size:26,weight:500,scale:.62});S.add(lab);
+  MO[c.id]={mesh,g,lab,ph:c.ki/n*Math.PI*2,sp:.05+.02*(c.mi%3),pos:new THREE.Vector3(),lit:0,dim:0};
+});
+
+// light bridges
+const SEG=28,links=[];
+ALL.forEach(c=>c.pre.forEach(p=>{
+  const cross=C[p].m!==c.m;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array((SEG+1)*3),3));
+  const col=new THREE.Color(MOD[C[p].m].c).lerp(new THREE.Color(MOD[c.m].c),.5);
+  const mat=new THREE.LineBasicMaterial({color:col,transparent:true,opacity:cross?.32:.22,blending:THREE.AdditiveBlending,depthWrite:false});
+  const line=new THREE.Line(g,mat);S.add(line);
+  const pulse=glow(col,3.2,.9);S.add(pulse);
+  links.push({a:p,b:c.id,cross,line,pulse,curve:new THREE.QuadraticBezierCurve3(new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()),t:Math.random(),base:cross?.32:.22,col});
+}));
+
+// ---------- state ----------
+let focus=null,hiN=null,hiL=null; // highlight sets
+const setHi=(nodes)=>{hiN=nodes;hiL=nodes?new Set(links.filter(l=>nodes.has(l.a)&&nodes.has(l.b))):null};
+let fly=null;
+function flyTo(target,dist,dur=1600){ctl.autoRotate=false;const from=cam.position.clone(),tf=ctl.target.clone();
+  const dir=cam.position.clone().sub(ctl.target).normalize();const to=target.clone().add(dir.multiplyScalar(dist)).add(new THREE.Vector3(0,dist*.25,0));
+  fly={t0:performance.now(),dur:RM?1:dur,from,to,tf,tt:target.clone(),track:null}}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+// ---------- UI ----------
+const card=document.getElementById('card'),cap=document.getElementById('cap'),tip=document.getElementById('tip');
+const dot=id=>`<i style="background:${MOD[C[id].m].c}"></i>`;
+function openCard(id){const c=C[id],m=MOD[c.m];focus=id;
+  const u=unl(id),a=anc(id);
+  card.innerHTML=`<button id="x" aria-label="Close">×</button><div class="m" style="color:${m.c}">World ${m.i+1} · ${esc(m.t)}</div><h2>${esc(c.t)}</h2><p>${esc(c.s)}</p><pre><code>${esc(c.code)}</code></pre>
+  <div class="lb">Built on</div><div class="chips">${c.pre.length?c.pre.map(p=>`<button class="chip" data-go="${p}">${dot(p)}${esc(C[p].t)}</button>`).join(''):'<span class="lb">Nothing. This is where the universe begins.</span>'}</div>
+  <div class="lb">Powers</div><div class="chips">${u.length?u.map(x=>`<button class="chip" data-go="${x.id}">${dot(x.id)}${esc(x.t)}</button>`).join(''):'<span class="lb">The edge of the known universe, for now.</span>'}</div>
+  <div class="row"><button class="b" id="cA">Trace its roots (${a.size})</button><button class="b" id="cR">Ripple outward</button><button class="b" id="cJ">Fly the journey here</button></div>`;
+  card.classList.add('open');
+  card.querySelector('#x').onclick=()=>{card.classList.remove('open');focus=null;setHi(null)};
+  card.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{stopJ();goMoon(b.dataset.go)});
+  card.querySelector('#cA').onclick=()=>{stopJ();setHi(new Set([...a,id]));flyTo(new THREE.Vector3(),330,1800)};
+  card.querySelector('#cR').onclick=()=>ripple(id);
+  card.querySelector('#cJ').onclick=()=>journey(id);
+}
+function goMoon(id){openCard(id);setHi(new Set([id,...C[id].pre,...unl(id).map(x=>x.id)]));flyTo(MO[id].pos,48);fly.track=id}
+function goWorld(mid){const ids=MOD[mid].k.map(k=>k[0]);setHi(new Set(ids.flatMap(i=>[i,...C[i].pre,...unl(i).map(x=>x.id)])));flyTo(W[mid].pos,70);card.classList.remove('open')}
+
+// ripple: light descendants depth by depth
+let rip=null;
+function ripple(id){stopJ();const depth={[id]:0},q=[id];while(q.length){const x=q.shift();unl(x).forEach(u=>{if(depth[u.id]===undefined){depth[u.id]=depth[x]+1;q.push(u.id)}})}
+  rip={t0:performance.now(),depth,src:id};setHi(new Set([id]));flyTo(new THREE.Vector3(0,0,0),380,1500);
+  const n=Object.keys(depth).length-1,mx=Math.max(...Object.values(depth));
+  cap.innerHTML=`<div class="s">Ripple</div><h3>${esc(C[id].t)} powers ${n} concepts</h3><p>Each wave is one more step away. ${mx} waves reach from here to the farthest world.</p><div class="ctl"><button class="b" id="cx">Done</button></div>`;cap.classList.add('open');
+  cap.querySelector('#cx').onclick=()=>{rip=null;setHi(null);cap.classList.remove('open')}}
+
+// journey: cinematic path
+let J=null;
+function journey(target){rip=null;const steps=topo(new Set([...anc(target),target]));J={steps,i:-1,timer:null,playing:true};setHi(new Set(steps));card.classList.remove('open');
+  document.querySelectorAll('#jr .b').forEach(b=>b.classList.toggle('on',b.dataset.j===target));jstep(0);jplay(true)}
+function jstep(i){if(!J)return;J.i=Math.max(0,Math.min(J.steps.length-1,i));const id=J.steps[J.i],c=C[id];
+  const from=c.pre.filter(p=>J.steps.includes(p));
+  J.cur=id;flyTo(MO[id].pos,50,RM?1:1500);fly.track=id;
+  cap.innerHTML=`<div class="s">Step ${J.i+1} of ${J.steps.length} · ${esc(MOD[c.m].t)}</div><h3>${esc(c.t)}</h3><p>${from.length?'Built on '+from.map(p=>esc(C[p].t)).join(', ')+'. ':''}${esc(c.s)}</p><div class="bar"><i style="width:${(J.i+1)/J.steps.length*100}%"></i></div>
+  <div class="ctl"><button class="b" id="jp">Back</button><button class="b" id="jg">${J.playing?'Pause':'Play'}</button><button class="b" id="jn">Next</button><button class="b" id="jx">End</button></div>`;cap.classList.add('open');
+  cap.querySelector('#jp').onclick=()=>{jplay(false);jstep(J.i-1)};cap.querySelector('#jn').onclick=()=>{jplay(false);jstep(J.i+1)};
+  cap.querySelector('#jg').onclick=()=>jplay(!J.playing);cap.querySelector('#jx').onclick=stopJ}
+function jplay(on){if(!J)return;J.playing=on;clearInterval(J.timer);const g=cap.querySelector('#jg');if(g)g.textContent=on?'Pause':'Play';
+  if(on)J.timer=setInterval(()=>{if(J.i>=J.steps.length-1){jplay(false);return}jstep(J.i+1)},3200)}
+function stopJ(){if(J){clearInterval(J.timer);J=null}rip=null;cap.classList.remove('open');document.querySelectorAll('#jr .b').forEach(b=>b.classList.remove('on'))}
+
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>journey(b.dataset.j));
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{card.classList.remove('open');ripple(b.dataset.r)});
+document.getElementById('home').onclick=()=>{stopJ();setHi(null);card.classList.remove('open');flyTo(new THREE.Vector3(),360,1600);fly.done=()=>{ctl.autoRotate=!RM}};
+document.getElementById('hb').onclick=()=>document.getElementById('how').classList.toggle('open');
+
+// picking
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
+function pick(e){const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(pickables);return h[0]&&h[0].object.userData}
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const u=pick(e);if(!u)return;stopJ();u.kind==='world'?goWorld(u.id):goMoon(u.id)});
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const u=pick(e);if(u){tip.style.display='block';tip.textContent=u.kind==='world'?'World: '+MOD[u.id].t:C[u.id].t;tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+10+'px';cv.style.cursor='pointer'}else{tip.style.display='none';cv.style.cursor=''}});
+
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+// ---------- loop ----------
+const tmp=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);let last=performance.now(),T=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;if(!RM)T+=dt;
+  sun.rotation.y+=dt*.1;sunG.material.opacity=.8+Math.sin(T*1.5)*.1;
+  M.forEach((m,i)=>{W[m.id].planet.rotation.y+=dt*.2});
+  // moons
+  ALL.forEach(c=>{const o=MO[c.id],w=W[c.m],a=o.ph+T*o.sp*(c.mi%2?1:-1);
+    o.pos.set(Math.cos(a)*w.orb,0,Math.sin(a)*w.orb).applyEuler(w.tilt).add(w.pos);
+    o.mesh.position.copy(o.pos);o.g.position.copy(o.pos);o.lab.position.copy(o.pos).add(tmp.set(0,3.4,0));
+    let on=!hiN||hiN.has(c.id);
+    if(rip){const d=rip.depth[c.id];on=d!==undefined&&(now-rip.t0)/650>=d}
+    const target=on?1:.12;o.dim+=(target-o.dim)*Math.min(1,dt*5);
+    const cur=(J&&J.cur===c.id)||focus===c.id;
+    o.mesh.material.opacity=o.dim;o.mesh.material.transparent=o.dim<1;o.g.material.opacity=.55*o.dim*(cur?1.8+Math.sin(T*6)*.5:1);
+    o.mesh.scale.setScalar(cur?1.6:1);
+    const dc=cam.position.distanceTo(o.pos);o.lab.visible=(dc<110||cur||(hiN&&hiN.has(c.id)&&dc<260))&&o.dim>.5;
+  });
+  // bridges
+  links.forEach(l=>{const A=MO[l.a].pos,B=MO[l.b].pos,d=A.distanceTo(B);
+    const mid=tmp.copy(A).add(B).multiplyScalar(.5);
+    const lift=l.cross?Math.max(10,d*.35):4+d*.3;mid.add(up.clone().multiplyScalar(lift)).add(mid.clone().normalize().multiplyScalar(l.cross?d*.08:0));
+    l.curve.v0.copy(A);l.curve.v1.copy(mid);l.curve.v2.copy(B);
+    const arr=l.line.geometry.attributes.position.array;for(let s=0;s<=SEG;s++){const p=l.curve.getPoint(s/SEG);arr[s*3]=p.x;arr[s*3+1]=p.y;arr[s*3+2]=p.z}l.line.geometry.attributes.position.needsUpdate=true;
+    let on=!hiL||hiL.has(l),strong=!!(hiL&&hiL.has(l));
+    if(rip){const da=rip.depth[l.a],db=rip.depth[l.b];on=da!==undefined&&db===da+1&&(now-rip.t0)/650>=db-.5;strong=on}
+    if(J&&J.cur===l.b&&hiL&&hiL.has(l))strong=true;
+    l.line.material.opacity=on?(strong?.95:l.base):.03;
+    l.line.material.color.set(strong?0xffd43b:l.col);
+    l.t=(l.t+dt*(strong?.7:.25))%1;l.pulse.position.copy(l.curve.getPoint(l.t));l.pulse.material.opacity=on?(strong?1:.6):0;l.pulse.scale.setScalar(strong?5:3);
+  });
+  // worlds dim
+  M.forEach(m=>{const w=W[m.id],on=!hiN||m.k.some(k=>hiN.has(k[0]));w.planet.material.emissiveIntensity=on?.25:.04;w.lab.material.opacity=on?1:.3});
+  // camera flight
+  if(fly){const k=Math.min(1,(now-fly.t0)/fly.dur),e=ease(k);
+    const tt=fly.track?MO[fly.track].pos:fly.tt;
+    const to=fly.track?tt.clone().add(fly.to.clone().sub(fly.tt)):fly.to;
+    cam.position.lerpVectors(fly.from,to,e);ctl.target.lerpVectors(fly.tf,tt,e);
+    if(k>=1){const d=fly.done;if(fly.track){fly={...fly,follow:true}}else fly=null;d&&d()}}
+  if(fly&&fly.follow){const p=MO[fly.track].pos;const delta=p.clone().sub(ctl.target);ctl.target.add(delta);cam.position.add(delta)}
+  ctl.update();R.render(S,cam);requestAnimationFrame(frame)}
+cv.addEventListener('pointerdown',()=>{if(fly&&fly.follow)fly=null});
+document.getElementById('load').remove();
+requestAnimationFrame(frame);
+setTimeout(()=>{if(!J&&!focus&&!RM){flyTo(new THREE.Vector3(0,0,0),300,2600);fly.done=()=>{ctl.autoRotate=true}}},300);
+}
+</script>
+</body>
+</html>

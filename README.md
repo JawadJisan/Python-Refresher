@@ -43,9 +43,15 @@ downloads Pyodide (~10 MB, cached by the browser after that).
 ## Concept map
 
 [`/map`](https://python-refresher-phi.vercel.app/map) shows every lesson as a concept, with arrows for
-"learn this first". It has four views (deep-linkable as `#tree`, `#orbit`, `#galaxy`, `#tour`, optionally
+"learn this first". It has four views (deep-linkable as `#tree`, `#orbit`, `#multiverse`, `#tour`, optionally
 followed by a concept id such as `#tree/advanced/decorators`). Clicking a concept opens a panel where you can
 run its example, set your status, light up its prerequisites, or play the path to it as a guided tour.
+
+**Multiverse 3D** draws the same data as a solar system: Python is the sun, each module a planet on a spiral,
+each concept a moon (yellow once you're done with it), and every prerequisite a curved light bridge. It can
+fly a *journey* along the path between two concepts, or send a *ripple* out from one to show everything it
+powers. A lighter version is the home page's hero. The 3D code (three.js via `@react-three/fiber`) is
+lazy-loaded; phones, low-end devices and `prefers-reduced-motion` get a static SVG picture instead.
 Status is the same progress the lesson pages use, so marking a concept done on the map completes the lesson.
 
 The map's data is `content/concepts.json`, built from the lessons. Each `lesson.md` adds to its frontmatter:

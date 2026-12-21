@@ -105,6 +105,29 @@ export class ConceptGraph {
     return this.unlocksOf.get(id) ?? [];
   }
 
+  /** Everything `id` powers, transitively, with how many "unlocks" steps away it is (`id` itself is 0). */
+  descendants(id: string): Map<string, number> {
+    const depth = new Map([[id, 0]]);
+    const queue = [id];
+    while (queue.length) {
+      const x = queue.shift()!;
+      for (const u of this.unlocks(x)) {
+        if (!depth.has(u.id)) {
+          depth.set(u.id, depth.get(x)! + 1);
+          queue.push(u.id);
+        }
+      }
+    }
+    return depth;
+  }
+
+  /** Every concept on some prerequisite path from `from` to `to`, in learning order. */
+  pathBetween(from: string, to: string): string[] {
+    const after = this.descendants(from);
+    const before = new Set([...this.ancestors(to), to]);
+    return this.topoSort([...before].filter((id) => after.has(id)));
+  }
+
   /** `ids` in learning order: prerequisites first, ties broken by course order. */
   topoSort(ids: Iterable<string>): string[] {
     const set = new Set(ids);

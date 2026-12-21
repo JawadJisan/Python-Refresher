@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { STATUS_LABELS, type ConceptGraph, type Status } from "@/lib/concept-graph";
+import { defaultRippleSource } from "@/lib/multiverse-layout";
 import { progress } from "@/lib/progress";
 import { runPython, stop } from "@/lib/python/runner";
 import { playgroundUrl } from "@/components/CodeRunner";
@@ -29,6 +30,10 @@ interface PanelProps {
   onGo: (id: string) => void;
   onShowPath: (id: string) => void;
   onPlayTour: (id: string) => void;
+  /** Multiverse view only: light up everything this concept powers */
+  onRipple?: (id: string) => void;
+  /** Multiverse view only: fly the path from Variables (the first concept) to this one */
+  onJourney?: (from: string, to: string) => void;
 }
 
 export default function ConceptPanel({ id, ...rest }: PanelProps) {
@@ -40,12 +45,14 @@ export default function ConceptPanel({ id, ...rest }: PanelProps) {
   );
 }
 
-function PanelBody({ graph, id, statusOf, codeHtml, onClose, onGo, onShowPath, onPlayTour }: PanelProps & { id: string }) {
+function PanelBody({ graph, id, statusOf, codeHtml, onClose, onGo, onShowPath, onPlayTour, onRipple, onJourney }: PanelProps & { id: string }) {
   const c = graph.get(id);
   const mod = graph.moduleOf(id);
   const status = statusOf(id);
   const unlocks = graph.unlocks(id);
   const steps = graph.ancestors(id).size;
+  const journeyFrom = defaultRippleSource(graph);
+  const journeyLength = onJourney ? graph.pathBetween(journeyFrom, id).length : 0;
   const closeRef = useRef<HTMLButtonElement>(null);
   const [chunks, setChunks] = useState<Chunk[]>([]);
   const [runStatus, setRunStatus] = useState("");
@@ -185,6 +192,16 @@ function PanelBody({ graph, id, statusOf, codeHtml, onClose, onGo, onShowPath, o
         <button type="button" className="btn cm-wide justify-center" onClick={() => onPlayTour(id)}>
           Play this path as a tour
         </button>
+        {onRipple && (
+          <button type="button" className="btn cm-wide justify-center" onClick={() => onRipple(id)} disabled={unlocks.length === 0}>
+            {unlocks.length === 0 ? "Nothing builds on this yet" : `◎ Ripple: what ${c.title} powers`}
+          </button>
+        )}
+        {onJourney && journeyFrom !== id && journeyLength > 1 && (
+          <button type="button" className="btn cm-wide justify-center" onClick={() => onJourney(journeyFrom, id)}>
+            ✦ Fly here from {graph.get(journeyFrom).title} ({journeyLength} stops)
+          </button>
+        )}
       </div>
     </div>
   );

@@ -4,13 +4,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ConceptGraph, conceptStatus, type ConceptMapData } from "@/lib/concept-graph";
 import { useProgress } from "@/lib/progress";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import Multiverse, { type MultiverseHandle } from "@/components/multiverse/Multiverse";
 import ConceptPanel from "./ConceptPanel";
-import GalaxyView, { type GalaxyHandle } from "./GalaxyView";
 import OrbitView, { type OrbitHandle } from "./OrbitView";
 import TourCard, { SUGGESTED_TARGETS } from "./TourCard";
 import TreeView, { type TreeHandle } from "./TreeView";
 
-export type View = "tree" | "orbit" | "galaxy" | "tour";
+export type View = "tree" | "orbit" | "multiverse" | "tour";
 const VIEWS: { id: View; label: string; hint: string }[] = [
   {
     id: "tree",
@@ -19,9 +19,9 @@ const VIEWS: { id: View; label: string; hint: string }[] = [
   },
   { id: "orbit", label: "Orbit", hint: "Click a module ring to zoom in, the centre to zoom out. Brighter means further along." },
   {
-    id: "galaxy",
-    label: "Galaxy 3D",
-    hint: "Big spheres are modules. Particles flow along “learn this first” links. Click a star to fly to it; drag to orbit.",
+    id: "multiverse",
+    label: "Multiverse 3D",
+    hint: "Planets are modules, moons are concepts, light bridges mean “learn this first”. Click a planet to fly there, a moon to open it. Drag to orbit, scroll to zoom.",
   },
   { id: "tour", label: "Guided tour", hint: "" },
 ];
@@ -33,7 +33,8 @@ const EMPTY = new Set<string>();
  * For "#tour/<id>" the id is the tour's target.
  */
 function parseHash(hash: string): { view: View; id: string | null } {
-  const [head, ...rest] = hash.replace(/^#/, "").split("/");
+  const [raw, ...rest] = hash.replace(/^#/, "").split("/");
+  const head = raw === "galaxy" ? "multiverse" : raw; // old links to the Galaxy 3D view
   const view = (VIEWS.some((v) => v.id === head) ? head : "tree") as View;
   return { view, id: rest.length ? decodeURIComponent(rest.join("/")) : null };
 }
@@ -65,7 +66,7 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
 
   const tree = useRef<TreeHandle>(null);
   const orbit = useRef<OrbitHandle>(null);
-  const galaxy = useRef<GalaxyHandle>(null);
+  const multiverse = useRef<MultiverseHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const tourCard = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | SVGElement | null>(null);
@@ -109,7 +110,7 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
       live.current.panelId = id;
       setPanelId(id);
       if (live.current.view === "orbit") orbit.current?.focus(id);
-      else if (live.current.view === "galaxy") galaxy.current?.focus(id);
+      else if (live.current.view === "multiverse") multiverse.current?.focus(id);
       else tree.current?.focus(id);
       history.replaceState(null, "", `#${live.current.view}/${id}`);
     },
@@ -344,15 +345,20 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
             onSelect={focusConcept}
           />
         </div>
-        <div className={`cm-view ${view === "galaxy" ? "cm-on" : ""}`}>
-          <GalaxyView
-            ref={galaxy}
+        <div className={`cm-view ${view === "multiverse" ? "cm-on" : ""}`}>
+          <Multiverse
+            ref={multiverse}
+            mode="full"
             graph={graph}
             statusOf={statusOf}
+            panelId={panelId}
             highlight={highlight}
-            active={view === "galaxy"}
-            reduced={reduced}
+            active={view === "multiverse"}
+            shift={shift}
             onSelect={focusConcept}
+            onStory={() => {
+              if (live.current.panelId) closePanel();
+            }}
           />
         </div>
         {hint && <p className="cm-hint">{hint}</p>}
@@ -382,6 +388,8 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
           onGo={focusConcept}
           onShowPath={showPath}
           onPlayTour={playTour}
+          onRipple={view === "multiverse" ? (id) => multiverse.current?.ripple(id) : undefined}
+          onJourney={view === "multiverse" ? (from, to) => multiverse.current?.journey(from, to) : undefined}
         />
       </section>
     </div>

@@ -271,10 +271,39 @@ body {
 .cm-centre-1 { font: 700 22px var(--font-display); }
 .cm-centre-2 { font-size: 13px; }
 
-/* galaxy */
-.cm-galaxy { position: absolute; inset: 0; }
-.cm-gmsg { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--stage-ink); }
-.cm-glabel { padding: 6px 10px; border-radius: 8px; background: #fff; color: #13202d; font: 600 14px var(--font-sans); }
+/* multiverse (3D concept map and home hero) */
+.mv { position: absolute; inset: 0; overflow: hidden; background: #05080f; color: #fff; }
+.mv > .mv-canvas, .mv-still-wrap { position: absolute !important; inset: 0; }
+.mv-still-wrap { background: radial-gradient(ellipse at 50% 45%, #0d1b33, #05080f 75%); }
+.mv-still { display: block; width: 100%; height: 100%; }
+.mv-still-sun { font: 700 26px var(--font-display); fill: #ffd43b; }
+.mv-still-label { font: 600 19px var(--font-display); paint-order: stroke; stroke: #05080f; stroke-width: 4px; stroke-linejoin: round; }
+.mv-still-moon { cursor: pointer; }
+.mv-still-moon:hover { stroke: #fff; stroke-width: 2; }
+.mv-still-planet { cursor: pointer; }
+.mv-still-planet:focus { outline: none; }
+.mv-still-planet:focus-visible circle:first-child { stroke: var(--yellow); stroke-width: 4; }
+.mv-gate {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(30rem, calc(100% - 28px));
+  display: grid; justify-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; text-align: center;
+  background: rgba(5, 8, 15, 0.82); color: #d8e6f3; font-size: 0.92rem; backdrop-filter: blur(6px);
+}
+.mv-bar {
+  position: absolute; right: 14px; top: 12px; z-index: 3; max-width: min(40%, 30rem);
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px;
+}
+.mv-bar button {
+  min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 18, 34, 0.72); color: #e8f0f8; font-size: 0.84rem; font-weight: 600; backdrop-filter: blur(6px);
+}
+.mv-bar button:hover { border-color: rgba(255, 212, 59, 0.7); }
+.mv-bar button[aria-pressed="true"] { background: #ffd43b; border-color: #ffd43b; color: #1b1606; }
+.mv-tip {
+  position: absolute; z-index: 6; pointer-events: none; max-width: 16rem; padding: 5px 10px; border-radius: 8px;
+  background: rgba(10, 18, 34, 0.9); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; font-size: 0.84rem; font-weight: 600;
+}
+.mv-x { width: 30px; height: 30px; border-radius: 8px; color: var(--muted); }
+.mv-x:hover { background: var(--line); color: var(--ink); }
 .cm-hint { z-index: 2; }
 
 /* guided tour */
