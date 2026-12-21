@@ -1,0 +1,39 @@
+questions:
+  - type: mcq
+    q: Which one parses a string into a datetime?
+    choices: ["strftime", "strptime", "isoformat", "timedelta"]
+    answer: 1
+    explain: strptime = parse, strftime = format.
+  - type: output
+    q: What does this print?
+    code: |
+      from datetime import timedelta
+      print(timedelta(days=1, seconds=5).seconds)
+    answer: "5"
+    explain: .seconds is only the seconds part. Use .total_seconds() for 86405.0.
+  - type: output
+    q: What does this print?
+    code: |
+      from datetime import date
+      print((date(2026, 12, 25) - date(2026, 12, 21)).days)
+    answer: "4"
+    explain: Subtracting two dates gives a timedelta.
+  - type: mcq
+    q: What does datetime.now() return?
+    choices: ["An aware datetime in UTC", "A naive datetime in local time", "A Unix timestamp", "A date"]
+    answer: 1
+    explain: Pass a tz, as in datetime.now(UTC), to get an aware datetime.
+  - type: mcq
+    q: How should a backend store timestamps?
+    choices: ["Naive local time", "Aware UTC, converted to local only for display", "As strftime strings", "As the user's local time"]
+    answer: 1
+    explain: UTC is unambiguous. Local time depends on the user and on DST.
+  - type: mcq
+    q: "On Windows, ZoneInfo(\"Asia/Dhaka\") raises ZoneInfoNotFoundError. What's the fix?"
+    choices: ["Use pytz", "Install the tzdata package", "Restart Python", "Use time.timezone"]
+    answer: 1
+    explain: Windows has no system time zone database, and the tzdata package provides it.
+  - type: short
+    q: In strftime, which code means minutes? (%m is month)
+    answer: ["%M"]
+    explain: Capital M is minute, lowercase m is month.

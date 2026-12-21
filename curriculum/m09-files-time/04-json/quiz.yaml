@@ -1,0 +1,34 @@
+questions:
+  - type: mcq
+    q: Which function parses a JSON string?
+    choices: ["json.load(text)", "json.loads(text)", "json.parse(text)", "json.decode(text)"]
+    answer: 1
+    explain: The s is for string. json.load reads from an open file.
+  - type: output
+    q: What does this print?
+    code: |
+      import json
+      print(json.loads('{"ok": true, "x": null}'))
+    answer: "{'ok': True, 'x': None}"
+    explain: true becomes True and null becomes None. print shows the Python repr, not JSON.
+  - type: output
+    q: What does this print?
+    code: |
+      import json
+      print(json.loads(json.dumps({1: "a"})))
+    answer: "{'1': 'a'}"
+    explain: JSON object keys are always strings.
+  - type: mcq
+    q: 'What happens with json.dumps({"when": datetime.now()})?'
+    choices: ["It writes an ISO string", "It writes a timestamp", "TypeError, not JSON serializable", "It writes null"]
+    answer: 2
+    explain: Convert first with .isoformat(), or pass default=str.
+  - type: mcq
+    q: Which exception does invalid JSON raise?
+    choices: ["SyntaxError", "json.JSONDecodeError (a ValueError)", "TypeError", "KeyError"]
+    answer: 1
+    explain: Catch json.JSONDecodeError, or ValueError to also cover your own checks.
+  - type: short
+    q: "Which json.dumps argument keeps non-English text readable instead of \\u escapes?"
+    answer: ["ensure_ascii=False", "ensure_ascii = False", "ensure_ascii"]
+    explain: The default ensure_ascii=True escapes every non-ASCII character.

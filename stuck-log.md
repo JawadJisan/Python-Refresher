@@ -345,3 +345,43 @@ class Shop:
 - **Problem:** `def f(age: int)` happily accepted `"thirty"`, and the bug surfaced far away.
 - **Cause:** Python ignores annotations when running code. Only tools (mypy, pyright, editors) and libraries that read them (Pydantic, FastAPI) act on them.
 - **Fix:** Run a type checker in CI, and validate external input with Pydantic (M12) or explicit checks.
+
+### Blank lines between every CSV row on Windows
+- **Module:** m09-files-time
+- **Tags:** csv, files, windows
+- **Source:** classic
+- **Problem:** The CSV opened in Excel with an empty row after each real row.
+- **Cause:** The csv module writes its own `\r\n` line endings, and a text-mode file on Windows turns `\n` into `\r\n` again, giving `\r\r\n`.
+- **Fix:** Always open CSV files with `newline=""`, both when reading and when writing.
+
+### `json.load(text)` fails with `'str' object has no attribute 'read'`
+- **Module:** m09-files-time
+- **Tags:** json, files
+- **Source:** classic
+- **Problem:** Parsing an API response with `json.load(response_text)` crashed.
+- **Cause:** `load`/`dump` work on open file objects; `loads`/`dumps` (with an **s**, for string) work on strings.
+- **Fix:** `json.loads(text)` for strings, `json.load(f)` inside `with open(...) as f:`.
+
+### `timedelta.seconds` is not the total number of seconds
+- **Module:** m09-files-time
+- **Tags:** datetime, timedelta
+- **Source:** classic
+- **Problem:** A countdown jumped from `86405` seconds to `5` once it was longer than a day.
+- **Cause:** A `timedelta` stores days, seconds and microseconds separately. `.seconds` is only the part under one day.
+- **Fix:** Use `int(delta.total_seconds())`, then `divmod` it into hours, minutes and seconds.
+
+### `ZoneInfoNotFoundError` on Windows
+- **Module:** m09-files-time
+- **Tags:** datetime, timezones, windows
+- **Source:** curriculum/m09-files-time/05-dates-times/examples/clock.py
+- **Problem:** `ZoneInfo("Asia/Dhaka")` raised `ZoneInfoNotFoundError: 'No time zone found with key Asia/Dhaka'`, but the same code worked on a Mac.
+- **Cause:** `zoneinfo` reads the operating system's time zone database. Linux and macOS ship one; Windows doesn't.
+- **Fix:** `uv add tzdata` (a pure-Python copy of the database). For fixed offsets you can also use `timezone(timedelta(hours=6))`.
+
+### `can't compare offset-naive and offset-aware datetimes`
+- **Module:** m09-files-time
+- **Tags:** datetime, timezones
+- **Source:** classic
+- **Problem:** Comparing `datetime.now()` with a timestamp parsed from an API raised `TypeError`.
+- **Cause:** `datetime.now()` has no time zone (naive), while `fromisoformat("...+00:00")` gives an aware datetime. Python refuses to guess how they relate.
+- **Fix:** Use aware datetimes everywhere: `datetime.now(UTC)`, and convert to local time only for display.
