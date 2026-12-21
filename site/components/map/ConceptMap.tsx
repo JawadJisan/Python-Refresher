@@ -5,6 +5,7 @@ import { ConceptGraph, conceptStatus, type ConceptMapData } from "@/lib/concept-
 import { useProgress } from "@/lib/progress";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import ConceptPanel from "./ConceptPanel";
+import OrbitView, { type OrbitHandle } from "./OrbitView";
 import TreeView, { type TreeHandle } from "./TreeView";
 
 export type View = "tree" | "orbit" | "galaxy" | "tour";
@@ -14,6 +15,7 @@ const VIEWS: { id: View; label: string; hint: string }[] = [
     label: "Tree",
     hint: "Click a module to open it, a concept to see it. Drag to pan, scroll or pinch to zoom.",
   },
+  { id: "orbit", label: "Orbit", hint: "Click a module ring to zoom in, the centre to zoom out. Brighter means further along." },
 ];
 const EMPTY = new Set<string>();
 
@@ -38,6 +40,7 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
   const [notFound, setNotFound] = useState(false);
 
   const tree = useRef<TreeHandle>(null);
+  const orbit = useRef<OrbitHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | SVGElement | null>(null);
   const live = useRef({ view, panelId });
@@ -68,7 +71,8 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
       }
       live.current.panelId = id;
       setPanelId(id);
-      tree.current?.focus(id);
+      if (live.current.view === "orbit") orbit.current?.focus(id);
+      else tree.current?.focus(id);
       history.replaceState(null, "", `#${live.current.view}/${id}`);
     },
     [graph],
@@ -225,6 +229,18 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
             statusOf={statusOf}
             highlight={highlight}
             current={panelId}
+            reduced={reduced}
+            shift={shift}
+            onSelect={focusConcept}
+          />
+        </div>
+        <div className={`cm-view ${view === "orbit" ? "cm-on" : ""}`}>
+          <OrbitView
+            ref={orbit}
+            graph={graph}
+            statusOf={statusOf}
+            highlight={highlight}
+            panelOpen={panelId !== null}
             reduced={reduced}
             shift={shift}
             onSelect={focusConcept}

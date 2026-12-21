@@ -259,6 +259,18 @@ body {
 }
 @keyframes cm-flow { to { stroke-dashoffset: -12; } }
 
+/* orbit */
+.cm-arc { cursor: pointer; }
+.cm-arc:focus { outline: none; }
+.cm-arc:focus-visible { stroke: var(--yellow); stroke-width: 3; }
+.cm-arc.cm-dim { opacity: 1 !important; }
+.cm-arc-label { font-size: 12.5px; user-select: none; }
+.cm-centre { cursor: pointer; }
+.cm-centre:focus { outline: none; }
+.cm-centre:focus-visible { stroke: #fff; stroke-width: 4; }
+.cm-centre-1 { font: 700 22px var(--font-display); }
+.cm-centre-2 { font-size: 13px; }
+
 /* side panel (bottom sheet on phones) */
 .cm-panel {
   position: absolute; top: 0; right: 0; bottom: 0; z-index: 5; width: min(420px, 100%); overflow-y: auto;
