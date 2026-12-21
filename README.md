@@ -196,7 +196,7 @@ Tick items off as you go (the playground also tracks progress in your browser).
 - [ ] Fixtures, parametrize & monkeypatch
 - [ ] Debugging
 - [ ] Logging
-- [ ] Linting with Ruff
+- [ ] Linting & formatting with Ruff
 
 ### M12 · Backend bridge
 - [ ] FastAPI intro

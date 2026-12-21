@@ -1,0 +1,2 @@
+title: Testing & quality
+summary: Writing your own pytest tests, fixtures, parametrize and monkeypatch for fakes, debugging with tracebacks and pdb, logging instead of print, and keeping code clean with Ruff.

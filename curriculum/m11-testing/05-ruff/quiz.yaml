@@ -1,0 +1,31 @@
+questions:
+  - type: mcq
+    q: "What's the difference between `ruff check` and `ruff format`?"
+    choices: ["None", "check finds likely bugs and old patterns; format rewrites layout", "format finds bugs", "check runs the tests"]
+    answer: 1
+    explain: Linter versus formatter, like ESLint versus Prettier.
+  - type: mcq
+    q: "Ruff reports F401. What is it?"
+    choices: ["A line is too long", "An import that's never used", "A bare except", "A missing type hint"]
+    answer: 1
+    explain: "F rules come from Pyflakes. `ruff rule F401` explains any rule."
+  - type: mcq
+    q: How do you silence one long line on purpose?
+    choices: ["# noqa", "# noqa: E501", "# ruff: off", "Delete the rule from Ruff"]
+    answer: 1
+    explain: Always name the rule, so other problems on that line still show up.
+  - type: mcq
+    q: Why is `except:` with no exception type flagged?
+    choices: ["It's slow", "It also catches KeyboardInterrupt and SystemExit, hiding real problems", "It's a syntax error", "It's deprecated in 3.14"]
+    answer: 1
+    explain: Catch the specific exceptions you expect.
+  - type: mcq
+    q: Where does a project's Ruff configuration usually live?
+    choices: ["ruff.json", "[tool.ruff] in pyproject.toml", "setup.py", ".eslintrc"]
+    answer: 1
+    explain: "pyproject.toml holds the config for pytest, Ruff and most other tools."
+  - type: mcq
+    q: "Ruff passes with no findings. What does that tell you?"
+    choices: ["The code is correct", "The code avoids the patterns the selected rules check, but it can still have logic bugs", "Tests are no longer needed", "The types are correct"]
+    answer: 1
+    explain: Linters complement tests and type checkers; they don't replace them.

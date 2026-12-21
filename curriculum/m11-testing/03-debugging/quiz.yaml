@@ -1,0 +1,38 @@
+questions:
+  - type: mcq
+    q: Where in a traceback is the actual error type and message?
+    choices: ["The first line", "The last line", "In the middle", "It isn't shown"]
+    answer: 1
+    explain: Read from the bottom up, then find the first frame in your own code.
+  - type: output
+    q: What does this print?
+    code: |
+      count = "3"
+      print(f"{count=}")
+    answer: "count='3'"
+    explain: "The = form shows the name and the repr, so you can see it's a string."
+  - type: mcq
+    q: Which pdb command runs the next line without stepping into the function it calls?
+    choices: ["s", "n", "c", "w"]
+    answer: 1
+    explain: "n is next (step over), s steps into, c continues, w shows the stack."
+  - type: output
+    q: What does the second call return?
+    code: |
+      def add(item, bag=[]):
+          bag.append(item)
+          return bag
+
+      add("a")
+      print(add("b"))
+    answer: "['a', 'b']"
+    explain: The default list is created once and shared between calls. Use None as the default.
+  - type: mcq
+    q: "Why is `[1, 2] is [1, 2]` False?"
+    choices: ["Lists can't be compared", "They are equal but different objects", "is compares types", "It's True"]
+    answer: 1
+    explain: is checks identity. Use == for values, and is only for None, True and False.
+  - type: short
+    q: Which built-in function pauses your program in the debugger?
+    answer: breakpoint()
+    explain: "It calls pdb.set_trace(). PYTHONBREAKPOINT=0 turns it off."

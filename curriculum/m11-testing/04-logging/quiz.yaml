@@ -1,0 +1,30 @@
+questions:
+  - type: mcq
+    q: "A logger is set to WARNING. Which call is shown?"
+    choices: ["logger.debug(...)", "logger.info(...)", "logger.error(...)", "None of them"]
+    answer: 2
+    explain: "Records at the logger's level or higher are kept: WARNING, ERROR, CRITICAL."
+  - type: mcq
+    q: "Why `logger.debug(\"user %s\", user)` instead of an f-string?"
+    choices: ["f-strings are not allowed", "The string is only built if the record is shown, and log tools can group the message", "It's shorter", "It prints faster"]
+    answer: 1
+    explain: Logging formats lazily, and identical templates group together.
+  - type: mcq
+    q: "Inside `except`, which call logs the traceback too?"
+    choices: ["logger.error(e)", "logger.exception(\"failed\")", "print(e)", "logger.warning(e)"]
+    answer: 1
+    explain: exception() logs at ERROR with exc_info attached.
+  - type: mcq
+    q: Where should logging.basicConfig be called?
+    choices: ["At the top of every module", "Once, when the application starts", "Inside each function that logs", "In library code"]
+    answer: 1
+    explain: Libraries create loggers; the application configures them once.
+  - type: mcq
+    q: Every log line suddenly prints twice. What's the usual cause?
+    choices: ["Two loggers with the same name", "A second handler was added (setup ran twice)", "The level is DEBUG", "print and logging both used"]
+    answer: 1
+    explain: Each handler outputs the record once. Remove old handlers or configure once.
+  - type: short
+    q: Which pytest fixture captures log records?
+    answer: caplog
+    explain: "caplog.records, caplog.messages, caplog.set_level(...)."

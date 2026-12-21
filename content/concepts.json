@@ -65,6 +65,12 @@
       "code": "M10",
       "title": "Concurrency & the web",
       "color": "#ff8fa3"
+    },
+    {
+      "id": "testing",
+      "code": "M11",
+      "title": "Testing & quality",
+      "color": "#9be7ff"
     }
   ],
   "concepts": [
@@ -1044,6 +1050,92 @@
       "packages": [],
       "lesson": "/learn/concurrency-web/env-vars",
       "quiz": "/learn/concurrency-web/env-vars#quiz",
+      "demo": null
+    },
+    {
+      "id": "testing/pytest-basics",
+      "title": "pytest basics",
+      "module": "testing",
+      "summary": "Writing your own tests: plain `assert`, test discovery, `pytest.raises` for errors, `pytest.approx` for floats, and choosing cases that actually catch bugs.",
+      "prerequisites": [
+        "functions/def-and-return",
+        "advanced/exceptions",
+        "modules/imports"
+      ],
+      "code": "\"\"\"Tests are plain functions that use assert. Run this file to let pytest run them.\"\"\"\n\nimport pytest\n\n\ndef add_tax(price, rate=0.2):\n    if price < 0:\n        raise ValueError(f\"price can't be negative: {price}\")\n    return round(price * (1 + rate), 2)\n\n\ndef test_adds_twenty_percent():\n    assert add_tax(100) == 120\n\n\ndef test_custom_rate():\n    assert add_tax(50, rate=0.1) == 55\n\n\ndef test_rejects_negative_prices():\n    with pytest.raises(ValueError, match=\"negative\"):\n        add_tax(-1)\n\n\ndef test_floats_need_approx():\n    total = 0.1 + 0.2\n    assert total != 0.3                      # the classic float surprise\n    assert total == pytest.approx(0.3)       # compares with a tiny tolerance\n\n\nif __name__ == \"__main__\":\n    # Normally: put these in test_prices.py and run `uv run pytest`.\n    raise SystemExit(pytest.main([__file__, \"-v\", \"-p\", \"no:cacheprovider\"]))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/testing/pytest-basics",
+      "quiz": "/learn/testing/pytest-basics#quiz",
+      "demo": null
+    },
+    {
+      "id": "testing/fixtures-and-mocking",
+      "title": "Fixtures, parametrize & monkeypatch",
+      "module": "testing",
+      "summary": "Sharing setup with fixtures, one test for many cases with `@pytest.mark.parametrize`, and swapping out clocks, env vars and network clients with injection and `monkeypatch`.",
+      "prerequisites": [
+        "testing/pytest-basics",
+        "advanced/decorators",
+        "advanced/context-managers"
+      ],
+      "code": "\"\"\"Parametrize, a yield fixture, tmp_path, capsys and monkeypatch in one file.\"\"\"\n\nimport os\n\nimport pytest\n\n\ndef slugify(text):\n    return \"-\".join(text.lower().split())\n\n\n@pytest.mark.parametrize(\n    (\"text\", \"expected\"),\n    [(\"Hello World\", \"hello-world\"), (\"  many   spaces \", \"many-spaces\"), (\"\", \"\")],\n)\ndef test_slugify(text, expected):\n    assert slugify(text) == expected\n\n\n@pytest.fixture\ndef notes_file(tmp_path):\n    path = tmp_path / \"notes.txt\"        # a fresh folder for every test\n    path.write_text(\"buy milk\\n\", encoding=\"utf-8\")\n    yield path                           # the test runs here\n    print(\"teardown: tmp_path is cleaned up for you\")\n\n\ndef test_reads_notes(notes_file):\n    assert notes_file.read_text(encoding=\"utf-8\") == \"buy milk\\n\"\n\n\ndef test_captures_print(capsys):\n    print(\"hello\")\n    assert capsys.readouterr().out == \"hello\\n\"\n\n\ndef test_env_var_is_restored(monkeypatch):\n    monkeypatch.setenv(\"APP_MODE\", \"test\")\n    assert os.environ[\"APP_MODE\"] == \"test\"   # gone again after this test\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(pytest.main([__file__, \"-v\", \"-p\", \"no:cacheprovider\"]))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/testing/fixtures-and-mocking",
+      "quiz": "/learn/testing/fixtures-and-mocking#quiz",
+      "demo": null
+    },
+    {
+      "id": "testing/debugging",
+      "title": "Debugging",
+      "module": "testing",
+      "summary": "A repeatable way to find bugs: read the traceback bottom-up, make the bug happen in a tiny test, look with `print(f\"{x=}\")` and `repr`, then step through with `breakpoint()` and pdb. Plus five classic Python bugs to fix.",
+      "prerequisites": [
+        "setup/reading-tracebacks",
+        "advanced/exceptions",
+        "testing/pytest-basics"
+      ],
+      "code": "\"\"\"Ways to see what a value really is.\"\"\"\n\nimport traceback\n\nprice = \"42\\n\"                 # e.g. read from a file\nqty = 3\n\nprint(price)                   # looks fine...\nprint(repr(price))             # ...but it's a string with a newline\nprint(f\"{qty=}, {type(price)=}\")\n\nprint(price * qty)             # str * int repeats the string, no error!\ntotal = int(price) * qty       # int() ignores surrounding whitespace\nprint(f\"{total=}\")\n\nassert total == 126, total     # documents what you believe\n\ntry:\n    {\"apples\": 3}[\"pears\"]\nexcept KeyError:\n    traceback.print_exc()      # full traceback, and the program keeps going\n\nprint(\"still running\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/testing/debugging",
+      "quiz": "/learn/testing/debugging#quiz",
+      "demo": null
+    },
+    {
+      "id": "testing/logging",
+      "title": "Logging",
+      "module": "testing",
+      "summary": "`print` is for users; `logging` is for you and production. Levels, `getLogger(__name__)`, lazy `%s` arguments, `logger.exception`, configuring once at startup, JSON logs, and checking logs in tests with `caplog`.",
+      "prerequisites": [
+        "functions/args-kwargs",
+        "advanced/exceptions",
+        "concurrency-web/env-vars",
+        "testing/fixtures-and-mocking"
+      ],
+      "code": "\"\"\"Levels, named loggers, lazy arguments, tracebacks and extra fields.\"\"\"\n\nimport logging\nimport sys\n\n# Configure ONCE, at startup. stdout so the playground shows it next to prints.\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(levelname)-8s %(name)s: %(message)s\",\n    stream=sys.stdout,\n)\n\nlogger = logging.getLogger(\"shop.orders\")\n\nlogger.debug(\"hidden: the level is INFO\")\nlogger.info(\"order %s placed by %s\", 1042, \"ada\")\nlogger.warning(\"stock low for %s (%d left)\", \"kiwi\", 2)\n\ntry:\n    1 / 0\nexcept ZeroDivisionError:\n    logger.exception(\"could not split the bill\")     # ERROR + traceback\n\nlogging.getLogger(\"shop.orders\").setLevel(logging.DEBUG)   # turn ONE module up\nlogger.debug(\"now visible\")\nlogging.getLogger(\"shop.payments\").debug(\"still hidden: other loggers stay at INFO\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/testing/logging",
+      "quiz": "/learn/testing/logging#quiz",
+      "demo": null
+    },
+    {
+      "id": "testing/ruff",
+      "title": "Linting & formatting with Ruff",
+      "module": "testing",
+      "summary": "Ruff is ESLint and Prettier for Python in one fast tool: `ruff check` finds bugs and old-style code, `--fix` repairs most of it, `ruff format` ends style debates. Configured in `pyproject.toml` and run in CI. Runs locally (Ruff isn't available in the browser); the exercises run anywhere.",
+      "prerequisites": [
+        "modules/environments-and-layout",
+        "advanced/type-hints",
+        "testing/debugging"
+      ],
+      "code": "\"\"\"messy.py after `ruff check --fix`, a few manual fixes and `ruff format`.\"\"\"\n\n\ndef add_score(name: str, score: int, scores: dict[str, list[int]] | None = None):\n    if scores is None:\n        scores = {}\n    scores.setdefault(name, []).append(score)\n    return scores\n\n\ndef best(scores: dict[str, list[int]], name: str | None = None) -> int | None:\n    if name is None:\n        return max(max(values) for values in scores.values())\n    try:\n        return max(scores[name])\n    except KeyError:\n        return None\n\n\nprint(f\"best: {best(add_score('ada', 90))}\")\n",
+      "runnable": false,
+      "packages": [],
+      "lesson": "/learn/testing/ruff",
+      "quiz": "/learn/testing/ruff#quiz",
       "demo": null
     }
   ]

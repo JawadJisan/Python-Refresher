@@ -1,0 +1,32 @@
+questions:
+  - type: mcq
+    q: Which function does pytest run as a test?
+    choices: ["check_total() in test_cart.py", "test_total() in test_cart.py", "test_total() in cart.py", "TotalTest() in test_cart.py"]
+    answer: 1
+    explain: "By default the file must match test_*.py and the function must start with test_."
+  - type: mcq
+    q: "What does `assert (total == 10, \"total is wrong\")` do?"
+    choices: ["Fails with the message when total isn't 10", "Always passes: a non-empty tuple is truthy", "SyntaxError", "Prints the message"]
+    answer: 1
+    explain: "Write assert total == 10, \"total is wrong\" with no brackets. Python 3.14 even warns about the tuple form."
+  - type: mcq
+    q: How do you check that a function raises ValueError mentioning "negative"?
+    choices: ["assert raises(ValueError)", "with pytest.raises(ValueError, match=\"negative\"):", "try/except and pass", "assert f() == ValueError"]
+    answer: 1
+    explain: "match is a regex searched in str(exception)."
+  - type: output
+    q: What does this print?
+    code: |
+      import pytest
+      print(0.1 + 0.2 == 0.3, 0.1 + 0.2 == pytest.approx(0.3))
+    answer: False True
+    explain: Floats aren't exact; approx compares within a relative tolerance of 1e-6.
+  - type: mcq
+    q: "Your tests all pass, but deleting the `.lower()` call in your code still passes too. What does that tell you?"
+    choices: ["The code is correct", "No test uses an upper-case input, so a case is missing", "pytest is caching", "lower() does nothing"]
+    answer: 1
+    explain: That's the idea behind mutation testing. A good suite fails when the code is broken.
+  - type: short
+    q: Which pytest flag stops at the first failing test?
+    answer: "-x"
+    explain: "Also handy: -k NAME, -v, --lf."

@@ -433,3 +433,19 @@ class Shop:
 - **Problem:** Debug mode stayed on in production with `DEBUG=false`.
 - **Cause:** Environment values are strings, and every non-empty string is truthy.
 - **Fix:** `os.getenv("DEBUG", "").lower() in {"1", "true", "yes", "on"}`, or let pydantic-settings parse it.
+
+### Patching a built-in in a test breaks pytest itself
+- **Module:** m11-testing
+- **Tags:** testing, monkeypatch, builtins
+- **Source:** curriculum/m11-testing/05-ruff/tests/test_ex02_except_and_none.py (first draft)
+- **Problem:** To check that `to_int()` doesn't swallow Ctrl+C, a test replaced `int` in `__builtins__` with a function that raises `KeyboardInterrupt`. The whole pytest run then crashed with `ValueError: was already stopped` from pytest's own capture code.
+- **Cause:** Built-ins are shared by everything in the process, pytest included. `monkeypatch` restores them after the test, but pytest called `int()` itself before that happened.
+- **Fix:** Don't patch built-ins. Pass in an object that triggers the behaviour instead. Here that's a class whose `__int__` raises `KeyboardInterrupt`, so only the code under test is affected.
+
+### `ruff format` removed the brackets from `except (ValueError, TypeError):`
+- **Module:** m11-testing
+- **Tags:** ruff, formatting, python-3.14
+- **Source:** curriculum/m11-testing/05-ruff/solutions/ex02_except_and_none.py
+- **Problem:** After formatting, the code read `except ValueError, TypeError:`, which looks like the old Python 2 syntax.
+- **Cause:** Python 3.14 (PEP 758) allows several exception types without brackets, and Ruff's formatter uses that style when `target-version = "py314"`. In Python 2 the same line meant "catch ValueError and name it TypeError".
+- **Fix:** Nothing is wrong on 3.14. If the code must also run on older Pythons, set an older `target-version` (e.g. `"py312"`) so the brackets stay.

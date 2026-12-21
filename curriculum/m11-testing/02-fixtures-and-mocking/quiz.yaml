@@ -1,0 +1,35 @@
+questions:
+  - type: mcq
+    q: How does a test get the value of a fixture called `cart`?
+    choices: ["Call cart() at the top of the test", "Name it as a parameter: def test_total(cart):", "import cart", "Use @pytest.mark.cart"]
+    answer: 1
+    explain: pytest matches parameter names to fixtures and passes the results in.
+  - type: mcq
+    q: "In a fixture, what does code after `yield` do?"
+    choices: ["Runs before the test", "Runs after the test, even if it failed (teardown)", "Never runs", "Runs only if the test passed"]
+    answer: 1
+    explain: A yield fixture works like a @contextmanager.
+  - type: mcq
+    q: "`report.py` does `from weather import WeatherClient`. Which call fakes the client for report's code?"
+    choices: ["monkeypatch.setattr(weather, \"WeatherClient\", Fake)", "monkeypatch.setattr(report, \"WeatherClient\", Fake)", "monkeypatch.setenv(\"WeatherClient\", \"Fake\")", "Either of the first two"]
+    answer: 1
+    explain: Patch the name where it's looked up. report has its own reference to the class.
+  - type: mcq
+    q: Which built-in fixture gives each test its own empty folder?
+    choices: ["capsys", "tmp_path", "monkeypatch", "caplog"]
+    answer: 1
+    explain: "tmp_path is a pathlib.Path that's unique per test."
+  - type: output
+    q: How many tests does pytest report for this?
+    code: |
+      @pytest.mark.parametrize("n", [1, 2, 3])
+      @pytest.mark.parametrize("unit", ["kg", "lb"])
+      def test_convert(n, unit):
+          ...
+    answer: "6"
+    explain: Stacked parametrize gives every combination, 3 × 2.
+  - type: mcq
+    q: "Why write `def greeting(clock=datetime.now)` instead of calling datetime.now() inside?"
+    choices: ["It's faster", "Tests can pass a fake clock, while callers keep using greeting()", "datetime.now is deprecated", "Type checkers require it"]
+    answer: 1
+    explain: Dependency injection with a sensible default.

@@ -12,6 +12,7 @@ export const SUGGESTED_TARGETS = [
   "files-time/json",
   "collections/comprehensions",
   "concurrency-web/json-apis",
+  "testing/fixtures-and-mocking",
 ];
 
 interface TourCardProps {
