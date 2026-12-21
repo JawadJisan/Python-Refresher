@@ -271,6 +271,12 @@ body {
 .cm-centre-1 { font: 700 22px var(--font-display); }
 .cm-centre-2 { font-size: 13px; }
 
+/* galaxy */
+.cm-galaxy { position: absolute; inset: 0; }
+.cm-gmsg { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--stage-ink); }
+.cm-glabel { padding: 6px 10px; border-radius: 8px; background: #fff; color: #13202d; font: 600 14px var(--font-sans); }
+.cm-hint { z-index: 2; }
+
 /* side panel (bottom sheet on phones) */
 .cm-panel {
   position: absolute; top: 0; right: 0; bottom: 0; z-index: 5; width: min(420px, 100%); overflow-y: auto;

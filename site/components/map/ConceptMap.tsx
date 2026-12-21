@@ -5,6 +5,7 @@ import { ConceptGraph, conceptStatus, type ConceptMapData } from "@/lib/concept-
 import { useProgress } from "@/lib/progress";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import ConceptPanel from "./ConceptPanel";
+import GalaxyView, { type GalaxyHandle } from "./GalaxyView";
 import OrbitView, { type OrbitHandle } from "./OrbitView";
 import TreeView, { type TreeHandle } from "./TreeView";
 
@@ -16,6 +17,11 @@ const VIEWS: { id: View; label: string; hint: string }[] = [
     hint: "Click a module to open it, a concept to see it. Drag to pan, scroll or pinch to zoom.",
   },
   { id: "orbit", label: "Orbit", hint: "Click a module ring to zoom in, the centre to zoom out. Brighter means further along." },
+  {
+    id: "galaxy",
+    label: "Galaxy 3D",
+    hint: "Big spheres are modules. Particles flow along “learn this first” links. Click a star to fly to it; drag to orbit.",
+  },
 ];
 const EMPTY = new Set<string>();
 
@@ -41,6 +47,7 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
 
   const tree = useRef<TreeHandle>(null);
   const orbit = useRef<OrbitHandle>(null);
+  const galaxy = useRef<GalaxyHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | SVGElement | null>(null);
   const live = useRef({ view, panelId });
@@ -72,6 +79,7 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
       live.current.panelId = id;
       setPanelId(id);
       if (live.current.view === "orbit") orbit.current?.focus(id);
+      else if (live.current.view === "galaxy") galaxy.current?.focus(id);
       else tree.current?.focus(id);
       history.replaceState(null, "", `#${live.current.view}/${id}`);
     },
@@ -243,6 +251,17 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
             panelOpen={panelId !== null}
             reduced={reduced}
             shift={shift}
+            onSelect={focusConcept}
+          />
+        </div>
+        <div className={`cm-view ${view === "galaxy" ? "cm-on" : ""}`}>
+          <GalaxyView
+            ref={galaxy}
+            graph={graph}
+            statusOf={statusOf}
+            highlight={highlight}
+            active={view === "galaxy"}
+            reduced={reduced}
             onSelect={focusConcept}
           />
         </div>
