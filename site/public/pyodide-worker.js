@@ -151,6 +151,20 @@ async function getPyodide() {
   return pyodideReady;
 }
 
+/* Call into Python with stack switching (JSPI) when the browser supports it. That lets
+ * synchronous Python, such as asyncio.run() in a script or a test, wait on JS promises.
+ * Without JSPI, callPromising fails with a stack-switching error, and the plain call is used. */
+async function callPython(fn, ...args) {
+  if (fn.callPromising) {
+    try {
+      return await fn.callPromising(...args);
+    } catch (error) {
+      if (!/stack switch|JSPI|WebAssembly\.(Suspending|promising)/i.test(String(error))) throw error;
+    }
+  }
+  return await fn(...args);
+}
+
 async function loadPackages(py, files, extra) {
   const code = Object.values(files).join("\n");
   await py.loadPackagesFromImports(code, {
@@ -158,10 +172,15 @@ async function loadPackages(py, files, extra) {
     errorCallback: () => {},
   });
   if (extra && extra.length) {
-    await py.loadPackage("micropip");
+    await py.loadPackage("micropip", { messageCallback: () => {}, errorCallback: () => {} });
     const micropip = py.pyimport("micropip");
     post({ type: "status", text: `Installing ${extra.join(", ")}…` });
-    await micropip.install(extra);
+    muteStdout = true; // micropip prints "Loading ..." lines that aren't the student's output
+    try {
+      await micropip.install(extra);
+    } finally {
+      muteStdout = false;
+    }
   }
 }
 
@@ -179,14 +198,14 @@ self.onmessage = async (event) => {
 
     if (msg.type === "run") {
       post({ type: "status", text: "" });
-      const ok = await py.globals.get("_run")(files, msg.entry, msg.stdin || "");
+      const ok = await callPython(py.globals.get("_run"), files, msg.entry, msg.stdin || "");
       post({ type: "done", ok });
     } else if (msg.type === "test") {
       post({ type: "status", text: "Loading pytest…" });
       await py.loadPackage("pytest", { messageCallback: () => {}, errorCallback: () => {} });
       post({ type: "status", text: "Running tests…" });
       muteStdout = true;
-      const raw = py.globals.get("_test")(files, msg.testPath);
+      const raw = await callPython(py.globals.get("_test"), files, msg.testPath);
       muteStdout = false;
       const parsed = JSON.parse(raw);
       post({ type: "done", ok: parsed.exitCode === 0, results: parsed.results });
