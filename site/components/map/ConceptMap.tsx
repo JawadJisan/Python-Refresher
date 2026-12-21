@@ -7,6 +7,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 import ConceptPanel from "./ConceptPanel";
 import GalaxyView, { type GalaxyHandle } from "./GalaxyView";
 import OrbitView, { type OrbitHandle } from "./OrbitView";
+import TourCard, { SUGGESTED_TARGETS } from "./TourCard";
 import TreeView, { type TreeHandle } from "./TreeView";
 
 export type View = "tree" | "orbit" | "galaxy" | "tour";
@@ -22,10 +23,15 @@ const VIEWS: { id: View; label: string; hint: string }[] = [
     label: "Galaxy 3D",
     hint: "Big spheres are modules. Particles flow along “learn this first” links. Click a star to fly to it; drag to orbit.",
   },
+  { id: "tour", label: "Guided tour", hint: "" },
 ];
+const TOUR_STEP_MS = 3600;
 const EMPTY = new Set<string>();
 
-/** "#tree/strings/indexing-and-slicing" → { view: "tree", id: "strings/indexing-and-slicing" } */
+/**
+ * "#tree/strings/indexing-and-slicing" → { view: "tree", id: "strings/indexing-and-slicing" }.
+ * For "#tour/<id>" the id is the tour's target.
+ */
 function parseHash(hash: string): { view: View; id: string | null } {
   const [head, ...rest] = hash.replace(/^#/, "").split("/");
   const view = (VIEWS.some((v) => v.id === head) ? head : "tree") as View;
@@ -44,15 +50,28 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
   const [notFound, setNotFound] = useState(false);
+  const [tour, setTour] = useState({
+    target: SUGGESTED_TARGETS.find((id) => graph.byId.has(id)) ?? graph.concepts.at(-1)?.id ?? "",
+    index: 0,
+    playing: false,
+  });
+  const tourSteps = useMemo(
+    () => (tour.target ? graph.topoSort([...graph.ancestors(tour.target), tour.target]) : []),
+    [graph, tour.target],
+  );
+  const tourSet = useMemo(() => new Set(tourSteps), [tourSteps]);
+  const tourStep = tourSteps[Math.min(tour.index, tourSteps.length - 1)] ?? null;
+  const inTour = view === "tour" && tourStep !== null;
 
   const tree = useRef<TreeHandle>(null);
   const orbit = useRef<OrbitHandle>(null);
   const galaxy = useRef<GalaxyHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const tourCard = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | SVGElement | null>(null);
-  const live = useRef({ view, panelId });
+  const live = useRef({ view, panelId, tourTarget: tour.target });
   useEffect(() => {
-    live.current = { view, panelId };
+    live.current = { view, panelId, tourTarget: tour.target };
   });
 
   const counts = useMemo(() => {
@@ -60,12 +79,23 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
     return { done: s.filter((x) => x === 2).length, learning: s.filter((x) => x === 1).length };
   }, [graph, statusOf]);
 
-  /** Where to aim so the open panel doesn't cover the focused node. */
+  /** Where to aim so the open panel (right / bottom) and tour card (left / bottom) don't cover the focused node. */
   const shift = useCallback((): [number, number] => {
     const el = stage.current;
-    if (!el || !live.current.panelId) return [0, 0];
+    if (!el) return [0, 0];
     const { width, height } = el.getBoundingClientRect();
-    return width > 720 ? [200, 0] : [0, height * 0.36];
+    let dx = 0;
+    let dy = 0;
+    if (live.current.panelId) {
+      if (width > 720) dx += 200;
+      else dy += height * 0.36;
+    }
+    const card = live.current.view === "tour" ? tourCard.current : null;
+    if (card) {
+      if (width > 860) dx -= card.offsetWidth / 2 + 10;
+      else dy += card.offsetHeight / 2;
+    }
+    return [dx, dy];
   }, []);
 
   /** Open a concept's panel and bring it into view in whichever view is showing. */
@@ -94,18 +124,68 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
     returnFocus.current = null;
   }, []);
 
-  // Hash routing: #tree, #tree/<concept-id>
+  // Hash routing: #tree, #tree/<concept-id>, #tour/<target-id>
+  const applyHash = useCallback(() => {
+    const { view: v, id } = parseHash(location.hash);
+    live.current.view = v;
+    setView(v);
+    if (v === "tour") {
+      if (id && id !== live.current.tourTarget && graph.byId.has(id)) {
+        live.current.tourTarget = id;
+        setTour({ target: id, index: 0, playing: false });
+      }
+    } else if (id) focusConcept(id);
+  }, [focusConcept, graph]);
+
   useEffect(() => {
-    const apply = () => {
-      const { view: v, id } = parseHash(location.hash);
-      live.current.view = v;
-      setView(v);
-      if (id) focusConcept(id);
+    // Read the starting hash once the views have mounted, then follow back/forward and link clicks
+    const frame = requestAnimationFrame(applyHash);
+    window.addEventListener("hashchange", applyHash);
+    window.addEventListener("popstate", applyHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", applyHash);
+      window.removeEventListener("popstate", applyHash);
     };
-    apply();
-    window.addEventListener("hashchange", apply);
-    return () => window.removeEventListener("hashchange", apply);
-  }, [focusConcept]);
+  }, [applyHash]);
+
+  /**
+   * Change the hash through the History API. Next's router patches pushState/replaceState and later
+   * re-writes the URL it last saw, so a plain `location.hash = …` after a replaceState would be undone.
+   */
+  const go = useCallback(
+    (hash: string) => {
+      history.pushState(null, "", `#${hash}`);
+      applyHash();
+    },
+    [applyHash],
+  );
+
+  // Tour: open every module on the path (so all its arrows can be drawn), then centre the current step
+  useEffect(() => {
+    if (inTour && tourStep) tree.current?.expandFor(tourSteps, () => tree.current?.focus(tourStep, 1.15));
+  }, [inTour, tourStep, tourSteps]);
+
+  // Tour: auto-play advances one step every few seconds and stops at the end
+  const tourPlaying = inTour && tour.playing;
+  useEffect(() => {
+    if (!tourPlaying) return;
+    const timer = window.setInterval(() => {
+      setTour((t) =>
+        t.index >= tourSteps.length - 1 ? { ...t, playing: false } : { ...t, index: t.index + 1 },
+      );
+    }, TOUR_STEP_MS);
+    return () => window.clearInterval(timer);
+  }, [tourPlaying, tourSteps.length]);
+
+  const playTour = (id: string) => {
+    live.current.panelId = null;
+    setPanelId(null);
+    returnFocus.current = null;
+    live.current.tourTarget = id;
+    setTour({ target: id, index: 0, playing: !reduced });
+    go(`tour/${id}`);
+  };
 
   // Esc closes the panel
   useEffect(() => {
@@ -166,7 +246,16 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
         <div className="mt-6 flex flex-wrap items-center gap-2.5">
           <nav className="cm-tabs" aria-label="Map views">
             {VIEWS.map((v) => (
-              <a key={v.id} href={`#${v.id}`} aria-current={view === v.id ? "page" : undefined}>
+              <a
+                key={v.id}
+                href={`#${v.id}`}
+                aria-current={view === v.id ? "page" : undefined}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  go(live.current.panelId && v.id !== "tour" ? `${v.id}/${live.current.panelId}` : v.id);
+                }}
+              >
                 {v.label}
               </a>
             ))}
@@ -202,7 +291,7 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
             type="button"
             className="btn h-11"
             onClick={() => {
-              if (view !== "tree") location.hash = "tree";
+              if (view !== "tree") go("tree");
               setExpanded(tree.current?.toggleAll() ?? false);
             }}
           >
@@ -235,8 +324,9 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
             ref={tree}
             graph={graph}
             statusOf={statusOf}
-            highlight={highlight}
-            current={panelId}
+            highlight={inTour ? tourSet : highlight}
+            current={inTour ? tourStep : panelId}
+            arrowsTo={inTour ? tourStep : null}
             reduced={reduced}
             shift={shift}
             onSelect={focusConcept}
@@ -266,6 +356,23 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
           />
         </div>
         {hint && <p className="cm-hint">{hint}</p>}
+        {inTour && (
+          <TourCard
+            ref={tourCard}
+            graph={graph}
+            target={tour.target}
+            steps={tourSteps}
+            index={Math.min(tour.index, tourSteps.length - 1)}
+            playing={tour.playing}
+            onTarget={(id) => {
+              live.current.tourTarget = id;
+              setTour({ target: id, index: 0, playing: false });
+              history.replaceState(null, "", `#tour/${id}`);
+            }}
+            onStep={(i) => setTour((t) => ({ ...t, index: Math.max(0, Math.min(tourSteps.length - 1, i)) }))}
+            onPlay={(playing) => setTour((t) => ({ ...t, playing }))}
+          />
+        )}
         <ConceptPanel
           graph={graph}
           id={panelId}
@@ -274,7 +381,7 @@ export default function ConceptMap({ data, codeHtml }: { data: ConceptMapData; c
           onClose={closePanel}
           onGo={focusConcept}
           onShowPath={showPath}
-          onPlayTour={() => {}}
+          onPlayTour={playTour}
         />
       </section>
     </div>

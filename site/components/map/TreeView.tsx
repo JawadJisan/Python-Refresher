@@ -134,6 +134,14 @@ export default function TreeView({ ref, ...props }: TreeProps) {
     const zoom = d3
       .zoom<SVGSVGElement, unknown>()
       .scaleExtent([0.25, 2.5])
+      // Explicit extent: d3's default reads svg.width.baseVal, which throws for a CSS "100%" size
+      .extent(() => {
+        const b = svgEl.getBoundingClientRect();
+        return [
+          [0, 0],
+          [b.width || 1, b.height || 1],
+        ];
+      })
       .on("zoom", (e: d3.D3ZoomEvent<SVGSVGElement, unknown>) => g.attr("transform", e.transform.toString()));
     svg.call(zoom).on("dblclick.zoom", null);
     const ringArc = d3

@@ -277,6 +277,30 @@ body {
 .cm-glabel { padding: 6px 10px; border-radius: 8px; background: #fff; color: #13202d; font: 600 14px var(--font-sans); }
 .cm-hint { z-index: 2; }
 
+/* guided tour */
+.cm-tour {
+  position: absolute; left: max(2vw, 12px); bottom: 14px; z-index: 4; width: min(440px, calc(100% - 24px));
+  max-height: calc(100% - 28px); overflow-y: auto; padding: 16px 18px; border-radius: 14px;
+  background: var(--surface); color: var(--ink); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
+}
+.cm-select {
+  height: 40px; max-width: 100%; padding: 0 8px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font-weight: 500;
+}
+.cm-tsegs { display: flex; gap: 3px; margin: 12px 0; }
+.cm-tsegs button { flex: 1; height: 10px; padding: 0; border-radius: 4px; background: var(--line); }
+.cm-tsegs button.cm-seg-done { background: var(--accent); }
+.cm-tsegs button.cm-seg-now { background: var(--yellow); }
+.cm-tour-summary { margin-top: 4px; font-size: 0.93rem; color: var(--muted); }
+.cm-tour-code {
+  margin-top: 8px; overflow-x: auto; overflow-y: hidden; white-space: pre; padding: 8px 12px; border-radius: 8px;
+  background: var(--code-bg); color: var(--code-fg); font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5;
+}
+@media (max-width: 720px) {
+  .cm-tour { max-height: 55%; padding: 12px 14px; }
+  .cm-tour-code { display: none; }
+}
+
 /* side panel (bottom sheet on phones) */
 .cm-panel {
   position: absolute; top: 0; right: 0; bottom: 0; z-index: 5; width: min(420px, 100%); overflow-y: auto;
