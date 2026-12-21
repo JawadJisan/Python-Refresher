@@ -1,0 +1,2 @@
+title: Concurrency & the web
+summary: Threads and async/await for waiting on many things at once, calling HTTP and JSON APIs with requests, keeping API keys in env vars, and a weather CLI built on a real API.

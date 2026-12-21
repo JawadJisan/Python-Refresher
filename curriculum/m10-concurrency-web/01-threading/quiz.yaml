@@ -1,0 +1,30 @@
+questions:
+  - type: mcq
+    q: Which kind of work do threads speed up in standard CPython?
+    choices: ["CPU-heavy loops", "Waiting on network, files or databases", "Both equally", "Neither"]
+    answer: 1
+    explain: The GIL lets one thread run Python at a time, but a waiting thread releases it.
+  - type: mcq
+    q: In what order does pool.map(fetch, urls) return results?
+    choices: ["The order they finish", "Input order", "Random", "Sorted"]
+    answer: 1
+    explain: Use as_completed when you want them in finishing order.
+  - type: mcq
+    q: What's wrong with pool.submit(fetch(url))?
+    choices: ["Nothing", "fetch runs right away in the current thread", "submit needs a list", "It returns None"]
+    answer: 1
+    explain: Pass the function and its arguments separately, as in pool.submit(fetch, url).
+  - type: mcq
+    q: A task submitted to a pool raises. When do you see the exception?
+    choices: ["Immediately, in the main thread", "When you call future.result()", "Never", "When the program exits"]
+    answer: 1
+    explain: The exception is stored in the Future and re-raised by .result().
+  - type: mcq
+    q: What should you use for CPU-bound work across cores?
+    choices: ["ThreadPoolExecutor", "ProcessPoolExecutor", "asyncio", "time.sleep"]
+    answer: 1
+    explain: Separate processes each have their own interpreter and GIL.
+  - type: short
+    q: Which threading object makes `count += 1` safe across threads?
+    answer: ["Lock", "threading.Lock", "lock"]
+    explain: "Wrap the update in `with lock:`. Even better, return results instead of sharing state."

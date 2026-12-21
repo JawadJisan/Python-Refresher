@@ -1,0 +1,38 @@
+questions:
+  - type: mcq
+    q: What does calling an async def function (without await) give you?
+    choices: ["The result", "A coroutine object, and nothing has run yet", "A thread", "A Promise that's already running"]
+    answer: 1
+    explain: Unlike JS promises, coroutines don't start until awaited or wrapped in a task.
+  - type: mcq
+    q: How do you start the event loop in a normal script?
+    choices: ["await main()", "asyncio.run(main())", "main().then()", "It starts automatically"]
+    answer: 1
+    explain: Call asyncio.run once, at the top level.
+  - type: mcq
+    q: What's the Python equivalent of Promise.all?
+    choices: ["asyncio.wait_for", "asyncio.gather", "asyncio.run", "asyncio.sleep"]
+    answer: 1
+    explain: "gather runs coroutines concurrently and returns results in argument order."
+  - type: mcq
+    q: What happens if a coroutine calls time.sleep(2)?
+    choices: ["Only that coroutine waits", "The whole event loop freezes for 2 seconds", "It's converted to asyncio.sleep", "SyntaxError"]
+    answer: 1
+    explain: Blocking calls stop every task. Use asyncio.sleep, or asyncio.to_thread for blocking work.
+  - type: mcq
+    q: Roughly how long does this take?
+    code: |
+      import asyncio
+
+      async def main():
+          for s in [1, 1, 1]:
+              await asyncio.sleep(s)
+
+      asyncio.run(main())
+    choices: ["1 second", "3 seconds", "0 seconds", "It never finishes"]
+    answer: 1
+    explain: Awaiting in a loop is sequential. gather would take about 1 second.
+  - type: short
+    q: Which asyncio class limits how many coroutines run a section at once?
+    answer: ["Semaphore", "asyncio.Semaphore"]
+    explain: "Use it with `async with sem:` around the rate-limited call."

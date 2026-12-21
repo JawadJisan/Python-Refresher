@@ -385,3 +385,51 @@ class Shop:
 - **Problem:** Comparing `datetime.now()` with a timestamp parsed from an API raised `TypeError`.
 - **Cause:** `datetime.now()` has no time zone (naive), while `fromisoformat("...+00:00")` gives an aware datetime. Python refuses to guess how they relate.
 - **Fix:** Use aware datetimes everywhere: `datetime.now(UTC)`, and convert to local time only for display.
+
+### `RuntimeError: can't start new thread` in the browser playground
+- **Module:** m10-concurrency-web
+- **Tags:** threading, pyodide, browser
+- **Source:** curriculum/m10-concurrency-web/01-threading
+- **Problem:** Threading code that works with `uv run` crashed in the playground.
+- **Cause:** Pyodide runs Python in WebAssembly inside a browser worker, which can't start OS threads.
+- **Fix:** Run threading code locally. In the browser, `asyncio` works for concurrent waiting.
+
+### `coroutine '...' was never awaited`
+- **Module:** m10-concurrency-web
+- **Tags:** async, asyncio
+- **Source:** classic
+- **Problem:** `result = fetch("a")` inside an async function gave a coroutine object instead of data, plus a `RuntimeWarning`.
+- **Cause:** Calling an `async def` function only creates a coroutine. Unlike a JS promise, it doesn't start running until it's awaited or scheduled.
+- **Fix:** `await fetch("a")`, or `asyncio.gather(...)` / `asyncio.create_task(...)` to run several at once.
+
+### A blocking call inside `async def` freezes everything
+- **Module:** m10-concurrency-web
+- **Tags:** async, requests, performance
+- **Source:** classic
+- **Problem:** Ten "concurrent" requests in `asyncio.gather` took ten times as long as one.
+- **Cause:** `requests.get` and `time.sleep` block the thread, and with it the event loop, so nothing else can run.
+- **Fix:** Use async libraries (`httpx.AsyncClient`, `asyncio.sleep`), or `await asyncio.to_thread(blocking_fn, ...)`.
+
+### `requests` without `timeout=` can hang forever
+- **Module:** m10-concurrency-web
+- **Tags:** http, requests
+- **Source:** classic
+- **Problem:** A script sat silently for minutes on one request.
+- **Cause:** `requests` has no default timeout.
+- **Fix:** Pass `timeout=10` (or `(connect, read)`) on every call, and catch `requests.RequestException`.
+
+### `requests` doesn't raise on 404 or 500
+- **Module:** m10-concurrency-web
+- **Tags:** http, requests, errors
+- **Source:** classic
+- **Problem:** `r.json()["results"]` failed with a confusing `KeyError` because the response was an error page.
+- **Cause:** A response with any status code counts as success for `requests`, just as it does for JS `fetch`.
+- **Fix:** Call `r.raise_for_status()` before using the body.
+
+### `bool(os.getenv("DEBUG"))` is True for `"false"`
+- **Module:** m10-concurrency-web
+- **Tags:** env-vars, config, truthiness
+- **Source:** classic
+- **Problem:** Debug mode stayed on in production with `DEBUG=false`.
+- **Cause:** Environment values are strings, and every non-empty string is truthy.
+- **Fix:** `os.getenv("DEBUG", "").lower() in {"1", "true", "yes", "on"}`, or let pydantic-settings parse it.

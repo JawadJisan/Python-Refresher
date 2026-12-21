@@ -1,0 +1,32 @@
+questions:
+  - type: mcq
+    q: The geocoding API leaves out "results" when nothing matches. Which line is safe?
+    choices: ['data["results"]', 'data.get("results", [])', 'data.results', 'data["results"] or []']
+    answer: 1
+    explain: The others raise KeyError or AttributeError.
+  - type: output
+    q: What does this print?
+    code: |
+      repo = {"license": None}
+      print((repo.get("license") or {}).get("name"))
+    answer: "None"
+    explain: The `or {}` handles both a missing key and an explicit null.
+  - type: mcq
+    q: 'What does repo.get("license", {}).get("name") do when repo is {"license": None}?'
+    choices: ["Returns None", "Returns {}", "AttributeError, 'NoneType' has no attribute 'get'", "KeyError"]
+    answer: 2
+    explain: The default is only used when the key is missing, not when its value is None.
+  - type: mcq
+    q: Why convert API dicts into dataclasses at the edge?
+    choices: ["It's faster", "One place knows the API's field names; the rest of the code gets typed attributes", "JSON requires it", "To save memory"]
+    answer: 1
+    explain: M12 does the same with Pydantic, which also validates.
+  - type: mcq
+    q: Why write pagination as a generator?
+    choices: ["Generators are faster", "Callers loop simply and can stop early without fetching extra pages", "It's required by requests", "To cache pages"]
+    answer: 1
+    explain: Pages are fetched lazily, only when the loop asks for more.
+  - type: short
+    q: Which time function should a TTL cache use, since it never jumps backwards?
+    answer: ["time.monotonic", "monotonic", "time.monotonic()"]
+    explain: time.time() follows the wall clock, which can change.

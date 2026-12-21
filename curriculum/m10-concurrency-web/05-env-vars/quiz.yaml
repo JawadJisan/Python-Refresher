@@ -1,0 +1,33 @@
+questions:
+  - type: mcq
+    q: os.environ["API_KEY"] when it isn't set...
+    choices: ["returns None", "returns an empty string", "raises KeyError", "prompts the user"]
+    answer: 2
+    explain: Use os.getenv("API_KEY") for None, or os.getenv("API_KEY", default).
+  - type: output
+    q: What does this print?
+    code: |
+      import os
+      os.environ["DEBUG"] = "false"
+      print(bool(os.environ["DEBUG"]))
+    answer: "True"
+    explain: Any non-empty string is truthy. Parse booleans explicitly.
+  - type: mcq
+    q: What type is os.getenv("PORT", "8000")?
+    choices: ["int", "str", "It depends on the value", "bytes"]
+    answer: 1
+    explain: Environment values are always strings.
+  - type: mcq
+    q: You accidentally pushed an API key to GitHub. What's the essential step?
+    choices: ["Delete the commit", "Make the repo private", "Rotate (revoke) the key", "Add it to .gitignore"]
+    answer: 2
+    explain: Bots scan for keys within minutes. Assume it's leaked and replace it.
+  - type: mcq
+    q: When should an app check that its required env vars are set?
+    choices: ["At startup, failing with a clear message", "Lazily, the first time each is used", "Never", "Only in production"]
+    answer: 0
+    explain: Fail fast. A missing key found mid-request is much harder to diagnose.
+  - type: short
+    q: Which function from python-dotenv reads a .env file into os.environ?
+    answer: ["load_dotenv", "load_dotenv()", "dotenv.load_dotenv"]
+    explain: Call it first thing, before importing code that reads the environment.

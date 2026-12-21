@@ -1,0 +1,30 @@
+questions:
+  - type: mcq
+    q: What timeout does requests use if you don't pass one?
+    choices: ["10 seconds", "30 seconds", "None, it can wait forever", "It depends on the server"]
+    answer: 2
+    explain: Always pass timeout= in real code.
+  - type: mcq
+    q: requests.get returns a 404. What happens?
+    choices: ["HTTPError is raised", "You get a Response with status_code 404, and nothing is raised", "It returns None", "ConnectionError"]
+    answer: 1
+    explain: Call r.raise_for_status() to turn error statuses into exceptions.
+  - type: mcq
+    q: Which argument sends a JSON body and sets the Content-Type header?
+    choices: ["data=", "body=", "json=", "params="]
+    answer: 2
+    explain: data= sends form encoding.
+  - type: mcq
+    q: Which of these is worth retrying?
+    choices: ["400 Bad Request", "401 Unauthorized", "503 Service Unavailable", "404 Not Found"]
+    answer: 2
+    explain: 5xx, 429 and connection errors can succeed later. Other 4xx errors won't.
+  - type: mcq
+    q: Why pass a session into your function instead of calling requests.get inside it?
+    choices: ["It's faster", "Tests can pass a fake, so they run without the network", "requests requires it", "To avoid timeouts"]
+    answer: 1
+    explain: Dependency injection again, the same trick as rng and clock.
+  - type: short
+    q: Which Response method raises for 4xx/5xx statuses?
+    answer: ["raise_for_status", "raise_for_status()", "r.raise_for_status()"]
+    explain: fetch has the same gap, where you check res.ok yourself.
