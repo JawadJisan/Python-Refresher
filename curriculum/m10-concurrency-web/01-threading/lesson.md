@@ -3,6 +3,7 @@ title: Threads
 summary: "`ThreadPoolExecutor` for doing many slow I/O calls at once, why the GIL means threads don't speed up CPU work, and `Lock` for shared state. Runs locally, because browsers can't start Python threads."
 runtime: local
 exercise_runtime: local
+requires: [functions/def-and-return, modules/imports]
 ---
 
 ## The idea

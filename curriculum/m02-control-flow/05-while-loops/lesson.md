@@ -3,6 +3,7 @@ title: while loops
 summary: Loop while a condition holds. Good for "until the user gets it right", with no `do...while` and no `i++`.
 runtime: browser
 originals: [basics__whileLoop.py, mosh__while.py]
+requires: [control-flow/if-elif-else]
 ---
 
 ## The idea

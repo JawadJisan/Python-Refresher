@@ -2,6 +2,7 @@
 title: Packages
 summary: Folders of modules. `__init__.py`, absolute vs relative imports, re-exporting a clean public API, `__all__`, and loading modules by name with importlib.
 runtime: browser
+requires: [modules/your-own-modules]
 ---
 
 ## The idea

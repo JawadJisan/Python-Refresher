@@ -3,6 +3,7 @@ title: Arithmetic & the math module
 summary: Two kinds of division, floor vs truncate, banker's rounding, no ++, and the handy bits of `math`.
 runtime: browser
 originals: [cs50__calculator.py, basics__operators.py]
+requires: [basics/variables-and-types]
 ---
 
 ## The idea

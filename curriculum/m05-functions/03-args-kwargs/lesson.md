@@ -3,6 +3,7 @@ title: "*args & **kwargs"
 summary: Functions that take any number of positional or keyword arguments, and spreading lists and dicts back into a call.
 runtime: browser
 originals: [basics__function.py]
+requires: [functions/arguments, collections/tuples, collections/dictionaries]
 ---
 
 ## The idea

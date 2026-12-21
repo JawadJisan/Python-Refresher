@@ -3,6 +3,7 @@ title: Default & keyword arguments
 summary: Call with names instead of positions, give parameters defaults, force keyword-only arguments with `*`, and avoid the mutable-default trap.
 runtime: browser
 originals: [basics__function.py]
+requires: [functions/def-and-return, collections/lists]
 ---
 
 ## The idea

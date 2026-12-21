@@ -3,6 +3,7 @@ title: Encapsulation & @property
 summary: Public, `_protected` and `__private` by convention and name-mangling, plus `@property` for computed and validated attributes.
 runtime: browser
 originals: [oop__encapsulation.py, classobj__bank.py]
+requires: [oop/classes-and-objects]
 ---
 
 ## The idea

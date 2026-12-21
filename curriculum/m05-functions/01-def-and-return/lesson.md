@@ -3,6 +3,8 @@ title: def & return
 summary: Functions that return values instead of printing them, multiple return values, the implicit `None`, and docstrings.
 runtime: browser
 originals: [basics__function.py, basics__lembda.py]
+requires: [control-flow/if-elif-else]
+demo: recursion
 ---
 
 ## The idea

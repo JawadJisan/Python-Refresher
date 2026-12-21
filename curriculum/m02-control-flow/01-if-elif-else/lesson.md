@@ -3,6 +3,7 @@ title: if, elif, else
 summary: Indentation instead of braces, `elif` instead of `else if`, chained comparisons, and no `===`.
 runtime: browser
 originals: [basics__operators.py]
+requires: [basics/variables-and-types]
 ---
 
 ## The idea

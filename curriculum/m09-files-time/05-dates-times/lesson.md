@@ -3,6 +3,7 @@ title: Dates & times
 summary: "`datetime`, `date` and `timedelta`, date arithmetic, `strftime`/`strptime`, naive vs aware datetimes and time zones, plus `time.sleep` and `perf_counter`."
 runtime: browser
 packages: [tzdata]
+requires: [modules/imports, basics/fstrings-and-format-specifiers]
 ---
 
 ## The idea

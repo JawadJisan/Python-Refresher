@@ -3,6 +3,7 @@ title: Inheritance & super()
 summary: Child classes that reuse and extend a parent. Overriding, `super().__init__`, multi-level chains, and `isinstance`/`issubclass`.
 runtime: browser
 originals: [oop__Inheritance.py, oop__multiLevelInheritance.py]
+requires: [oop/classes-and-objects]
 ---
 
 ## The idea

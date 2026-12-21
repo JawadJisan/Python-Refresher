@@ -3,6 +3,7 @@ title: Scope (LEGB)
 summary: Where names live. Local, Enclosing, Global, Built-in, plus why assigning inside a function hides the global, and closures.
 runtime: browser
 originals: [basics__scope.py]
+requires: [functions/def-and-return]
 ---
 
 ## The idea

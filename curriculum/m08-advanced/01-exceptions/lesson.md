@@ -3,6 +3,7 @@ title: Exceptions & custom errors
 summary: try / except / else / finally, catching the RIGHT exception, raising your own, custom exception classes, and chaining with `raise ... from`.
 runtime: browser
 originals: [basics__exception.py]
+requires: [oop/inheritance]
 ---
 
 ## The idea

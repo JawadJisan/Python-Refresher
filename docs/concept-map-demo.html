@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python concept map</title>
+<meta name="claude:search" content="An interactive, animated map of Python concepts from basics to FastAPI. Switch between an expanding tree, a zoomable ring chart, a 3D galaxy of concepts and an auto-playing guided tour of a learning path. Click any concept to open a side panel with a summary, runnable code, prerequisites and small animated demos. Like a skill tree or mind map for learning a programming language.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1722);--ink:light-dark(#13202d,#e7eef6);--mut:light-dark(#536475,#9fb1c3);--line:light-dark(#d9e2ec,#22364a);--blue:#3776ab;--stage:light-dark(#255985,#11293f);--yel:#ffd43b;--card:light-dark(#f3f7fb,#142231);--code:light-dark(#0f1b27,#08111a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:18px}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+.top p{margin:10px 0 0;color:var(--mut);max-width:62ch}
+.stat{display:flex;gap:28px}
+.stat b{display:block;font:700 34px/1 "Space Grotesk",sans-serif}
+.stat span{color:var(--mut);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.tabs{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:12px;flex-wrap:wrap}
+.tabs a{padding:10px 16px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--blue);color:#fff}
+#q{flex:1 1 220px;max-width:340px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:0 14px}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.btn.pri{background:var(--yel);border-color:var(--yel);color:#13202d}
+/* stage */
+#stage{position:relative;background:var(--stage);height:clamp(480px,70vh,780px);overflow:hidden;color:#fff}
+#stage svg{width:100%;height:100%;display:block;touch-action:none}
+.view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s}
+.view.on{opacity:1;visibility:visible}
+.hint{position:absolute;left:max(5vw,16px);top:14px;font-size:14px;color:#d8e6f3;pointer-events:none;max-width:60%}
+#galaxy .hint{z-index:2}
+#gmsg{position:absolute;inset:0;display:grid;place-items:center;color:#d8e6f3;font-size:15px;text-align:center;padding:20px}
+/* tree */
+.lk{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.5}
+.n{cursor:pointer}
+.n text{font-size:13.5px;fill:#fff;paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.n.mod text{font:700 15px "Space Grotesk",sans-serif}
+.n.root text{font:700 20px "Space Grotesk",sans-serif}
+.n:hover circle{stroke-width:4}
+.dim{opacity:.22!important}
+.n.cur circle.c{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{stroke-width:7;r:11}}
+.pre{fill:none;stroke:var(--yel);stroke-width:2.2;stroke-dasharray:6 6;animation:flow 1s linear infinite;marker-end:url(#arr)}
+@keyframes flow{to{stroke-dashoffset:-12}}
+/* orbit */
+#osvg path.a{cursor:pointer;transition:opacity .3s}
+#osvg text{pointer-events:none;font-size:12.5px;user-select:none}
+#ocenter{cursor:pointer}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);color:var(--ink);transform:translateX(104%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow-y:auto;z-index:5;box-shadow:-18px 0 40px rgba(0,0,0,.25)}
+#panel.open{transform:none}
+#panel .in{padding:20px 20px 28px}
+#px{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--card);font-size:13.5px;margin:0 6px 6px 0;border:0;color:var(--ink);min-height:32px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block;border:2px solid currentColor}
+.mtag{font-size:13.5px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.seg button{flex:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.codebox{background:var(--code);color:#e6edf5;border-radius:12px;margin:12px 0;overflow:hidden}
+.codebox pre{margin:0;padding:14px 16px;font-size:13.5px;line-height:1.5}
+.codebox .row{display:flex;gap:6px;padding:8px;border-top:1px solid #22364a;flex-wrap:wrap;align-items:center}
+.codebox .row button{height:36px;border-radius:8px;border:0;padding:0 12px;font-size:14px;font-weight:600}
+.codebox .row .run{background:var(--yel);color:#13202d}
+.codebox .row .cp{background:#22364a;color:#e6edf5}
+.codebox .row span{font-size:13px;color:#9fb1c3}
+.out{white-space:pre-wrap;margin:0;padding:10px 16px 14px;color:#b9f3c9;border-top:1px dashed #22364a;font-size:13.5px}
+.out:empty{display:none}
+.lbl{font-weight:700;font-size:14px;margin:16px 0 8px}
+.wide{width:100%;margin-top:6px}
+/* demos */
+.demo{background:var(--stage);color:#fff;border-radius:12px;padding:14px;margin-top:8px}
+.cells{display:flex;gap:4px;justify-content:center;margin:8px 0}
+.cell{width:36px;text-align:center;transition:transform .35s,background .35s}
+.cell b{display:block;height:38px;line-height:38px;border-radius:6px;background:rgba(255,255,255,.14);font:600 17px "JetBrains Mono",monospace;transition:background .35s,color .35s}
+.cell.sel{transform:translateY(-8px)}
+.cell.sel b{background:var(--yel);color:#13202d}
+.cell small{font-size:12px;color:#cfe0f0;display:block}
+.demo label{display:grid;grid-template-columns:44px 1fr 28px;align-items:center;gap:8px;font-size:13.5px}
+.demo input[type=range]{width:100%;accent-color:var(--yel);height:32px}
+.demo .res{font-family:"JetBrains Mono",monospace;text-align:center;margin-top:6px}
+.frames{display:flex;flex-direction:column-reverse;gap:5px;min-height:170px;justify-content:flex-start}
+.frame{background:rgba(255,255,255,.16);border-left:4px solid var(--yel);padding:5px 10px;border-radius:6px;font-family:"JetBrains Mono",monospace;font-size:13.5px;animation:pop .35s}
+@keyframes pop{from{transform:translateY(-14px);opacity:0}}
+.ptr{position:relative;height:16px}
+.ptr span{position:absolute;top:0;width:36px;text-align:center;transition:left .45s cubic-bezier(.3,1.4,.5,1);color:var(--yel);font-weight:700}
+/* tour */
+#tourcard{position:absolute;left:max(2vw,12px);bottom:14px;width:min(440px,calc(100% - 24px));background:var(--bg);color:var(--ink);border-radius:14px;padding:16px 18px;z-index:4;box-shadow:0 14px 40px rgba(0,0,0,.3);display:none}
+#tourcard.on{display:block}
+#tourcard select{height:40px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;max-width:100%}
+.tsegs{display:flex;gap:3px;margin:12px 0}
+.tsegs button{flex:1;height:8px;border:0;border-radius:4px;background:var(--line);padding:0}
+.tsegs button.done{background:var(--blue)}
+.tsegs button.now{background:var(--yel)}
+.tctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tctl .btn{height:40px}
+#tcap h3{margin-top:4px}
+#tcap p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+#tcap pre{background:var(--code);color:#e6edf5;padding:8px 12px;border-radius:8px;margin:8px 0 0;font-size:13px;max-height:110px}
+/* lower */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px;align-items:start}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps b{display:block}
+.steps span{color:var(--mut);font-size:15px}
+.stack-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.stack-row b{font-weight:600}
+.stack-row span{color:var(--mut)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:8px}
+.ideas div{border-top:3px solid var(--yel);padding-top:10px}
+.ideas p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.prompt{background:var(--code);color:#e6edf5;border-radius:14px;overflow:hidden}
+.prompt .hd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #22364a;color:#9fb1c3;font-size:14px;gap:10px}
+.prompt pre{margin:0;padding:16px;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+.note{font-size:13.5px;color:var(--mut)}
+.alt{background:var(--card)}
+@media(max-width:720px){#panel{top:auto;height:72%;width:100%;transform:translateY(104%);border-radius:16px 16px 0 0}.hint{max-width:90%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Python concept map</h1>
+      <p>Every concept from print() to FastAPI as one living map. Expand it, zoom it, fly through it in 3D, or let the tour walk you down a learning path.</p>
+    </div>
+    <div class="stat"><div><b id="sDone">0</b><span>concepts done</span></div><div><b id="sLearn">0</b><span>in progress</span></div><div><b id="sAll">0</b><span>in the map</span></div></div>
+  </div>
+  <div class="bar">
+    <nav class="tabs" aria-label="Map views">
+      <a href="#tree" data-v="tree">Tree</a>
+      <a href="#orbit" data-v="orbit">Orbit</a>
+      <a href="#galaxy" data-v="galaxy">Galaxy 3D</a>
+      <a href="#tour" data-v="tour">Guided tour</a>
+    </nav>
+    <input id="q" list="ql" placeholder="Search a concept, e.g. decorators" aria-label="Search concepts">
+    <datalist id="ql"></datalist>
+    <button class="btn" id="bExp">Expand all</button>
+    <button class="btn" id="bClr">Clear highlight</button>
+  </div>
+  <p class="note">Progress shown is sample data stored in this browser. Click any concept and set your own.</p>
+</div></header>
+
+<section id="stage" aria-label="Concept map">
+  <div class="view" id="vtree">
+    <svg id="tsvg" role="img" aria-label="Collapsible tree of Python concepts"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd43b"/></marker></defs></svg>
+    <div class="hint" id="thint">Click a module to expand it. Click a concept to open it. Drag to pan, scroll or pinch to zoom.</div>
+  </div>
+  <div class="view" id="vorbit">
+    <svg id="osvg" role="img" aria-label="Zoomable ring chart of Python modules and concepts"></svg>
+    <div class="hint">Click a module ring to zoom in. Click the centre to zoom out.</div>
+  </div>
+  <div class="view" id="vgalaxy">
+    <div id="gmsg">Loading the 3D engine…</div>
+    <div id="gel"></div>
+    <div class="hint">Big spheres are modules. Particles flow along "learn this first" links. Click a star to fly to it. Drag to orbit.</div>
+  </div>
+  <div id="tourcard" aria-live="polite">
+    <div class="tctl">
+      <label for="tt" style="font-weight:600;font-size:14px">Path to</label>
+      <select id="tt"></select>
+    </div>
+    <div class="tsegs" id="tsegs"></div>
+    <div id="tcap"></div>
+    <div class="tctl" style="margin-top:12px">
+      <button class="btn" id="tprev" aria-label="Previous step">Back</button>
+      <button class="btn pri" id="tplay">Play</button>
+      <button class="btn" id="tnext" aria-label="Next step">Next</button>
+    </div>
+  </div>
+  <aside id="panel" aria-label="Concept details"><div class="in" id="pin"></div></aside>
+</section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>How it fits your Python repo</h2>
+    <p class="note" style="margin-top:0">One data file drives all four views, so the map grows by itself as you add lessons.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+  <div>
+    <h2>What powers each part</h2>
+    <div id="stackrows"></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap cols">
+  <div>
+    <h2>The data behind it</h2>
+    <p>Each lesson folder gets one entry. Prerequisites are the arrows; everything else (paths, tours, locked states, module rings) is computed from them.</p>
+    <div class="prompt"><div class="hd"><span>content/concepts.json</span><button class="btn" data-copy="schema" style="height:36px">Copy</button></div><pre id="schema"></pre></div>
+  </div>
+  <div>
+    <h2>Ideas to grow it later</h2>
+    <div class="ideas" id="ideas"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Claude Code prompt</h2>
+  <p>First save this page's source in your repo as docs/concept-map-demo.html. Then paste this into Claude Code in plan mode and check that the plan reads your real lesson folders. Build one view at a time: Tree, Orbit, Galaxy, then Tour.</p>
+  <div class="prompt"><div class="hd"><span>Build the concept map</span><button class="btn" data-copy="prm" style="height:36px">Copy</button></div><pre id="prm"></pre></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+// ---------- data ----------
+// [id, title, summary, code, prereqs, runnable(default true)]
+const M=[
+{id:'m1',t:'Basics',c:'#ffd43b',k:[
+ ['print','Print & comments','print() writes to the screen. # starts a comment Python ignores.','print("Hello, Python")\n# this line is ignored\nprint("a", "b", sep="-")',[]],
+ ['vars','Variables','A name that points to a value. No type declaration needed.','name = "Jawad"\nage = 27\nprint(name, age)',['print']],
+ ['types','Data types','int, float, str and bool are the core building blocks. type() tells you which.','for v in [7, 3.14, "hi", True]:\n    print(v, type(v).__name__)',['vars']],
+ ['cast','Type casting','Convert between types with int(), float(), str() and bool().','print(int("42") + 1)\nprint(str(3.5) + "!")\nprint(bool(""))',['types']],
+ ['input','User input','input() reads text from the keyboard, always as a str.','name = input("Name? ")\nage = int(input("Age? "))\nprint(f"{name} turns {age+1} next year")',['vars','cast'],false],
+ ['math','Arithmetic & math','Operators + - * / // % ** and the math module.','import math\nprint(7 // 2, 7 % 2, 2 ** 10)\nprint(math.sqrt(16), round(math.pi, 2))',['types']]]},
+{id:'m2',t:'Control flow',c:'#7ee0c3',k:[
+ ['if','if / elif / else','Run code only when a condition is True.','temp = 31\nif temp > 30:\n    print("hot")\nelif temp > 20:\n    print("warm")\nelse:\n    print("cold")',['types']],
+ ['logic','Logical operators','and, or, not combine conditions.','sunny, warm = True, False\nprint(sunny and warm, sunny or warm, not sunny)',['if']],
+ ['ternary','Conditional expressions','A one-line if: x if condition else y.','n = 7\nprint("even" if n % 2 == 0 else "odd")',['if']],
+ ['while','while loops','Repeat while a condition stays True.','n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint("liftoff")',['if']],
+ ['for','for loops','Walk over every item of a sequence. range() makes number sequences.','total = 0\nfor x in [3, 1, 4, 1, 5]:\n    total += x\n    print(x, total)',['vars']],
+ ['nested','Nested loops','A loop inside a loop, e.g. rows and columns.','for r in range(3):\n    print(" ".join(str(r*3+c) for c in range(3)))',['for']],
+ ['match','match-case','Structural pattern matching, a smarter switch.','cmd = "go north"\nmatch cmd.split():\n    case ["go", d]: print("moving", d)\n    case _: print("unknown")',['if']]]},
+{id:'m3',t:'Strings',c:'#ff9f80',k:[
+ ['strmeth','String methods','Built-in tools like upper(), strip(), split(), replace(), find().','s = "  Hello Python  "\nprint(s.strip().upper())\nprint(s.split())',['types']],
+ ['slice','Indexing & slicing','s[start:stop:step] picks parts of any sequence. Negative indexes count from the end.','s = "PYTHON!"\nprint(s[0], s[-1])\nprint(s[1:4], s[::2], s[::-1])',['strmeth']],
+ ['fstr','f-strings & format specs','Put values inside strings: f"{x:.2f}", alignment, padding, commas.','price = 1234.5\nprint(f"{price:,.2f}")\nprint(f"|{\'hi\':^8}|")',['vars']]]},
+{id:'m4',t:'Collections',c:'#a7c7ff',k:[
+ ['list','Lists','Ordered, changeable sequences: append, insert, pop, sort.','langs = ["py", "js"]\nlangs.append("go")\nlangs.sort()\nprint(langs, len(langs))',['types']],
+ ['tuple','Tuples','Ordered and unchangeable. Great for fixed records and unpacking.','point = (3, 4)\nx, y = point\nprint(x, y)',['list']],
+ ['set','Sets','Unordered collections of unique items, with fast membership tests.','a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a & b, a | b, 2 in a)',['list']],
+ ['dict','Dictionaries','Key to value maps. The workhorse of Python and of JSON.','user = {"name": "Ana", "age": 30}\nuser["city"] = "Rome"\nfor k, v in user.items():\n    print(k, v)',['list']],
+ ['comp','Comprehensions','Build lists, sets and dicts in one readable line.','squares = [n*n for n in range(6) if n % 2]\nprint(squares)\nprint({w: len(w) for w in ["ai", "llm"]})',['list','for']],
+ ['nested2d','2D collections','Lists of lists, like grids and tables.','grid = [[1, 2, 3], [4, 5, 6]]\nprint(grid[1][2])\nfor row in grid: print(row)',['list','nested']]]},
+{id:'m5',t:'Functions',c:'#f7a8d8',k:[
+ ['func','def & return','Package code under a name, pass values in, get a value back.','def area(w, h):\n    return w * h\n\nprint(area(3, 4))',['vars']],
+ ['defargs','Default arguments','Parameters with fallback values.','def greet(name, greeting="Hi"):\n    return f"{greeting}, {name}"\nprint(greet("Sam"), greet("Sam", "Yo"))',['func']],
+ ['kwargs','Keyword arguments','Pass arguments by name, in any order.','def box(w, h, d):\n    return w * h * d\nprint(box(d=2, w=3, h=4))',['func']],
+ ['star','*args & **kwargs','Accept any number of positional or named arguments.','def show(*args, **kwargs):\n    print(args, kwargs)\nshow(1, 2, mode="fast")',['kwargs','tuple','dict']],
+ ['scope','Scope (LEGB)','Where a name is visible: Local, Enclosing, Global, Built-in.','x = "global"\ndef outer():\n    x = "enclosing"\n    def inner():\n        print(x)\n    inner()\nouter()',['func']],
+ ['recur','Recursion','A function that calls itself on a smaller problem until a base case.','def fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\nprint(fact(5))',['func','if']],
+ ['lambda','Lambda functions','Tiny anonymous functions, handy as arguments.','double = lambda x: x * 2\nprint(double(21))\nprint(sorted(["bb", "a", "ccc"], key=lambda s: len(s)))',['func']]]},
+{id:'m6',t:'Modules & files',c:'#c3e88d',k:[
+ ['modules','import & modules','Reuse code from other files and the standard library.','import random\nfrom math import pi\nprint(random.choice(["a", "b"]), pi)',['func']],
+ ['main','if __name__ == "__main__"','Run code only when the file is executed directly, not when imported.','def main():\n    print("running as a script")\n\nif __name__ == "__main__":\n    main()',['modules']],
+ ['exc','Exceptions','Catch errors with try / except / finally instead of crashing.','try:\n    print(10 / 0)\nexcept ZeroDivisionError as e:\n    print("oops:", e)\nfinally:\n    print("done")',['if']],
+ ['files','Read & write files','open() with a context manager to read and write text files.','with open("notes.txt", "w") as f:\n    f.write("line 1\\n")\nwith open("notes.txt") as f:\n    print(f.read())',['exc']],
+ ['json','JSON & CSV','Turn dicts into JSON text and back. The format every API speaks.','import json\ndata = {"model": "claude", "ok": True}\ntext = json.dumps(data)\nprint(text, json.loads(text)["ok"])',['files','dict']]]},
+{id:'m7',t:'OOP',c:'#ffcb6b',k:[
+ ['class','Classes & objects','A class is a blueprint; objects are instances with their own data.','class Dog:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return f"{self.name} says woof"\nprint(Dog("Rex").speak())',['func','dict']],
+ ['classvar','Class variables','Data shared by every instance of a class.','class Student:\n    school = "PH"\n    def __init__(self, n): self.n = n\nprint(Student("A").school)',['class']],
+ ['inherit','Inheritance','A child class reuses and extends a parent class.','class Animal:\n    def eat(self): return "eating"\nclass Cat(Animal): pass\nprint(Cat().eat())',['class']],
+ ['super','super()','Call the parent class version of a method.','class A:\n    def __init__(self): self.x = 1\nclass B(A):\n    def __init__(self):\n        super().__init__(); self.y = 2\nb = B(); print(b.x, b.y)',['inherit']],
+ ['poly','Polymorphism & duck typing','Different objects answer the same method call in their own way.','class Car:  \n    def move(self): return "drive"\nclass Boat:\n    def move(self): return "sail"\nfor v in [Car(), Boat()]: print(v.move())',['inherit']],
+ ['static','Static & class methods','@staticmethod and @classmethod for helpers and alternative constructors.','class Temp:\n    def __init__(self, c): self.c = c\n    @classmethod\n    def from_f(cls, f): return cls((f - 32) / 1.8)\nprint(Temp.from_f(212).c)',['classvar']],
+ ['dunder','Magic methods','__str__, __len__, __eq__ and friends make objects feel built-in.','class Bag:\n    def __init__(self, *items): self.items = items\n    def __len__(self): return len(self.items)\nprint(len(Bag(1, 2, 3)))',['class']],
+ ['prop','@property','Getters and setters that look like plain attributes.','class Circle:\n    def __init__(self, r): self.r = r\n    @property\n    def area(self): return 3.14 * self.r ** 2\nprint(Circle(2).area)',['class']],
+ ['abc','Abstract classes','Force child classes to implement certain methods.','from abc import ABC, abstractmethod\nclass Shape(ABC):\n    @abstractmethod\n    def area(self): ...\nclass Sq(Shape):\n    def area(self): return 4\nprint(Sq().area())',['inherit']]]},
+{id:'m8',t:'Functional & iterators',c:'#89ddff',k:[
+ ['hof','Higher-order functions','Functions that take or return other functions.','def twice(f):\n    return lambda x: f(f(x))\nprint(twice(lambda n: n + 3)(10))',['func','lambda']],
+ ['mfr','map / filter / reduce','Transform, select and fold sequences.','from functools import reduce\nnums = [1, 2, 3, 4]\nprint(list(map(lambda n: n*n, nums)))\nprint(list(filter(lambda n: n % 2, nums)), reduce(lambda a, b: a+b, nums))',['hof']],
+ ['deco','Decorators','Wrap a function to add behaviour, like logging or timing. FastAPI routes are decorators.','def shout(fn):\n    def wrapper(*a, **k):\n        return fn(*a, **k).upper()\n    return wrapper\n\n@shout\ndef hello(n): return f"hello {n}"\nprint(hello("py"))',['hof','star','scope']],
+ ['iter','Iterators','Objects with __next__ that hand out one value at a time.','it = iter([10, 20, 30])\nprint(next(it), next(it))',['for','class']],
+ ['gen','Generators','yield values lazily, one at a time. The basis of streaming.','def countdown(n):\n    while n:\n        yield n\n        n -= 1\nprint(list(countdown(4)))',['iter']],
+ ['ctx','Context managers','with blocks that set up and always clean up.','from contextlib import contextmanager\n@contextmanager\ndef tag(n):\n    print(f"<{n}>"); yield; print(f"</{n}>")\nwith tag("b"): print("bold")',['files','class']]]},
+{id:'m9',t:'Concurrency & web',c:'#d4b5ff',k:[
+ ['thread','Threading','Run I/O tasks at the same time with threads.','import threading\ndef job(n): print("job", n)\nts = [threading.Thread(target=job, args=(i,)) for i in range(3)]\nfor t in ts: t.start()\nfor t in ts: t.join()',['func'],false],
+ ['requests','HTTP & APIs','Call web APIs with requests or httpx and read JSON responses.','import requests\nr = requests.get("https://api.github.com")\nprint(r.status_code, list(r.json())[:3])',['json','exc'],false],
+ ['dates','Dates & time','datetime for timestamps, durations and formatting.','from datetime import datetime, timedelta\nnow = datetime(2026, 12, 21)\nprint((now + timedelta(days=10)).strftime("%d %b %Y"))',['modules']],
+ ['asyncio','async / await','Cooperative concurrency. Many waits at once with one thread.','import asyncio\nasync def fetch(n):\n    await asyncio.sleep(0.1); return n * 2\nasync def main():\n    print(await asyncio.gather(*(fetch(i) for i in range(4))))\nawait main()',['gen','thread']]]},
+{id:'m10',t:'Typed Python',c:'#ffffff',k:[
+ ['hints','Type hints','Annotate expected types. Editors and FastAPI read them.','def add(a: int, b: int) -> int:\n    return a + b\nprint(add(2, 3), add.__annotations__)',['func','class']],
+ ['dataclass','Dataclasses','Classes for data with __init__ and __repr__ written for you.','from dataclasses import dataclass\n@dataclass\nclass User:\n    name: str\n    age: int = 0\nprint(User("Ana", 30))',['hints','class']],
+ ['pydantic','Pydantic models','Dataclasses that validate and parse input. The heart of FastAPI.','from pydantic import BaseModel\nclass Item(BaseModel):\n    name: str\n    price: float\nprint(Item(name="pen", price="2.5"))',['dataclass','dict'],false],
+ ['venv','venv & pip','Isolated environments and installing packages.','# terminal\npython -m venv .venv\nsource .venv/bin/activate\npip install fastapi uvicorn',['modules'],false]]},
+{id:'m11',t:'FastAPI',c:'#ff8fa3',k:[
+ ['fastapi','FastAPI routes','Decorated async functions become typed HTTP endpoints with auto docs.','from fastapi import FastAPI\napp = FastAPI()\n\n@app.get("/items/{item_id}")\nasync def read(item_id: int):\n    return {"id": item_id}',['deco','pydantic','asyncio','requests','venv'],false],
+ ['depends','Dependencies','Depends() injects shared logic like DB sessions and auth.','from fastapi import Depends\ndef get_db():\n    yield "db-session"\n\n@app.get("/users")\ndef users(db = Depends(get_db)):\n    return {"db": db}',['fastapi','gen'],false],
+ ['fapyd','Request & response models','Pydantic models validate the body and shape the output.','class ItemIn(BaseModel):\n    name: str\n\n@app.post("/items", response_model=ItemIn)\ndef create(item: ItemIn):\n    return item',['fastapi','pydantic'],false]]}
+];
+const C={},ALL=[];
+M.forEach((m,mi)=>m.k.forEach(k=>{const o={id:k[0],t:k[1],s:k[2],code:k[3],pre:k[4],run:k[5]!==false,m:m.id,mi};C[o.id]=o;ALL.push(o)}));
+const MOD=Object.fromEntries(M.map((m,i)=>[m.id,{...m,i}]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D=ms=>RM?0:ms;
+
+// ---------- progress ----------
+const KEY='pymap.status.v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY))||null}catch(e){st=null}
+if(!st){st={};['print','vars','types','cast','input','math','if','logic'].forEach(i=>st[i]=2);['for','while','strmeth'].forEach(i=>st[i]=1)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const S=id=>st[id]|0;
+const locked=id=>S(id)===0&&C[id].pre.some(p=>S(p)===0);
+const modFrac=mid=>{const k=MOD[mid].k;return k.filter(x=>S(x[0])===2).length/k.length};
+const anc=id=>{const out=new Set,go=i=>{C[i].pre.forEach(p=>{if(!out.has(p)){out.add(p);go(p)}})};go(id);return out};
+const unlocks=id=>ALL.filter(c=>c.pre.includes(id));
+const topo=set=>{const seen=new Set,res=[],go=i=>{if(seen.has(i))return;seen.add(i);C[i].pre.filter(p=>set.has(p)).forEach(go);res.push(i)};[...set].sort((a,b)=>C[a].mi-C[b].mi).forEach(go);return res};
+let H=new Set,CUR=null;
+function stats(){const v=Object.values(st);document.getElementById('sDone').textContent=ALL.filter(c=>S(c.id)===2).length;document.getElementById('sLearn').textContent=ALL.filter(c=>S(c.id)===1).length;document.getElementById('sAll').textContent=ALL.length}
+document.getElementById('ql').innerHTML=ALL.map(c=>`<option value="${esc(c.t)}">`).join('');
+
+// ---------- TREE ----------
+const tsvg=d3.select('#tsvg'),tg=tsvg.append('g'),gL=tg.append('g'),gP=tg.append('g'),gN=tg.append('g');
+const tdata={id:'root',t:'Python',children:M.map(m=>({id:m.id,t:m.t,children:m.k.map(k=>({id:k[0]}))}))};
+const root=d3.hierarchy(tdata);root.x0=0;root.y0=0;
+root.descendants().forEach(d=>{d._children=d.children;if(d.depth>=1)d.children=null});
+const layout=d3.tree().nodeSize([30,230]).separation((a,b)=>a.parent===b.parent?1:1.4);
+const zT=d3.zoom().scaleExtent([.25,2.5]).on('zoom',e=>tg.attr('transform',e.transform));
+tsvg.call(zT).on('dblclick.zoom',null);
+const diag=d3.linkHorizontal().x(d=>d.y).y(d=>d.x);
+const ringArc=d3.arc().innerRadius(14).outerRadius(18).startAngle(0);
+const nodeCol=d=>d.depth===0?'#ffd43b':MOD[d.depth===1?d.data.id:C[d.data.id].m].c;
+const label=d=>d.depth===0?'Python':d.depth===1?`${d.data.t}`:C[d.data.id].t;
+function fillFor(d){if(d.depth===0)return '#ffd43b';if(d.depth===1)return d.children?'var(--stage)':nodeCol(d);const s=S(d.data.id);return s===2?nodeCol(d):s===1?'url(#half-'+C[d.data.id].m+')':'var(--stage)'}
+// half-fill gradients for "learning"
+const defs=tsvg.select('defs');
+M.forEach(m=>{const g=defs.append('linearGradient').attr('id','half-'+m.id).attr('x1',0).attr('x2',0).attr('y1',1).attr('y2',0);g.append('stop').attr('offset','50%').attr('stop-color',m.c);g.append('stop').attr('offset','50%').attr('stop-color','transparent')});
+let tready=false;
+function tupdate(src,cb){
+  layout(root);
+  const nodes=root.descendants(),links=root.links(),dur=D(650);
+  const n=gN.selectAll('g.n').data(nodes,d=>d.data.id);
+  const ne=n.enter().append('g').attr('class',d=>'n '+(['root','mod','con'][d.depth])).attr('tabindex',0).attr('role','button')
+    .attr('transform',`translate(${src.y0},${src.x0}) scale(.2)`).attr('opacity',0)
+    .on('click',(e,d)=>tclick(d)).on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tclick(d)}});
+  ne.append('path').attr('class','ring').attr('fill','#ffd43b');
+  ne.append('circle').attr('class','c').attr('stroke-width',2.5);
+  ne.append('text');
+  const nu=ne.merge(n);
+  nu.attr('aria-label',d=>label(d));
+  nu.select('circle').attr('r',d=>[18,11,7.5][d.depth]).attr('stroke',d=>nodeCol(d)).attr('fill',fillFor);
+  nu.select('path.ring').attr('d',d=>d.depth===1?ringArc({endAngle:Math.max(.001,modFrac(d.data.id))*Math.PI*2}):null);
+  nu.select('text').text(d=>d.depth===1?`${d.data.t}  ${Math.round(modFrac(d.data.id)*100)}%`:label(d))
+    .attr('x',d=>d.depth===2?14:d.depth===0?-28:d.children?0:26).attr('y',d=>d.depth===1&&d.children?-26:0).attr('dy','0.32em')
+    .attr('text-anchor',d=>d.depth===2||(d.depth===1&&!d.children)?'start':d.depth===0?'end':'middle');
+  nu.classed('cur',d=>d.data.id===CUR).classed('dim',d=>H.size>0&&!inH(d));
+  nu.transition().duration(dur).attr('transform',d=>`translate(${d.y},${d.x})`).attr('opacity',d=>d.depth===2&&locked(d.data.id)?.5:1);
+  n.exit().transition().duration(dur).attr('transform',`translate(${src.y},${src.x}) scale(.2)`).attr('opacity',0).remove();
+  const l=gL.selectAll('path.lk').data(links,d=>d.target.data.id);
+  l.enter().insert('path').attr('class','lk').attr('d',()=>{const o={x:src.x0,y:src.y0};return diag({source:o,target:o})})
+    .merge(l).classed('dim',d=>H.size>0&&!inH(d.target)).transition().duration(dur).attr('d',diag);
+  l.exit().transition().duration(dur).attr('d',()=>{const o={x:src.x,y:src.y};return diag({source:o,target:o})}).remove();
+  nodes.forEach(d=>{d.x0=d.x;d.y0=d.y});
+  gP.selectAll('*').remove();
+  setTimeout(()=>{drawPre();cb&&cb()},dur+20);
+}
+function inH(d){if(d.depth===0)return true;if(d.depth===1)return [...H].some(i=>C[i].m===d.data.id);return H.has(d.data.id)}
+function drawPre(){
+  gP.selectAll('*').remove();if(!H.size)return;
+  const pos={};root.descendants().forEach(d=>{if(d.depth===2)pos[d.data.id]=d});
+  const pairs=[];H.forEach(c=>(view!=='tour'||c===CUR)&&C[c].pre.forEach(p=>{if(H.has(p)&&pos[p]&&pos[c])pairs.push([pos[p],pos[c]])}));
+  gP.selectAll('path').data(pairs).enter().append('path').attr('class','pre')
+    .attr('d',([a,b])=>{const mx=Math.min(a.y,b.y)-70-Math.min(160,Math.abs(a.x-b.x)*.25),my=(a.x+b.x)/2;return `M${a.y-9},${a.x}Q${mx},${my} ${b.y-9},${b.x}`})
+    .attr('opacity',0).transition().duration(D(400)).attr('opacity',1);
+}
+function modNode(mid){return root.children.find(m=>m.data.id===mid)}
+function expandMods(ids,cb){let changed=null;ids.forEach(mid=>{const m=modNode(mid);if(!m.children){m.children=m._children;changed=m}});tupdate(changed||root,cb)}
+function tcenter(x,y,k){const box=tsvg.node().getBoundingClientRect();let shift=document.getElementById('panel').classList.contains('open')&&box.width>720?190:0,up=0;
+  if(view==='tour'){const tc=document.getElementById('tourcard');if(box.width>860)shift=-(tc.offsetWidth/2+10);else up=tc.offsetHeight/2}
+  const t=d3.zoomTransform(tsvg.node()),kk=k||Math.max(t.k,.8);
+  tsvg.transition().duration(D(800)).call(zT.transform,d3.zoomIdentity.translate(box.width/2-shift-y*kk,box.height/2-up-x*kk).scale(kk))}
+function tclick(d){
+  if(d.depth===0){const any=root.children.some(m=>m.children);root.children.forEach(m=>m.children=any?null:m._children);tupdate(root,()=>fitTree());return}
+  if(d.depth===1){d.children=d.children?null:d._children;tupdate(d,()=>tcenter(d.x,d.y+120));return}
+  openPanel(d.data.id);
+}
+function tfocus(id){const c=C[id];expandMods([c.m],()=>{const n=root.descendants().find(d=>d.data.id===id);if(n)tcenter(n.x,n.y+60,1.1)})}
+function fitTree(){const box=tsvg.node().getBoundingClientRect(),ns=root.descendants();
+  const x0=d3.min(ns,d=>d.x)-40,x1=d3.max(ns,d=>d.x)+40,y0=-90,y1=d3.max(ns,d=>d.y)+200;
+  const k=Math.min(1.1,box.width/(y1-y0),box.height/(x1-x0));
+  tsvg.transition().duration(D(800)).call(zT.transform,d3.zoomIdentity.translate((box.width-(y1-y0)*k)/2-y0*k,(box.height-(x1-x0)*k)/2-x0*k).scale(k))}
+function tinit(){if(tready)return;tready=true;modNode('m1').children=modNode('m1')._children;modNode('m2').children=modNode('m2')._children;tupdate(root,fitTree)}
+
+// ---------- ORBIT ----------
+const osvg=d3.select('#osvg');let oready=false,ofocus=null,oR=200,opaths,olabels,ocenter,octext,oroot;
+const ohier={id:'root',children:M.map(m=>({id:m.id,children:m.k.map(k=>({id:k[0]}))}))};
+const oarc=d3.arc().startAngle(d=>d.x0).endAngle(d=>d.x1).padAngle(d=>Math.min((d.x1-d.x0)/2,.006)).padRadius(()=>oR*.6)
+  .innerRadius(d=>d.y0*oR+1).outerRadius(d=>Math.max(d.y0*oR,d.y1*oR-2));
+const ovis=d=>d.y0>.02&&d.x1-d.x0>.0001;
+const olabVis=d=>ovis(d)&&(d.x1-d.x0)*((d.y0+d.y1)/2*oR)>15;
+const olabT=d=>{const x=(d.x0+d.x1)/2*180/Math.PI,y=(d.y0+d.y1)/2*oR;return `rotate(${x-90}) translate(${y},0) rotate(${x<180?0:180})`};
+const otext=d=>{const t=d.depth===1?MOD[d.data.id].t:C[d.data.id].t;const max=Math.floor(oR*(d.y1-d.y0)/7.4);return t.length>max?t.slice(0,max-1)+'…':t};
+function ofill(d){if(d.depth===1)return MOD[d.data.id].c;return MOD[C[d.data.id].m].c}
+function oop(d){if(H.size&&!(d.depth===1?[...H].some(i=>C[i].m===d.data.id):H.has(d.data.id)))return .12;if(d.depth===1)return .95;const s=S(d.data.id);return s===2?1:s===1?.62:.3}
+function oinit(){
+  if(oready)return;oready=true;
+  oroot=d3.partition().size([2*Math.PI,3])(d3.hierarchy(ohier).count());
+  oroot.each(d=>d.current={x0:d.x0,x1:d.x1,y0:d.y0/3,y1:d.y1/3});
+  const g=osvg.append('g').attr('id','og');
+  opaths=g.append('g').selectAll('path').data(oroot.descendants().slice(1)).join('path').attr('class','a')
+    .attr('tabindex',0).attr('role','button').attr('aria-label',d=>d.depth===1?MOD[d.data.id].t:C[d.data.id].t)
+    .on('click',(e,d)=>oclick(d)).on('keydown',(e,d)=>{if(e.key==='Enter'){oclick(d)}});
+  opaths.append('title').text(d=>d.depth===1?MOD[d.data.id].t:C[d.data.id].t);
+  olabels=g.append('g').selectAll('text').data(oroot.descendants().slice(1)).join('text').attr('dy','0.35em').attr('text-anchor','middle');
+  ocenter=g.append('circle').attr('id','ocenter').attr('fill','#ffd43b').on('click',()=>{if(ofocus&&ofocus.parent)ozoom(ofocus.parent)});
+  octext=g.append('g').attr('pointer-events','none');
+  octext.append('text').attr('id','oct1').attr('text-anchor','middle').attr('dy','-0.2em').attr('fill','#13202d').style('font','700 22px "Space Grotesk",sans-serif');
+  octext.append('text').attr('id','oct2').attr('text-anchor','middle').attr('dy','1.3em').attr('fill','#13202d').style('font-size','13px');
+  ofocus=oroot;osize();orender(0);
+}
+function osize(){const b=osvg.node().getBoundingClientRect(),sh=panel.classList.contains('open')&&b.width>720?200:0;oR=Math.max(120,Math.min(b.width-sh*2,b.height)/2-24);osvg.select('#og').transition().duration(D(450)).attr('transform',`translate(${b.width/2-sh},${b.height/2+10})`)}
+function orender(dur){
+  const cr=ofocus===oroot?oR/3:oR/2;
+  opaths.transition().duration(dur).tween('data',d=>{const i=d3.interpolate(d.current,d.target||d.current);return t=>d.current=i(t)})
+    .attr('fill',ofill).attr('fill-opacity',d=>ovis(d.target||d.current)?oop(d):0).attr('pointer-events',d=>ovis(d.target||d.current)?'auto':'none')
+    .attrTween('d',d=>()=>oarc(d.current));
+  olabels.transition().duration(dur).attr('fill-opacity',d=>+olabVis(d.target||d.current)*(oop(d)<.2?.3:1))
+    .attrTween('transform',d=>()=>olabT(d.current)).text(otext)
+    .attr('fill',d=>d.depth===1||S(d.data.id)===2?'#13202d':'#fff').style('font-weight',d=>d.depth===1?700:400);
+  ocenter.transition().duration(dur).attr('r',cr-4);
+  const isRoot=ofocus===oroot;
+  const done=isRoot?ALL.filter(c=>S(c.id)===2).length:MOD[ofocus.data.id].k.filter(k=>S(k[0])===2).length;
+  const tot=isRoot?ALL.length:MOD[ofocus.data.id].k.length;
+  d3.select('#oct1').text(isRoot?'Python':MOD[ofocus.data.id].t);
+  d3.select('#oct2').text(`${done} of ${tot} done${isRoot?'':'  ·  back'}`);
+}
+function ozoom(p){ofocus=p;
+  const den=3-p.depth;
+  oroot.each(d=>d.target={x0:Math.max(0,Math.min(1,(d.x0-p.x0)/(p.x1-p.x0)))*2*Math.PI,x1:Math.max(0,Math.min(1,(d.x1-p.x0)/(p.x1-p.x0)))*2*Math.PI,y0:Math.max(0,(d.y0-p.depth)/den),y1:Math.max(0,(d.y1-p.depth)/den)});
+  orender(D(750))}
+function oclick(d){if(d.depth===1){ozoom(ofocus===d?oroot:d);return}openPanel(d.data.id)}
+function ofocusOn(id){oinit();const m=oroot.children.find(x=>x.data.id===C[id].m);if(ofocus!==m)ozoom(m)}
+
+// ---------- GALAXY ----------
+let G=null,gload=null;
+function ginit(){
+  if(G||gload)return;
+  const msg=document.getElementById('gmsg');
+  gload=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/3d-force-graph@1.80.3/dist/3d-force-graph.min.js';s.onload=res;s.onerror=rej;document.body.appendChild(s)});
+  gload.then(()=>{
+    const el=document.getElementById('gel'),st0=document.getElementById('stage');
+    const bg=getComputedStyle(st0).backgroundColor;
+    const nodes=[...M.map(m=>({id:m.id,hub:1,mod:m.id})),...ALL.map(c=>({id:c.id,mod:c.m}))];
+    const links=[...ALL.map(c=>({source:c.m,target:c.id,k:'m'})),...ALL.flatMap(c=>c.pre.map(p=>({source:p,target:c.id,k:'p'})))];
+    try{
+      G=ForceGraph3D({controlType:'orbit'})(el).width(st0.clientWidth).height(st0.clientHeight).backgroundColor(bg).showNavInfo(false)
+        .graphData({nodes,links})
+        .nodeLabel(n=>`<div style="background:#fff;color:#13202d;padding:6px 10px;border-radius:8px;font:600 14px Inter,sans-serif">${esc(n.hub?'Module: '+MOD[n.id].t:C[n.id].t)}</div>`)
+        .nodeColor(n=>{const base=MOD[n.mod].c;if(H.size&&!(n.hub?[...H].some(i=>C[i].m===n.id):H.has(n.id)))return 'rgba(255,255,255,.12)';if(n.hub)return base;const s=S(n.id);const c=d3.color(base);c.opacity=s===2?1:s===1?.8:.35;return c.formatRgb()})
+        .nodeVal(n=>n.hub?16:S(n.id)===2?5:S(n.id)===1?4:2.5).nodeOpacity(.95).nodeResolution(16)
+        .linkColor(l=>l.k==='p'?(H.size&&H.has(idOf(l.source))&&H.has(idOf(l.target))?'#ffd43b':'rgba(255,255,255,.4)'):'rgba(255,255,255,.1)')
+        .linkWidth(l=>l.k==='p'&&H.size&&H.has(idOf(l.source))&&H.has(idOf(l.target))?1.4:0)
+        .linkDirectionalParticles(l=>l.k==='p'?2:0).linkDirectionalParticleWidth(1.6).linkDirectionalParticleSpeed(.006)
+        .linkDirectionalParticleColor(()=> '#ffd43b')
+        .linkDirectionalArrowLength(l=>l.k==='p'?3:0).linkDirectionalArrowRelPos(1)
+        .enableNodeDrag(false)
+        .onNodeClick(n=>{gfly(n);if(!n.hub)openPanel(n.id)});
+      G.d3Force('link').distance(l=>l.k==='m'?28:55);
+      G.d3Force('charge').strength(-60);
+      const c=G.controls();if(c){c.autoRotate=!RM;c.autoRotateSpeed=.7}
+      setTimeout(()=>G.zoomToFit(D(900),40),1800);
+      msg.style.display='none';
+      if(location.hash!=='#galaxy')G.pauseAnimation();
+    }catch(e){msg.textContent='3D needs WebGL, which this browser has turned off. The tree and orbit views still work.'}
+  }).catch(()=>{msg.textContent='Could not load the 3D engine. Check your connection and reload.'});
+}
+const idOf=x=>typeof x==='object'?x.id:x;
+function gfly(n){if(!G)return;const c=G.controls();if(c)c.autoRotate=false;const dist=n.hub?120:60,r=1+dist/Math.hypot(n.x||1,n.y||1,n.z||1);G.cameraPosition({x:n.x*r,y:n.y*r,z:n.z*r},n,D(1300))}
+function grefresh(){if(G){G.nodeColor(G.nodeColor()).nodeVal(G.nodeVal()).linkColor(G.linkColor()).linkWidth(G.linkWidth())}}
+function gfocus(id){if(!G)return;const n=G.graphData().nodes.find(x=>x.id===id);if(n)gfly(n)}
+
+// ---------- PANEL ----------
+const panel=document.getElementById('panel'),pin=document.getElementById('pin');
+const dot=id=>{const s=S(id),col=MOD[C[id].m].c;return `<i style="color:${col};background:${s===2?col:s===1?`linear-gradient(0deg,${col} 50%,transparent 50%)`:'transparent'}"></i>`};
+function openPanel(id){
+  const c=C[id],m=MOD[c.m];CUR=id;
+  const un=unlocks(id);
+  pin.innerHTML=`<button id="px" aria-label="Close">×</button>
+  <div class="mtag" style="color:inherit"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${m.c};margin-right:6px"></span>Module ${m.i+1} · ${esc(m.t)}</div>
+  <h2 style="font-size:28px;margin:4px 0 8px">${esc(c.t)}</h2>
+  <p style="margin:0">${esc(c.s)}</p>
+  <div class="seg" role="group" aria-label="Your status">${['Not started','Learning','Done'].map((t,i)=>`<button data-s="${i}" aria-pressed="${S(id)===i}">${t}</button>`).join('')}</div>
+  <div class="codebox"><pre><code>${esc(c.code)}</code></pre>
+   <div class="row">${c.run?'<button class="run" id="prun">Run</button>':'<span>Runs on your machine, not in the browser</span>'}<button class="cp" id="pcp">Copy</button></div><pre class="out" id="pout"></pre></div>
+  ${DEMOS[id]?`<div class="lbl">See it move</div><div class="demo" id="pdemo"></div>`:''}
+  <div class="lbl">Learn first</div><div>${c.pre.length?c.pre.map(p=>`<button class="chip" data-go="${p}">${dot(p)}${esc(C[p].t)}</button>`).join(''):'<span class="note">Nothing. Start here.</span>'}</div>
+  <div class="lbl">Unlocks</div><div>${un.length?un.map(u=>`<button class="chip" data-go="${u.id}">${dot(u.id)}${esc(u.t)}</button>`).join(''):'<span class="note">The end of this branch, for now.</span>'}</div>
+  <button class="btn pri wide" id="ppath" style="margin-top:16px">Show path to ${esc(c.t)} (${anc(id).size} steps)</button>
+  <button class="btn wide" id="ptour">Play this path as a tour</button>`;
+  panel.classList.add('open');
+  pin.querySelector('#px').onclick=closePanel;
+  pin.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st[id]=+b.dataset.s;save();stats();openPanel(id);refreshAll()});
+  pin.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>focusAny(b.dataset.go));
+  pin.querySelector('#pcp').onclick=e=>copy(c.code,e.target);
+  if(c.run)pin.querySelector('#prun').onclick=()=>runPy(c.code);
+  pin.querySelector('#ppath').onclick=()=>{setH(new Set([...anc(id),id]))};
+  pin.querySelector('#ptour').onclick=()=>{tourTarget=id;fillTourSel();location.hash='tour';startTour(true)};
+  if(DEMOS[id])DEMOS[id](pin.querySelector('#pdemo'));
+  if(oready){osize();orender(D(450))}
+  refreshAll(true);
+}
+function closePanel(){panel.classList.remove('open');CUR=null;stopDemo();if(oready){osize();orender(D(450))}refreshAll(true)}
+function refreshAll(light){
+  if(tready){gN.selectAll('g.n').classed('cur',d=>d.data.id===CUR);if(!light)tupdate(root);else{gN.selectAll('g.n').classed('dim',d=>H.size>0&&!inH(d));gL.selectAll('path.lk').classed('dim',d=>H.size>0&&!inH(d.target))}}
+  if(oready)orender(0);grefresh();
+}
+function setH(set){H=set;const mods=[...new Set([...set].map(i=>C[i].m))];if(tready)expandMods(mods,()=>{if(view==='tree')fitTree()});refreshAll(true);if(tready)drawPre()}
+function focusAny(id){openPanel(id);if(view==='tree'||view==='tour')tfocus(id);else if(view==='orbit')ofocusOn(id);else gfocus(id)}
+function copy(t,btn){navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1400)}).catch(()=>{btn.textContent='Select and copy'})}
+
+// ---------- Pyodide ----------
+let py=null,pyLoad=null;
+async function runPy(code){
+  const out=document.getElementById('pout');if(!out)return;
+  try{
+    if(!py){out.textContent='Loading Python in your browser (about 10 MB, first time only)…';
+      if(!pyLoad)pyLoad=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js';s.onload=res;s.onerror=rej;document.body.appendChild(s)}).then(()=>loadPyodide());
+      py=await pyLoad}
+    let buf='';py.setStdout({batched:s=>buf+=s+'\n'});py.setStderr({batched:s=>buf+=s+'\n'});
+    await py.runPythonAsync(code);
+    const o=document.getElementById('pout');if(o)o.textContent=buf||'(no output)';
+  }catch(e){const o=document.getElementById('pout');if(o)o.textContent=String(e.message||e).split('\n').slice(-3).join('\n')}
+}
+
+// ---------- concept demos ----------
+let demoT=null;const stopDemo=()=>{clearInterval(demoT);demoT=null};
+const DEMOS={
+ slice(el){const s='PYTHON!';el.innerHTML=`<div class="cells">${[...s].map((ch,i)=>`<div class="cell"><small>${i}</small><b>${ch}</b><small>${i-s.length}</small></div>`).join('')}</div>
+   ${['start','stop','step'].map((n,i)=>`<label>${n}<input type="range" id="sl${i}" min="${i===2?-3:-1}" max="${i===2?3:7}" value="${[1,5,1][i]}"><output id="so${i}"></output></label>`).join('')}<div class="res" id="sres"></div>`;
+   const go=()=>{let [a,b,c]=[0,1,2].map(i=>+el.querySelector('#sl'+i).value);if(c===0){c=1;el.querySelector('#sl2').value=1}
+     const A=a<0?'':a,B=b<0||b>=7?'':b;[a,b,c].forEach((v,i)=>el.querySelector('#so'+i).textContent=[A,B,c][i]===''?'–':[A,B,c][i]);
+     const idx=[];const st0=A===''?(c>0?0:6):A,en=B===''?(c>0?7:-1):B;for(let i=st0;c>0?i<en:i>en;i+=c)idx.push(i);
+     el.querySelectorAll('.cell').forEach((x,i)=>x.classList.toggle('sel',idx.includes(i)));
+     el.querySelector('#sres').textContent=`s[${A}:${B}${c!==1?':'+c:''}]  →  "${idx.map(i=>s[i]).join('')}"`};
+   el.querySelectorAll('input').forEach(i=>i.oninput=go);go()},
+ for(el){const xs=[3,1,4,1,5];el.innerHTML=`<div class="ptr"><span id="fp">x</span></div><div class="cells" id="fc">${xs.map(x=>`<div class="cell"><b>${x}</b></div>`).join('')}</div><div class="res" id="fr">total = 0</div><div style="text-align:center;margin-top:8px"><button class="btn pri" id="fgo">Run loop</button></div>`;
+   const cells=el.querySelectorAll('.cell'),p=el.querySelector('#fp');
+   const place=i=>{const c=cells[i],r=c.parentElement.getBoundingClientRect(),cr=c.getBoundingClientRect();p.style.left=(cr.left-r.left+(el.querySelector('#fc').offsetLeft))+'px'};
+   place(0);
+   el.querySelector('#fgo').onclick=()=>{stopDemo();let i=0,tot=0;cells.forEach(c=>c.classList.remove('sel'));
+     const step=()=>{if(i>=xs.length){stopDemo();el.querySelector('#fr').textContent=`loop finished · total = ${tot}`;return}
+       cells.forEach(c=>c.classList.remove('sel'));cells[i].classList.add('sel');place(i);tot+=xs[i];el.querySelector('#fr').textContent=`x = ${xs[i]}  →  total = ${tot}`;i++};
+     step();demoT=setInterval(step,D(900)||300)}},
+ recur(el){el.innerHTML=`<div class="frames" id="rf"></div><div class="res" id="rr">call stack is empty</div><div style="text-align:center;margin-top:8px"><button class="btn pri" id="rgo">Call fact(4)</button></div>`;
+   const f=el.querySelector('#rf'),r=el.querySelector('#rr');
+   el.querySelector('#rgo').onclick=()=>{stopDemo();f.innerHTML='';const seq=[];for(let n=4;n>=1;n--)seq.push(['push',n]);let v=1;for(let n=1;n<=4;n++){v*=n;seq.push(['pop',n,v])}
+     let i=0;demoT=setInterval(()=>{if(i>=seq.length){stopDemo();r.textContent='fact(4) returned 24';return}const [k,n,val]=seq[i++];
+       if(k==='push'){const d=document.createElement('div');d.className='frame';d.textContent=n>1?`fact(${n}) waits for ${n} * fact(${n-1})`:'fact(1) hits the base case';f.appendChild(d);r.textContent=`stack depth ${f.children.length}`}
+       else{const last=f.lastElementChild;last.textContent=`fact(${n}) returns ${val}`;last.style.borderColor='#7ee0c3';setTimeout(()=>last.remove(),D(450))}},D(800)||300)}},
+ deco(el){el.innerHTML=`<div style="display:grid;place-items:center;min-height:150px"><div id="dw" style="border:2px dashed #ffd43b;border-radius:12px;padding:12px;transition:padding .6s,border-color .6s;text-align:center"><div class="note" style="color:#ffd43b;font-size:13px" id="dl">wrapper adds .upper()</div><div style="background:rgba(255,255,255,.16);padding:10px 16px;border-radius:8px;font-family:'JetBrains Mono',monospace">hello("py")</div></div></div><div class="res" id="dres">→ "hello py"</div><div style="text-align:center;margin-top:8px"><button class="btn pri" id="dgo">Toggle @shout</button></div>`;
+   let on=false;const w=el.querySelector('#dw'),go=()=>{w.style.padding=on?'18px 22px':'0';w.style.borderColor=on?'#ffd43b':'transparent';el.querySelector('#dl').style.display=on?'block':'none';el.querySelector('#dres').textContent=on?'→ "HELLO PY"':'→ "hello py"'};
+   el.querySelector('#dgo').onclick=()=>{on=!on;go()};go()},
+ gen(el){el.innerHTML=`<div class="cells" id="gc"></div><div class="res" id="gr">countdown(4) is paused before the first yield</div><div style="text-align:center;margin-top:8px"><button class="btn pri" id="gn">next()</button></div>`;
+   let n=4;el.querySelector('#gn').onclick=()=>{const r=el.querySelector('#gr');if(n<1){r.textContent='StopIteration: the generator is finished';return}const d=document.createElement('div');d.className='cell sel';d.innerHTML=`<b>${n}</b>`;d.style.animation='pop .35s';el.querySelector('#gc').appendChild(d);r.textContent=`yielded ${n}, paused again`;n--}}
+};
+
+// ---------- TOUR ----------
+const TARGETS=['fastapi','deco','gen','class','json','comp'];
+let tourTarget='fastapi',tsteps=[],ti=0,tplaying=false,tT=null;
+const tsel=document.getElementById('tt');
+function fillTourSel(){const ids=[...new Set([tourTarget,...TARGETS])];tsel.innerHTML=ids.map(i=>`<option value="${i}" ${i===tourTarget?'selected':''}>${esc(C[i].t)} (${anc(i).size+1} steps)</option>`).join('')}
+fillTourSel();
+tsel.onchange=()=>{tourTarget=tsel.value;startTour(false)};
+function startTour(autoplay){closePanel();tsteps=topo(new Set([...anc(tourTarget),tourTarget]));ti=0;H=new Set(tsteps);tinit();
+  expandMods([...new Set(tsteps.map(i=>C[i].m))],()=>{tstep(0);if(autoplay&&!RM)tplay(true)})}
+function tstep(i){ti=Math.max(0,Math.min(tsteps.length-1,i));const id=tsteps[ti],c=C[id];CUR=id;
+  document.getElementById('tsegs').innerHTML=tsteps.map((s,j)=>`<button class="${j<ti?'done':j===ti?'now':''}" data-j="${j}" aria-label="Step ${j+1}: ${esc(C[s].t)}"></button>`).join('');
+  document.querySelectorAll('#tsegs button').forEach(b=>b.onclick=()=>{tplay(false);tstep(+b.dataset.j)});
+  document.getElementById('tcap').innerHTML=`<div class="note">Step ${ti+1} of ${tsteps.length} · ${esc(MOD[c.m].t)}</div><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p><pre><code>${esc(c.code.split('\n').slice(0,4).join('\n'))}</code></pre>`;
+  const n=root.descendants().find(d=>d.data.id===id);
+  gN.selectAll('g.n').classed('cur',d=>d.data.id===id).classed('dim',d=>!inH(d));
+  drawPre();if(n)tcenter(n.x,n.y+40,1.15)}
+function tplay(on){tplaying=on;document.getElementById('tplay').textContent=on?'Pause':'Play';clearInterval(tT);
+  if(on)tT=setInterval(()=>{if(ti>=tsteps.length-1){tplay(false);return}tstep(ti+1)},3600)}
+document.getElementById('tplay').onclick=()=>{if(!tsteps.length)startTour(true);else tplay(!tplaying)};
+document.getElementById('tprev').onclick=()=>{tplay(false);tstep(ti-1)};
+document.getElementById('tnext').onclick=()=>{tplay(false);tstep(ti+1)};
+
+// ---------- views / routing ----------
+let view='tree';
+function show(v){
+  if(!['tree','orbit','galaxy','tour'].includes(v))v='tree';view=v;
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
+  const vis=v==='tour'?'tree':v;
+  ['tree','orbit','galaxy'].forEach(x=>document.getElementById('v'+x).classList.toggle('on',x===vis));
+  document.getElementById('tourcard').classList.toggle('on',v==='tour');
+  document.getElementById('thint').style.display=v==='tour'?'none':'';
+  if(v!=='tour')tplay(false);
+  if(vis==='tree')tinit();
+  if(v==='orbit')oinit();
+  if(v==='galaxy'){ginit();if(G){G.resumeAnimation()}}else if(G)G.pauseAnimation();
+  if(v==='tour'){if(!tsteps.length)startTour(false)}
+}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'tree');
+const stageRO=new ResizeObserver(()=>{if(oready){osize();orender(0)}if(G){const s=document.getElementById('stage');G.width(s.clientWidth).height(s.clientHeight)}});
+stageRO.observe(document.getElementById('stage'));
+
+// toolbar
+document.getElementById('q').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();const c=ALL.find(x=>x.t.toLowerCase()===v)||ALL.find(x=>x.t.toLowerCase().includes(v)||x.id===v);if(c){focusAny(c.id);e.target.value=''}});
+document.getElementById('bExp').onclick=e=>{tinit();const any=root.children.every(m=>m.children);root.children.forEach(m=>m.children=any?null:m._children);e.target.textContent=any?'Expand all':'Collapse all';if(view!=='tree'&&view!=='tour')location.hash='tree';tupdate(root,fitTree)};
+document.getElementById('bClr').onclick=()=>{H=new Set;if(view==='tour'){tplay(false);tsteps=[];location.hash='tree'}refreshAll(true);if(tready)drawPre()};
+stats();
+
+// ---------- lower sections ----------
+const STEPS=[
+ ['Write concepts.json','One entry per lesson: id, title, module, summary, prerequisites, example code. A small script rebuilds it from your folders.'],
+ ['Add the /map page','Tabs for Tree, Orbit, Galaxy and Tour, each a hash link you can share with students.'],
+ ['Wire the side panel','Summary, runnable example, prerequisites, unlocks, status buttons, and links to the lesson and quiz.'],
+ ['Run code in the browser','Your Pyodide playground runs the example in a Web Worker so the page never freezes.'],
+ ['Track progress','Status per concept in localStorage now, Supabase later so it follows you across devices.'],
+ ['Add concept demos','Small animated widgets for the hard ideas: slicing, loops, recursion, decorators, generators.']];
+document.getElementById('steps').innerHTML=STEPS.map(s=>`<li><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join('');
+const STACK=[['Expanding tree','D3 hierarchy and tree layout with d3-transition (or React Flow plus Framer Motion in React)'],['Zooming rings','D3 partition, the classic zoomable sunburst'],['3D galaxy','3d-force-graph on three.js, lazy-loaded only when opened'],['Running code','Pyodide (CPython compiled to WebAssembly)'],['Guided tour','Topological sort of prerequisites plus a timed step player'],['Progress and paths','Plain JavaScript over concepts.json, saved to localStorage']];
+document.getElementById('stackrows').innerHTML=STACK.map(r=>`<div class="stack-row"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+const IDEAS=[['Fading memory','Done concepts slowly lose colour until you pass a quick recall quiz again, like spaced repetition.'],['Class mode','Share #tour with a target so a whole batch walks the same path in a live session.'],['Quiz heat','Colour nodes by quiz score to see your weak spots at a glance.'],['More maps','Reuse the same engine for FastAPI, ML and agent concepts as your roadmap moves on.']];
+document.getElementById('ideas').innerHTML=IDEAS.map(i=>`<div><h3>${i[0]}</h3><p>${i[1]}</p></div>`).join('');
+const SCHEMA=JSON.stringify({id:'deco',title:'Decorators',module:'m8',summary:'Wrap a function to add behaviour.',prerequisites:['hof','star','scope'],code:'def shout(fn): ...',lesson:'lessons/m8/decorators.md',quiz:'quizzes/m8/decorators.json',demo:'deco'},null,2);
+document.getElementById('schema').textContent=SCHEMA;
+const PRM=`Add an interactive, animated concept map to this Python learning site.
+
+Reference: use docs/concept-map-demo.html as the visual and animation reference. Port its views, side panel, concept demos and tour into the site as components, but read concepts from content/concepts.json built from my real lesson folders. Do not copy its 60 hardcoded sample concepts.
+
+Data
+- Create content/concepts.json from the module folders. Each entry: id, title, module, summary, prerequisites[], code (runnable example), lesson path, quiz path, demo (optional).
+- Add scripts/build_concepts.py to regenerate it, and a pytest that fails if a lesson is missing from concepts.json, a prerequisite id does not exist, or prerequisites form a cycle.
+
+Page /map with four tabs, deep-linkable as #tree, #orbit, #galaxy and #tour
+- Tree: D3 collapsible tidy tree (root, modules, concepts). Clicking a module expands or collapses it with animated transitions; clicking a concept centres it and opens the side panel. Zoom and pan. Module nodes show a progress ring.
+- Orbit: D3 zoomable sunburst. Modules on the inner ring, concepts on the outer ring. Click a module to zoom, click the centre to zoom out.
+- Galaxy: 3d-force-graph (three.js), lazy-loaded. Modules are large hub spheres, prerequisite links show moving particles, clicking a node flies the camera to it.
+- Tour: pick a target concept, topologically sort its prerequisites, and auto-play them as a captioned walkthrough on the tree view with play, pause, back, next and a segmented progress bar.
+
+Side panel (slides in from the right, bottom sheet on phones)
+- Summary, example code with Copy and Run (Pyodide in a Web Worker, loaded on first Run), "Learn first" and "Unlocks" chips that navigate, status buttons (not started, learning, done), "Show path" that highlights all prerequisites with animated arrows, and links to the lesson and quiz.
+- Animated concept demos where they help: slicing with start/stop/step sliders, a for loop pointer with a running total, a recursion call stack, a decorator wrapping a function, a generator yielding on next().
+
+Progress
+- Save status per concept id in localStorage. Colour nodes by status, dim concepts whose prerequisites are not started, show done counts in the header.
+
+Quality
+- Search box that focuses a concept in whichever view is open. Keyboard focus and Enter on nodes. prefers-reduced-motion turns animations off. Works at 400px wide and in dark mode.`;
+document.getElementById('prm').textContent=PRM;
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(document.getElementById(b.dataset.copy).textContent,b));
+}
+</script>
+</body>
+</html>

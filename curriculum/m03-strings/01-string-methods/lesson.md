@@ -3,6 +3,7 @@ title: Strings & their methods
 summary: Single, double and triple quotes, immutability, and the dozen methods (`split`, `join`, `strip`, `replace`...) that do most of the work.
 runtime: browser
 originals: [basics__string1.py, mosh__string.py]
+requires: [basics/variables-and-types]
 ---
 
 ## The idea

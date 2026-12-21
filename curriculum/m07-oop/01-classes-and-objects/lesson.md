@@ -3,6 +3,7 @@ title: Classes & objects
 summary: "`class`, `__init__`, `self`, attributes and methods. Python's take on the JS class, without `new` and without `this` magic."
 runtime: browser
 originals: [classobj__phone.py, classobj__constructor.py, classobj__methods.py, oop__gadget.py]
+requires: [functions/def-and-return, collections/dictionaries]
 ---
 
 ## The idea

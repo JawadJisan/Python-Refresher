@@ -3,6 +3,7 @@ title: Dataclasses
 summary: "`@dataclass` writes `__init__`, `__repr__` and `__eq__` for you. Defaults, `field(default_factory=list)`, frozen value objects, ordering and `__post_init__` validation."
 runtime: browser
 originals: [classobj__school.py]
+requires: [oop/magic-methods]
 ---
 
 ## The idea

@@ -3,6 +3,7 @@ title: Dictionaries
 summary: Python's objects-as-data. `.get()` instead of `undefined`, `.items()` for looping, merging with `|`, and keys that can be any immutable value.
 runtime: browser
 originals: [basics__dictionary.py]
+requires: [collections/lists]
 ---
 
 ## The idea

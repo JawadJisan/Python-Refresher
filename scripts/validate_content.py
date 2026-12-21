@@ -4,7 +4,8 @@ Run:  uv run python scripts/validate_content.py
 Exit code 1 (with a list of problems) if anything is missing.
 
 Lesson contract (curriculum/mNN-slug/NN-lesson-slug/):
-  lesson.md      frontmatter: title, summary, runtime (browser|local), optional packages, originals
+  lesson.md      frontmatter: title, summary, runtime (browser|local), optional packages, originals,
+                 and for the concept map: requires (prerequisite ids), optional demo, map_example
                  runnable example embeds: a line like  [▶ examples/hello.py](examples/hello.py)
                  sections: ## The idea, ## JS → Python, ## Examples, ## Common mistakes, ## Teach it
   examples/      at least one .py file
@@ -32,6 +33,7 @@ CURRICULUM = ROOT / "curriculum"
 LESSON_SECTIONS = ["The idea", "JS → Python", "Examples", "Common mistakes", "Teach it"]
 QUIZ_TYPES = {"mcq", "output", "short"}
 RUNTIMES = {"browser", "local"}
+DEMOS = {"slice", "for", "recursion", "decorator", "generator"}
 
 problems: list[str] = []
 
@@ -104,6 +106,14 @@ def check_lesson(lesson: Path, reference: bool = False) -> None:
         return
     meta, body = frontmatter(md)
     check_meta(md, meta)
+    # Concept-map keys (scripts/build_concepts.py); ids are checked in tests/test_concepts.py
+    requires = meta.get("requires", [])
+    if not isinstance(requires, list) or not all(isinstance(r, str) for r in requires):
+        problem(md, "'requires' must be a list of concept ids like functions/def-and-return")
+    if meta.get("demo") and meta["demo"] not in DEMOS:
+        problem(md, f"demo must be one of {sorted(DEMOS)}")
+    if meta.get("map_example") and not (lesson / meta["map_example"]).exists():
+        problem(md, f"map_example {meta['map_example']} does not exist")
     headings = re.findall(r"^## (.+?)\s*$", body, re.M)
     for section in LESSON_SECTIONS:
         if section not in headings:

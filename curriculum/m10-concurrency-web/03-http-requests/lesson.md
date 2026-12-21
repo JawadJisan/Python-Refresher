@@ -2,6 +2,7 @@
 title: HTTP requests
 summary: "`requests` for GET and POST: query params, JSON bodies, headers, **timeouts**, `raise_for_status`, sessions and retries. Plus how to test HTTP code without the network."
 runtime: browser
+requires: [files-time/json, advanced/exceptions]
 ---
 
 ## The idea

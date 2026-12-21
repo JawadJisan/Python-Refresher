@@ -3,6 +3,7 @@ title: Tuples
 summary: Immutable, fixed-size records. They return several values from a function, compare element by element, and can be dict keys.
 runtime: browser
 originals: [basics__tuples.py]
+requires: [collections/lists]
 ---
 
 ## The idea

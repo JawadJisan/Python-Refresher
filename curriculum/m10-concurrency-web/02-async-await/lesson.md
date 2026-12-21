@@ -2,6 +2,7 @@
 title: async / await
 summary: "Coroutines, `asyncio.run`, `gather` (Promise.all), `TaskGroup`, timeouts and limiting concurrency with a `Semaphore`. The model behind FastAPI and async LLM clients."
 runtime: browser
+requires: [advanced/iterators-and-generators, concurrency-web/threading]
 ---
 
 ## The idea

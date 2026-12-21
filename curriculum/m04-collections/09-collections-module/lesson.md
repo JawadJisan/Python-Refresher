@@ -2,6 +2,7 @@
 title: Counter, defaultdict & deque
 summary: The `collections` module's power tools. Counting in one line, grouping without `setdefault`, and a fast double-ended queue.
 runtime: browser
+requires: [collections/dictionaries]
 ---
 
 ## The idea

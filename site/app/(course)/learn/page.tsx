@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ModuleCard from "@/components/ModuleCard";
 import { getModules } from "@/lib/content";
 
@@ -15,6 +16,15 @@ export default function LearnPage() {
       <p className="mt-4 max-w-2xl text-lg text-muted">
         Each lesson takes 15 to 30 minutes: the idea, a JS → Python comparison, examples you can run, exercises checked by real tests, and a recall quiz.
       </p>
+      <Link href="/map" className="card mt-6 flex max-w-2xl items-center gap-4 p-4 transition hover:border-accent">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--stage)] text-xl" aria-hidden>
+          🗺
+        </span>
+        <span>
+          <span className="block font-semibold">Not sure where to start? Open the concept map</span>
+          <span className="block text-sm text-muted">See what each lesson needs first, and follow a guided path to any topic.</span>
+        </span>
+      </Link>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {core.map((m) => (
           <ModuleCard key={m.slug} module={m} />

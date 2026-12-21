@@ -3,6 +3,7 @@ title: Imports & the standard library
 summary: "`import x`, `from x import y`, aliases, and why `from x import *` bites. Plus a tour of the batteries: math, random, datetime, statistics, json."
 runtime: browser
 originals: [basics__builtInModules.py, basics__builtInFn.py, basics__autoType.py]
+requires: [functions/def-and-return]
 ---
 
 ## The idea

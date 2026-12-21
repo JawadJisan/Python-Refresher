@@ -2,6 +2,8 @@
 title: Iterators & generators
 summary: How `for` really works, `yield` for lazy sequences, generator expressions, and itertools. Process a 10 GB log file with constant memory.
 runtime: browser
+requires: [control-flow/for-loops-and-range, oop/magic-methods]
+demo: generator
 ---
 
 ## The idea

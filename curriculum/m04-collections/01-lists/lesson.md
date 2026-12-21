@@ -3,6 +3,7 @@ title: Lists
 summary: JS arrays with different method names, plus the aliasing gotcha (`b = a` is not a copy) that bites in both languages.
 runtime: browser
 originals: [basics__list.py, mosh__list.py]
+requires: [control-flow/for-loops-and-range, strings/indexing-and-slicing]
 ---
 
 ## The idea

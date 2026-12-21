@@ -3,6 +3,7 @@ title: Reading tracebacks
 summary: Read errors bottom-up, recognize the 8 exceptions you'll see 90% of the time, and fix them fast.
 runtime: browser
 originals: [basics__autoType.py]
+requires: [setup/running-python]
 ---
 
 ## The idea

@@ -2,6 +2,7 @@
 title: Context managers (with)
 summary: "`with` guarantees cleanup: files closed, locks released, transactions rolled back. Write your own with `__enter__`/`__exit__` or `@contextmanager`."
 runtime: browser
+requires: [advanced/exceptions, advanced/iterators-and-generators]
 ---
 
 ## The idea

@@ -3,6 +3,7 @@ title: Class vs instance attributes
 summary: Data shared by every object vs data owned by one, and the shared-mutable-list bug from the original shop code.
 runtime: browser
 originals: [classobj__shop.py, classobj__constructor.py]
+requires: [oop/classes-and-objects]
 ---
 
 ## The idea

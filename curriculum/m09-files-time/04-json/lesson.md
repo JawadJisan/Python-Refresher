@@ -2,6 +2,7 @@
 title: JSON
 summary: "`json.loads`/`dumps` and `load`/`dump`, how Python types map to JSON, pretty-printing, and saving app state to a file. The bread and butter of APIs and LLM tool calls."
 runtime: browser
+requires: [files-time/text-files, collections/dictionaries]
 ---
 
 ## The idea

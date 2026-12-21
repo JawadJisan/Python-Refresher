@@ -3,6 +3,7 @@ title: Variables & types
 summary: No let/const/var, snake_case everywhere, and one `None` instead of null + undefined.
 runtime: browser
 originals: [basics__variable.py, basics__main.py]
+requires: [setup/running-python]
 ---
 
 ## The idea

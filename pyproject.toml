@@ -16,7 +16,7 @@ package = false
 default-groups = ["dev"]
 
 [tool.pytest.ini_options]
-testpaths = ["curriculum"]
+testpaths = ["curriculum", "tests"]
 pythonpath = ["."]
 addopts = "--import-mode=importlib -q"
 python_files = ["test_*.py"]

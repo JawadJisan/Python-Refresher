@@ -2,6 +2,7 @@
 title: Building text output
 summary: Tables with computed column widths, `center`/`ljust`, `textwrap`, and reading the old `%` and `.format()` styles you'll meet in other people's code.
 runtime: browser
+requires: [basics/fstrings-and-format-specifiers, strings/string-methods]
 ---
 
 ## The idea

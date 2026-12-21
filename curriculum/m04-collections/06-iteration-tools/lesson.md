@@ -3,6 +3,7 @@ title: zip, sorted & friends
 summary: "`enumerate`, `zip`, `sorted(key=...)`, `reversed`, `min`/`max` with a key, and `any`/`all`: the built-ins that replace most index loops."
 runtime: browser
 originals: [basics__dictionary.py]
+requires: [collections/lists, collections/tuples]
 ---
 
 ## The idea

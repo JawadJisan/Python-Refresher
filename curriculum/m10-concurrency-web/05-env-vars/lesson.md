@@ -2,6 +2,7 @@
 title: Env vars & API keys
 summary: "Keeping secrets out of code: `os.environ` and `os.getenv`, `.env` files with python-dotenv, failing fast on missing config, typed settings, and never logging a key."
 runtime: browser
+requires: [concurrency-web/http-requests, modules/environments-and-layout]
 ---
 
 ## The idea

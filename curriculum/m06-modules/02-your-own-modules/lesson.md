@@ -3,6 +3,7 @@ title: Your own modules & __main__
 summary: Split code across files, import it, and use `if __name__ == "__main__":` so a file works both as a script and as an importable module.
 runtime: browser
 originals: [basics__builtInFn.py]
+requires: [modules/imports]
 ---
 
 ## The idea

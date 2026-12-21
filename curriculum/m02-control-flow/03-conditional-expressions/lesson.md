@@ -2,6 +2,7 @@
 title: Conditional expressions
 summary: Python's ternary reads like English, `a if cond else b`, plus `min`/`max` tricks that replace many ifs.
 runtime: browser
+requires: [control-flow/if-elif-else]
 ---
 
 ## The idea

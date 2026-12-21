@@ -3,6 +3,7 @@ title: break, continue & loop else
 summary: Skip, stop early, and Python's odd-but-useful `for ... else` that runs only when the loop wasn't broken.
 runtime: browser
 originals: [basics__whileLoop.py]
+requires: [control-flow/while-loops, control-flow/for-loops-and-range]
 ---
 
 ## The idea

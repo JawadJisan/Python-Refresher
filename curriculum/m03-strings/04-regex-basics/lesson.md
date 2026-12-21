@@ -2,6 +2,7 @@
 title: Regex basics
 summary: The `re` module for searching, extracting and replacing patterns. Raw strings, groups, and when a plain string method is enough.
 runtime: browser
+requires: [strings/string-methods]
 ---
 
 ## The idea

@@ -3,6 +3,7 @@ title: Multiple inheritance & MRO
 summary: A class with several parents, the Method Resolution Order that decides who wins, cooperative `super()`, and mixins, the one form of multiple inheritance worth using often.
 runtime: browser
 originals: [oop__multipleInheritance.py]
+requires: [oop/inheritance]
 ---
 
 ## The idea

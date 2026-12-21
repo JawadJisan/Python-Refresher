@@ -3,6 +3,7 @@ title: Sets
 summary: Unique items with O(1) membership tests and real set algebra (`&`, `|`, `-`, `^`) that JS `Set` only recently got.
 runtime: browser
 originals: [basics__set.py]
+requires: [collections/lists]
 ---
 
 ## The idea

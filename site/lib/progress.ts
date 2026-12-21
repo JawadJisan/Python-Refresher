@@ -12,6 +12,8 @@ export interface ItemProgress {
   /** project tests passed */
   passed?: boolean;
   done?: boolean;
+  /** Status picked on the concept map (done is stored in `done`) */
+  status?: "learning" | "not-started";
   updatedAt?: number;
 }
 
@@ -74,12 +76,14 @@ function update(id: string, fn: (item: ItemProgress) => ItemProgress) {
 export const progress = {
   markExercise(lessonId: string, exercise: string, passed: boolean, totalExercises: number, hasQuiz: boolean) {
     update(lessonId, (item) => {
+      if (item.status === "not-started") delete item.status;
       const exercises = { ...(item.exercises ?? {}), [exercise]: passed || Boolean(item.exercises?.[exercise]) };
       return { ...item, exercises, done: item.done || isComplete({ ...item, exercises }, totalExercises, hasQuiz) };
     });
   },
   saveQuiz(lessonId: string, score: number, total: number, totalExercises: number) {
     update(lessonId, (item) => {
+      if (item.status === "not-started") delete item.status;
       const best = item.quiz && item.quiz.score > score ? item.quiz : { score, total };
       const next = { ...item, quiz: best };
       return { ...next, done: item.done || isComplete(next, totalExercises, true) };
@@ -90,6 +94,13 @@ export const progress = {
   },
   setDone(id: string, done: boolean) {
     update(id, (item) => ({ ...item, done }));
+  },
+  /** Concept-map status: 0 not started, 1 learning, 2 done. "Done" is the same flag the lesson page sets. */
+  setStatus(id: string, status: 0 | 1 | 2) {
+    update(id, (item) => {
+      if (status === 2) return { ...item, done: true, status: undefined };
+      return { ...item, done: false, status: status === 1 ? "learning" : "not-started" };
+    });
   },
   export(): string {
     return JSON.stringify(getSnapshot(), null, 2);

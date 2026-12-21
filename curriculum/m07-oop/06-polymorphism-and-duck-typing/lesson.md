@@ -3,6 +3,7 @@ title: Polymorphism & duck typing
 summary: One call, many behaviours. Overridden methods, "if it quacks like a duck", Protocols for type checkers, and asking forgiveness instead of permission.
 runtime: browser
 originals: [oop__polymorphism.py, oop__gadget.py]
+requires: [oop/inheritance]
 ---
 
 ## The idea

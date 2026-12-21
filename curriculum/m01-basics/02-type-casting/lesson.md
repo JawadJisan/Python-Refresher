@@ -3,6 +3,7 @@ title: Type casting
 summary: Python never coerces behind your back, so convert explicitly with int(), float(), str() and bool().
 runtime: browser
 originals: [mosh__typeConversion.py]
+requires: [basics/variables-and-types]
 ---
 
 ## The idea

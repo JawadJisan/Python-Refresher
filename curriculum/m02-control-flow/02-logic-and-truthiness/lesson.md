@@ -3,6 +3,7 @@ title: Logic & truthiness
 summary: "`and`/`or`/`not` instead of `&&`/`||`/`!`, what counts as falsy, and why `or` returns a value, not a bool."
 runtime: browser
 originals: [basics__operators.py]
+requires: [control-flow/if-elif-else, basics/type-casting]
 ---
 
 ## The idea

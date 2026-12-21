@@ -2,6 +2,7 @@
 title: match-case
 summary: Python's `switch`, except it also destructures lists, tuples and dicts. Plus the bare-name trap that matches everything.
 runtime: browser
+requires: [control-flow/if-elif-else]
 ---
 
 ## The idea

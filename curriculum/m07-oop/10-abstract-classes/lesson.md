@@ -3,6 +3,7 @@ title: Abstract base classes
 summary: "`ABC` and `@abstractmethod` define a contract that every subclass must fill in. That turns \"forgot to override\" bugs into an immediate error."
 runtime: browser
 originals: [oop__abstract.py, oop__polymorphism.py, oop__fleetManagement.py]
+requires: [oop/polymorphism-and-duck-typing]
 ---
 
 ## The idea

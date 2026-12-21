@@ -1,0 +1,1050 @@
+{
+  "modules": [
+    {
+      "id": "setup",
+      "code": "M0",
+      "title": "Setup",
+      "color": "#ffd43b"
+    },
+    {
+      "id": "basics",
+      "code": "M1",
+      "title": "Basics",
+      "color": "#7ee0c3"
+    },
+    {
+      "id": "control-flow",
+      "code": "M2",
+      "title": "Control flow",
+      "color": "#ff9f80"
+    },
+    {
+      "id": "strings",
+      "code": "M3",
+      "title": "Strings",
+      "color": "#a7c7ff"
+    },
+    {
+      "id": "collections",
+      "code": "M4",
+      "title": "Collections",
+      "color": "#f7a8d8"
+    },
+    {
+      "id": "functions",
+      "code": "M5",
+      "title": "Functions",
+      "color": "#c3e88d"
+    },
+    {
+      "id": "modules",
+      "code": "M6",
+      "title": "Modules & packages",
+      "color": "#ffcb6b"
+    },
+    {
+      "id": "oop",
+      "code": "M7",
+      "title": "Object-oriented Python",
+      "color": "#89ddff"
+    },
+    {
+      "id": "advanced",
+      "code": "M8",
+      "title": "Advanced Python",
+      "color": "#d4b5ff"
+    },
+    {
+      "id": "files-time",
+      "code": "M9",
+      "title": "Files, data formats & time",
+      "color": "#ffffff"
+    },
+    {
+      "id": "concurrency-web",
+      "code": "M10",
+      "title": "Concurrency & the web",
+      "color": "#ff8fa3"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "setup/running-python",
+      "title": "Running Python: REPL, scripts, uv",
+      "module": "setup",
+      "summary": "Python's version of `node`, `node file.js` and `npm`, plus the print-vs-return habit to unlearn.",
+      "prerequisites": [],
+      "code": "def describe(temperature):\n    # Everything indented under `def ...:` is the function body\n    if temperature > 30:\n        # Indented again: inside the `if`\n        message = \"hot\"\n    else:\n        message = \"comfortable\"\n    return f\"It is {message} today\"  # back to the function level\n\n\nprint(describe(35))\nprint(describe(22))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/setup/running-python",
+      "quiz": "/learn/setup/running-python#quiz",
+      "demo": null
+    },
+    {
+      "id": "setup/reading-tracebacks",
+      "title": "Reading tracebacks",
+      "module": "setup",
+      "summary": "Read errors bottom-up, recognize the 8 exceptions you'll see 90% of the time, and fix them fast.",
+      "prerequisites": [
+        "setup/running-python"
+      ],
+      "code": "# Each snippet fails on purpose. We catch the error so the script keeps going\n# and print the same \"Type: message\" you'd see on a traceback's last line.\n\nsnippets = [\n    'print(usernme)',            # typo\n    '\"Age: \" + 30',              # str + int\n    'int(\"abc\")',                # bad value\n    '[1, 2, 3][10]',             # past the end\n    '{\"name\": \"Ada\"}[\"price\"]',  # missing key\n    'None.upper()',              # no such attribute\n    '10 / 0',\n]\n\nfor code in snippets:\n    try:\n        eval(code)\n    except Exception as error:\n        print(f\"{code:<28} -> {type(error).__name__}: {error}\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/setup/reading-tracebacks",
+      "quiz": "/learn/setup/reading-tracebacks#quiz",
+      "demo": null
+    },
+    {
+      "id": "basics/variables-and-types",
+      "title": "Variables & types",
+      "module": "basics",
+      "summary": "No let/const/var, snake_case everywhere, and one `None` instead of null + undefined.",
+      "prerequisites": [
+        "setup/running-python"
+      ],
+      "code": "# Two names, one object\nscores = [90, 85]\nsame_scores = scores\nsame_scores.append(70)\nprint(scores)                    # [90, 85, 70], because both names point at the same list\nprint(scores is same_scores)     # True: identical object\n\n# Rebinding a name doesn't affect the other name\ncount = 10\nother = count\nother = other + 1\nprint(count, other)              # 10 11 (ints are immutable; `other` now points at a new int)\n\n# id() shows an object's identity (like a memory address)\nprint(id(scores) == id(same_scores))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/basics/variables-and-types",
+      "quiz": "/learn/basics/variables-and-types#quiz",
+      "demo": null
+    },
+    {
+      "id": "basics/type-casting",
+      "title": "Type casting",
+      "module": "basics",
+      "summary": "Python never coerces behind your back, so convert explicitly with int(), float(), str() and bool().",
+      "prerequisites": [
+        "basics/variables-and-types"
+      ],
+      "code": "values = [0, 1, -1, 0.0, \"\", \" \", \"False\", None, [], [0], {}, {\"a\": 1}]\n\nfor value in values:\n    print(f\"{value!r:>10} -> {bool(value)}\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/basics/type-casting",
+      "quiz": "/learn/basics/type-casting#quiz",
+      "demo": null
+    },
+    {
+      "id": "basics/user-input",
+      "title": "User input",
+      "module": "basics",
+      "summary": "input() always returns a str. Clean it, cast it, and keep the I/O away from your logic.",
+      "prerequisites": [
+        "basics/type-casting"
+      ],
+      "code": "# Simulating one line of input so this runs without typing:\nline = \"  12 30 \"\n\na_text, b_text = line.split()   # split on whitespace -> [\"12\", \"30\"]\na, b = int(a_text), int(b_text)\nprint(a + b)                    # 42\n\n# With real input it would be:\n# a, b = map(int, input(\"Two numbers: \").split())\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/basics/user-input",
+      "quiz": "/learn/basics/user-input#quiz",
+      "demo": null
+    },
+    {
+      "id": "basics/arithmetic-and-math",
+      "title": "Arithmetic & the math module",
+      "module": "basics",
+      "summary": "Two kinds of division, floor vs truncate, banker's rounding, no ++, and the handy bits of `math`.",
+      "prerequisites": [
+        "basics/variables-and-types"
+      ],
+      "code": "import math\n\nprint(math.sqrt(16))              # 4.0\nprint(math.ceil(4.1), math.floor(4.9))   # 5 4\nprint(math.pi)\nprint(math.hypot(3, 4))           # 5.0: length of the diagonal\nprint(math.isclose(0.1 + 0.2, 0.3))      # True: the right way to compare floats\nprint(math.prod([2, 3, 4]))       # 24\n\n# Built-ins, no import needed\nprint(abs(-5), min(3, 1, 2), max([3, 1, 2]), sum([1, 2, 3]))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/basics/arithmetic-and-math",
+      "quiz": "/learn/basics/arithmetic-and-math#quiz",
+      "demo": null
+    },
+    {
+      "id": "basics/fstrings-and-format-specifiers",
+      "title": "f-strings & format specifiers",
+      "module": "basics",
+      "summary": "Template literals with superpowers. Learn the `:` mini-language for decimals, commas, padding and alignment.",
+      "prerequisites": [
+        "basics/variables-and-types"
+      ],
+      "code": "items = [(\"Coffee\", 3.5), (\"Croissant\", 2.25), (\"Orange juice\", 4.0)]\n\nwidth = 24\nprint(f\"{'RECEIPT':^{width}}\")       # specs can use variables too!\nprint(\"-\" * width)\ntotal = 0\nfor item, cost in items:\n    print(f\"{item:.<16}{cost:>8.2f}\")\n    total += cost\nprint(\"-\" * width)\nprint(f\"{'TOTAL':<16}{total:>8.2f}\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/basics/fstrings-and-format-specifiers",
+      "quiz": "/learn/basics/fstrings-and-format-specifiers#quiz",
+      "demo": null
+    },
+    {
+      "id": "control-flow/if-elif-else",
+      "title": "if, elif, else",
+      "module": "control-flow",
+      "summary": "Indentation instead of braces, `elif` instead of `else if`, chained comparisons, and no `===`.",
+      "prerequisites": [
+        "basics/variables-and-types"
+      ],
+      "code": "print(1 == 1.0)        # True  (same value, int vs float is fine)\nprint(1 == \"1\")        # False (no coercion, unlike JS ==)\nprint(\"a\" < \"b\" < \"c\") # True  (chained, and strings compare alphabetically)\n\nx = None\nif x is None:          # the one place `is` belongs\n    print(\"no value yet\")\n\nage = 17\nif age >= 18:\n    print(\"adult\")\nelse:\n    pass               # an empty block needs pass\nprint(\"done\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/control-flow/if-elif-else",
+      "quiz": "/learn/control-flow/if-elif-else#quiz",
+      "demo": null
+    },
+    {
+      "id": "control-flow/logic-and-truthiness",
+      "title": "Logic & truthiness",
+      "module": "control-flow",
+      "summary": "`and`/`or`/`not` instead of `&&`/`||`/`!`, what counts as falsy, and why `or` returns a value, not a bool.",
+      "prerequisites": [
+        "control-flow/if-elif-else",
+        "basics/type-casting"
+      ],
+      "code": "values = [0, 0.0, \"\", \"0\", \" \", [], [0], {}, None, False, \"False\"]\nfor v in values:\n    print(repr(v).ljust(8), \"->\", bool(v))\n\ncart = []\nif not cart:                 # empty list is falsy (unlike JS!)\n    print(\"Your cart is empty\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/control-flow/logic-and-truthiness",
+      "quiz": "/learn/control-flow/logic-and-truthiness#quiz",
+      "demo": null
+    },
+    {
+      "id": "control-flow/conditional-expressions",
+      "title": "Conditional expressions",
+      "module": "control-flow",
+      "summary": "Python's ternary reads like English, `a if cond else b`, plus `min`/`max` tricks that replace many ifs.",
+      "prerequisites": [
+        "control-flow/if-elif-else"
+      ],
+      "code": "for n in range(1, 4):\n    print(n, \"is\", \"even\" if n % 2 == 0 else \"odd\")\n\nfor count in [0, 1, 2]:\n    print(f\"{count} item{'' if count == 1 else 's'}\")\n\nbalance = -40\nprint(max(0, balance))              # 0: never show a negative balance\n\nvolume = 140\nprint(max(0, min(volume, 100)))     # 100: clamp into 0..100\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/control-flow/conditional-expressions",
+      "quiz": "/learn/control-flow/conditional-expressions#quiz",
+      "demo": null
+    },
+    {
+      "id": "control-flow/match-case",
+      "title": "match-case",
+      "module": "control-flow",
+      "summary": "Python's `switch`, except it also destructures lists, tuples and dicts. Plus the bare-name trap that matches everything.",
+      "prerequisites": [
+        "control-flow/if-elif-else"
+      ],
+      "code": "def describe(status):\n    match status:\n        case 200 | 201:\n            return \"success\"\n        case 301 | 302:\n            return \"redirect\"\n        case 404:\n            return \"not found\"\n        case _:\n            return \"unknown\"\n\n\nfor code in [200, 302, 404, 418]:\n    print(code, describe(code))\n\n# The trap: a bare name CAPTURES instead of comparing\nOK = 200\nmatch 404:\n    case OK:                       # binds OK = 404, so it always matches!\n        print(\"this runs for 404 :(\", OK)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/control-flow/match-case",
+      "quiz": "/learn/control-flow/match-case#quiz",
+      "demo": null
+    },
+    {
+      "id": "control-flow/while-loops",
+      "title": "while loops",
+      "module": "control-flow",
+      "summary": "Loop while a condition holds. Good for \"until the user gets it right\", with no `do...while` and no `i++`.",
+      "prerequisites": [
+        "control-flow/if-elif-else"
+      ],
+      "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"liftoff!\")\n\n# Unknown number of steps: how many years until money doubles at 7%?\nbalance, years = 100.0, 0\nwhile balance < 200:\n    balance *= 1.07\n    years += 1\nprint(f\"{years} years -> ${balance:.2f}\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/control-flow/while-loops",
+      "quiz": "/learn/control-flow/while-loops#quiz",
+      "demo": null
+    },
+    {
+      "id": "control-flow/for-loops-and-range",
+      "title": "for loops & range",
+      "module": "control-flow",
+      "summary": "`for` is always for-each. `range()` replaces `for (let i = 0; ...)`, and `enumerate()` gives you the index too.",
+      "prerequisites": [
+        "control-flow/if-elif-else"
+      ],
+      "code": "names = [\"Ada\", \"Grace\", \"Linus\"]\n\n# JS habit\nfor i in range(len(names)):\n    print(i, names[i])\n\n# Pythonic\nfor i, name in enumerate(names, start=1):\n    print(f\"{i}. {name}\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/control-flow/for-loops-and-range",
+      "quiz": "/learn/control-flow/for-loops-and-range#quiz",
+      "demo": "for"
+    },
+    {
+      "id": "control-flow/nested-loops",
+      "title": "Nested loops",
+      "module": "control-flow",
+      "summary": "Loops inside loops for grids, pairs and patterns, and how to keep the inner loop's work from exploding.",
+      "prerequisites": [
+        "control-flow/for-loops-and-range"
+      ],
+      "code": "people = [\"Ada\", \"Bo\", \"Cy\", \"Di\"]\ncount = 0\nfor i in range(len(people)):\n    for j in range(i + 1, len(people)):    # each pair once, nobody with themselves\n        print(people[i], \"shakes hands with\", people[j])\n        count += 1\nprint(count, \"handshakes\")                 # n * (n - 1) / 2 = 6\n\nnums = [8, 12, 20]\nprint(all(n % 2 == 0 for n in nums))       # True: every number is even\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/control-flow/nested-loops",
+      "quiz": "/learn/control-flow/nested-loops#quiz",
+      "demo": null
+    },
+    {
+      "id": "control-flow/break-continue-else",
+      "title": "break, continue & loop else",
+      "module": "control-flow",
+      "summary": "Skip, stop early, and Python's odd-but-useful `for ... else` that runs only when the loop wasn't broken.",
+      "prerequisites": [
+        "control-flow/while-loops",
+        "control-flow/for-loops-and-range"
+      ],
+      "code": "for n in range(1, 11):\n    if n % 2 == 0:\n        continue          # skip evens\n    if n > 7:\n        break             # stop entirely\n    print(n)              # 1 3 5 7\n\nlines = [\"# config\", \"\", \"host = localhost\", \"  \", \"port = 8080\"]\nfor line in lines:\n    if not line.strip() or line.startswith(\"#\"):\n        continue\n    print(\"setting:\", line)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/control-flow/break-continue-else",
+      "quiz": "/learn/control-flow/break-continue-else#quiz",
+      "demo": null
+    },
+    {
+      "id": "strings/string-methods",
+      "title": "Strings & their methods",
+      "module": "strings",
+      "summary": "Single, double and triple quotes, immutability, and the dozen methods (`split`, `join`, `strip`, `replace`...) that do most of the work.",
+      "prerequisites": [
+        "basics/variables-and-types"
+      ],
+      "code": "line = \"  Ada , Lovelace ,1815 \"\nparts = [p.strip() for p in line.split(\",\")]\nprint(parts)                            # ['Ada', 'Lovelace', '1815']\nprint(\" | \".join(parts))                # Ada | Lovelace | 1815\n\ncourse = \"python for beginners\"\nprint(course.title())                   # Python For Beginners\nprint(course.replace(\"for\", \"basics for\"))\nprint(\"python\" in course, course.startswith((\"py\", \"js\")))\nprint(course.find(\"for\"), course.find(\"java\"))   # 7 -1\nprint(\"a  b   c\".split())               # ['a', 'b', 'c']\nprint(\"report.pdf\".removesuffix(\".pdf\"))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/strings/string-methods",
+      "quiz": "/learn/strings/string-methods#quiz",
+      "demo": null
+    },
+    {
+      "id": "strings/indexing-and-slicing",
+      "title": "Indexing & slicing",
+      "module": "strings",
+      "summary": "Negative indexes, `[start:stop:step]` slices that never raise IndexError, and `[::-1]`, the one-character reverse.",
+      "prerequisites": [
+        "strings/string-methods"
+      ],
+      "code": "s = \"Python\"\nprint(s[0], s[-1])        # P n\nprint(s[:2], s[2:])       # Py thon\nprint(s[-3:])             # hon (last 3)\nprint(s[::2])             # Pto (every second char)\nprint(s[::-1])            # nohtyP (reversed)\nprint(s[1:100], repr(s[10:]))   # ython ''  (slices never raise)\n\ncard = \"4111111111111234\"\nprint(\"*\" * (len(card) - 4) + card[-4:])\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/strings/indexing-and-slicing",
+      "quiz": "/learn/strings/indexing-and-slicing#quiz",
+      "demo": "slice"
+    },
+    {
+      "id": "strings/building-text",
+      "title": "Building text output",
+      "module": "strings",
+      "summary": "Tables with computed column widths, `center`/`ljust`, `textwrap`, and reading the old `%` and `.format()` styles you'll meet in other people's code.",
+      "prerequisites": [
+        "basics/fstrings-and-format-specifiers",
+        "strings/string-methods"
+      ],
+      "code": "menu = [(\"Tea\", 3.5), (\"Coffee\", 12), (\"Extra large caramel macchiato\", 6.75)]\n\nname_w = max(len(name) for name, _ in menu)\nprice_w = max(len(f\"{price:.2f}\") for _, price in menu)\n\nlines = []\nfor name, price in menu:\n    lines.append(f\"{name:<{name_w}}  {price:>{price_w}.2f}\")\nlines.append(\"=\" * (name_w + 2 + price_w))\nprint(\"\\n\".join(lines))\n\nprint(\"Python\".center(20, \"*\"))\nprint(\"7\".zfill(3), \"ok\".ljust(6) + \"|\", \"ok\".rjust(6))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/strings/building-text",
+      "quiz": "/learn/strings/building-text#quiz",
+      "demo": null
+    },
+    {
+      "id": "strings/regex-basics",
+      "title": "Regex basics",
+      "module": "strings",
+      "summary": "The `re` module for searching, extracting and replacing patterns. Raw strings, groups, and when a plain string method is enough.",
+      "prerequisites": [
+        "strings/string-methods"
+      ],
+      "code": "import re\n\nlog = \"2026-12-01 ERROR db timeout; 2026-12-02 WARN slow query #perf #db\"\n\nprint(re.findall(r\"#(\\w+)\", log))                      # ['perf', 'db']\nprint(re.findall(r\"(\\d{4})-(\\d{2})-(\\d{2})\", log))     # list of tuples (groups only)\n\nm = re.search(r\"(?P<level>ERROR|WARN) (?P<msg>[^;]+)\", log)\nif m:\n    print(m[\"level\"], \"->\", m[\"msg\"])\n\nprint(re.sub(r\"\\s+\", \" \", \"too    many \\n spaces\").strip())\nprint(bool(re.fullmatch(r\"\\d{3}\", \"123\")), bool(re.fullmatch(r\"\\d{3}\", \"1234\")))\nprint(re.match(r\"\\d+\", \"12abc\"))                        # matches at the START only!\n\nprint(repr(\"\\b\"), repr(r\"\\b\"))                          # backspace vs word boundary\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/strings/regex-basics",
+      "quiz": "/learn/strings/regex-basics#quiz",
+      "demo": null
+    },
+    {
+      "id": "collections/lists",
+      "title": "Lists",
+      "module": "collections",
+      "summary": "JS arrays with different method names, plus the aliasing gotcha (`b = a` is not a copy) that bites in both languages.",
+      "prerequisites": [
+        "control-flow/for-loops-and-range",
+        "strings/indexing-and-slicing"
+      ],
+      "code": "nums = [10, 15, 20]\nnums.append(25)\nnums.extend([30, 35])\nnums.insert(0, 5)\nprint(nums)                     # [5, 10, 15, 20, 25, 30, 35]\n\nlast = nums.pop()               # returns the removed item\nprint(last, nums)\nnums.remove(15)                 # first occurrence, by value\nif 500 in nums:                 # remove raises ValueError if missing\n    nums.remove(500)\nprint(nums.index(20), nums.count(10), len(nums))\n\nresult = nums.sort(reverse=True)\nprint(result, nums)             # None [30, 25, 20, 10, 5]: sorted in place\nprint(nums[-1:-4:-1], nums[-3:])\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/collections/lists",
+      "quiz": "/learn/collections/lists#quiz",
+      "demo": null
+    },
+    {
+      "id": "collections/tuples",
+      "title": "Tuples",
+      "module": "collections",
+      "summary": "Immutable, fixed-size records. They return several values from a function, compare element by element, and can be dict keys.",
+      "prerequisites": [
+        "collections/lists"
+      ],
+      "code": "def min_max(nums):\n    return min(nums), max(nums)        # one tuple\n\n\nlow, high = min_max([4, 1, 9])\nprint(low, high, type(min_max([1])))\n\nthings = \"pen\", \"ink\"                  # the comma makes the tuple\nprint(type(things), type((\"pen\")), type((\"pen\",)))\n\nprint((1, \"b\") < (1, \"c\") < (2, \"a\"))  # element-by-element comparison\npeople = [(36, \"Ada\"), (25, \"Bo\"), (36, \"Al\")]\nprint(sorted(people))                  # by age, then by name\n\nvisits = {(0, 0): \"home\", (2, 3): \"shop\"}   # tuples as dict keys\nprint(visits[(2, 3)])\n\nmega = ([2, 3, 5], [5, 6, 9])\nmega[0][0] = 123                       # the LIST inside can change\nprint(mega)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/collections/tuples",
+      "quiz": "/learn/collections/tuples#quiz",
+      "demo": null
+    },
+    {
+      "id": "collections/sets",
+      "title": "Sets",
+      "module": "collections",
+      "summary": "Unique items with O(1) membership tests and real set algebra (`&`, `|`, `-`, `^`) that JS `Set` only recently got.",
+      "prerequisites": [
+        "collections/lists"
+      ],
+      "code": "numbers = [5, 10, 55, 0, 5, 9, 20, 12, 12]\nunique = set(numbers)\nprint(len(numbers), len(unique), sorted(unique))\n\na = {1, 3, 5}\nb = {1, 2, 3, 4, 5}\nprint(a & b, a | b, b - a, a ^ {5, 6}, a <= b)\n\nseen = set()\nseen.add(\"py\")\nseen.discard(\"nope\")          # no error\nprint(\"py\" in seen, type({}), type(set()))\n\n# Dedupe but keep the original order\nprint(list(dict.fromkeys([\"b\", \"a\", \"b\", \"c\", \"a\"])))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/collections/sets",
+      "quiz": "/learn/collections/sets#quiz",
+      "demo": null
+    },
+    {
+      "id": "collections/dictionaries",
+      "title": "Dictionaries",
+      "module": "collections",
+      "summary": "Python's objects-as-data. `.get()` instead of `undefined`, `.items()` for looping, merging with `|`, and keys that can be any immutable value.",
+      "prerequisites": [
+        "collections/lists"
+      ],
+      "code": "words = \"the cat and the hat and the bat\".split()\n\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\nprint(counts)\n\nby_letter = {}\nfor w in words:\n    by_letter.setdefault(w[0], []).append(w)\nprint(by_letter)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/collections/dictionaries",
+      "quiz": "/learn/collections/dictionaries#quiz",
+      "demo": null
+    },
+    {
+      "id": "collections/2d-collections",
+      "title": "2D collections",
+      "module": "collections",
+      "summary": "Grids as lists of lists, records as lists of dicts, the `[[0] * 3] * 3` trap, and transposing with `zip(*grid)`.",
+      "prerequisites": [
+        "collections/lists",
+        "control-flow/nested-loops"
+      ],
+      "code": "users = [\n    {\"name\": \"Ada\", \"age\": 36, \"langs\": [\"python\", \"c\"]},\n    {\"name\": \"Bo\", \"age\": 17, \"langs\": [\"js\"]},\n    {\"name\": \"Cy\", \"age\": 25, \"langs\": [\"python\", \"go\"]},\n]\n\nadults = [u[\"name\"] for u in users if u[\"age\"] >= 18]\nprint(adults)\n\navg = sum(u[\"age\"] for u in users) / len(users)\nprint(f\"average age {avg:.1f}\")\n\npythonistas = [u[\"name\"] for u in users if \"python\" in u[\"langs\"]]\nprint(pythonistas)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/collections/2d-collections",
+      "quiz": "/learn/collections/2d-collections#quiz",
+      "demo": null
+    },
+    {
+      "id": "collections/iteration-tools",
+      "title": "zip, sorted & friends",
+      "module": "collections",
+      "summary": "`enumerate`, `zip`, `sorted(key=...)`, `reversed`, `min`/`max` with a key, and `any`/`all`: the built-ins that replace most index loops.",
+      "prerequisites": [
+        "collections/lists",
+        "collections/tuples"
+      ],
+      "code": "names = [\"ada\", \"Bo\", \"cyrus\", \"Di\"]\nscores = [90, 72, 85, 90]\n\nfor i, name in enumerate(names, start=1):\n    print(i, name)\n\nfor name, score in zip(names, scores):\n    print(f\"{name:>6}: {score}\")\n\nboard = dict(zip(names, scores))\nprint(board, max(board, key=board.get))\n\nprint(sorted(names))                    # uppercase first!\nprint(sorted(names, key=str.lower))\nprint(sorted(names, key=len))           # stable: ties keep their order\nprint(list(reversed(names)), any(s > 89 for s in scores), all(s > 70 for s in scores))\n\npairs = zip(names, scores)\nprint(list(pairs), list(pairs))         # an iterator is consumed once\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/collections/iteration-tools",
+      "quiz": "/learn/collections/iteration-tools#quiz",
+      "demo": null
+    },
+    {
+      "id": "collections/comprehensions",
+      "title": "Comprehensions",
+      "module": "collections",
+      "summary": "`map` + `filter` in one readable line: list, dict and set comprehensions, plus where the `if` goes (and where `if ... else` goes).",
+      "prerequisites": [
+        "collections/lists",
+        "collections/dictionaries"
+      ],
+      "code": "numbers = [5, 10, 15, 12, 35, 1, 5, 56, 8, 1, 23, 5]\n\nodd_fives = [n for n in numbers if n % 2 == 1 and n % 5 == 0]    # filter\nprint(odd_fives)\n\nclipped = [n if n < 20 else 20 for n in numbers]                 # transform\nprint(clipped)\n\nplayers = [\"sakib\", \"mushfiq\", \"mustafiz\"]\nages = [37, 38, 29]\nprint({p: a for p, a in zip(players, ages)})                     # dict comp\nprint([(p, a) for p in players for a in ages][:4])              # nested: like two for loops\nprint({p[0] for p in players})                                   # set comp: {'s', 'm'}\nprint(sum(n * n for n in numbers if n < 10))                     # generator expression\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/collections/comprehensions",
+      "quiz": "/learn/collections/comprehensions#quiz",
+      "demo": null
+    },
+    {
+      "id": "collections/unpacking",
+      "title": "Unpacking",
+      "module": "collections",
+      "summary": "Destructuring without braces. `a, b = b, a`, starred `first, *rest`, and `*`/`**` to spread into lists, calls and dicts.",
+      "prerequisites": [
+        "collections/tuples"
+      ],
+      "code": "a, b = 1, 2\na, b = b, a\nprint(a, b)                                  # 2 1\n\nfirst, *middle, last = [\"gold\", \"silver\", \"bronze\", \"4th\", \"5th\"]\nprint(first, middle, last)\n\nhead, *tail = [42]\nprint(head, tail)                            # 42 []  (rest is always a list)\n\nname, age, city = \"Ada,36,London\".split(\",\")\n_, ext = \"photo.final.jpg\".rsplit(\".\", 1)\nprint(name, int(age), city, ext)\n\nfor i, (who, score) in enumerate([(\"ada\", 90), (\"bo\", 72)], start=1):\n    print(i, who, score)\n\ndefaults = {\"theme\": \"light\", \"font\": 14}\nprint({**defaults, \"font\": 18})\nprint([*\"ab\", *range(3)])\nprint(*[\"no\", \"brackets\"], sep=\" | \")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/collections/unpacking",
+      "quiz": "/learn/collections/unpacking#quiz",
+      "demo": null
+    },
+    {
+      "id": "collections/collections-module",
+      "title": "Counter, defaultdict & deque",
+      "module": "collections",
+      "summary": "The `collections` module's power tools. Counting in one line, grouping without `setdefault`, and a fast double-ended queue.",
+      "prerequisites": [
+        "collections/dictionaries"
+      ],
+      "code": "from collections import Counter, defaultdict, deque, namedtuple\n\nwords = \"the cat and the hat and the bat\".split()\ncounts = Counter(words)\nprint(counts.most_common(2), counts[\"dog\"])        # missing -> 0\n\ngroups = defaultdict(list)\nfor w in words:\n    groups[len(w)].append(w)\nprint(dict(groups))\n\nrecent = deque(maxlen=3)\nfor page in [\"/\", \"/learn\", \"/pitfalls\", \"/playground\"]:\n    recent.append(page)\nprint(list(recent))                                 # the oldest fell off\n\nqueue = deque([\"a\", \"b\"])\nqueue.appendleft(\"first\")\nprint(queue.popleft(), queue)\n\nPoint = namedtuple(\"Point\", \"x y\")\np = Point(3, 4)\nprint(p.x, p[1], p)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/collections/collections-module",
+      "quiz": "/learn/collections/collections-module#quiz",
+      "demo": null
+    },
+    {
+      "id": "functions/def-and-return",
+      "title": "def & return",
+      "module": "functions",
+      "summary": "Functions that return values instead of printing them, multiple return values, the implicit `None`, and docstrings.",
+      "prerequisites": [
+        "control-flow/if-elif-else"
+      ],
+      "code": "def double_it_badly(num):       # like the old doubleIt\n    print(num * 2)              # shows it... and returns None\n\n\ndef double_it(num):\n    \"\"\"Return num doubled.\"\"\"\n    return num * 2\n\n\nresult = double_it_badly(5)\nprint(\"result:\", result)        # result: None\nprint(double_it(5) + 1)         # 11\n\n\ndef stats(numbers):\n    return min(numbers), max(numbers), sum(numbers) / len(numbers)\n\n\nlow, high, avg = stats([4, 8, 15])\nprint(low, high, round(avg, 2))\nhelp(double_it)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/functions/def-and-return",
+      "quiz": "/learn/functions/def-and-return#quiz",
+      "demo": "recursion"
+    },
+    {
+      "id": "functions/arguments",
+      "title": "Default & keyword arguments",
+      "module": "functions",
+      "summary": "Call with names instead of positions, give parameters defaults, force keyword-only arguments with `*`, and avoid the mutable-default trap.",
+      "prerequisites": [
+        "functions/def-and-return",
+        "collections/lists"
+      ],
+      "code": "def add_item_buggy(item, items=[]):  # noqa: B006  (ruff catches this bug!) ONE list, made once\n    items.append(item)\n    return items\n\n\nprint(add_item_buggy(\"a\"))\nprint(add_item_buggy(\"b\"))                 # ['a', 'b'] -- surprise!\n\n\ndef add_item(item, items=None):\n    if items is None:\n        items = []                         # a fresh list on every call\n    items.append(item)\n    return items\n\n\nprint(add_item(\"a\"), add_item(\"b\"))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/functions/arguments",
+      "quiz": "/learn/functions/arguments#quiz",
+      "demo": null
+    },
+    {
+      "id": "functions/args-kwargs",
+      "title": "*args & **kwargs",
+      "module": "functions",
+      "summary": "Functions that take any number of positional or keyword arguments, and spreading lists and dicts back into a call.",
+      "prerequisites": [
+        "functions/arguments",
+        "collections/tuples",
+        "collections/dictionaries"
+      ],
+      "code": "def all_sum(num1, num2, *numbers):     # like the old allSum\n    print(\"extra:\", numbers)\n    return num1 + num2 + sum(numbers)\n\n\nprint(all_sum(45, 45, 50))\n\n\ndef famous_name(first, last, **additional):\n    for key, value in additional.items():\n        print(f\"  {key}: {value}\")\n    return f\"{first} {last}\"\n\n\nprint(famous_name(\"Ada\", \"Lovelace\", title=\"Countess\", born=1815))\n\nnums = [3, 1, 2]\nprint(max(*nums), max(nums))           # both work: max accepts either\nsettings = {\"sep\": \" | \", \"end\": \"!\\n\"}\nprint(\"a\", \"b\", \"c\", **settings)\n\n\ndef logged(func):\n    def wrapper(*args, **kwargs):      # pass-through: accept anything...\n        print(f\"calling {func.__name__}{args} {kwargs}\")\n        return func(*args, **kwargs)   # ...and forward it untouched\n    return wrapper\n\n\nprint(logged(pow)(2, 10))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/functions/args-kwargs",
+      "quiz": "/learn/functions/args-kwargs#quiz",
+      "demo": null
+    },
+    {
+      "id": "functions/scope",
+      "title": "Scope (LEGB)",
+      "module": "functions",
+      "summary": "Where names live. Local, Enclosing, Global, Built-in, plus why assigning inside a function hides the global, and closures.",
+      "prerequisites": [
+        "functions/def-and-return"
+      ],
+      "code": "def make_counter():\n    count = 0                     # enclosing scope\n\n    def increment():\n        nonlocal count            # rebind the enclosing variable\n        count += 1\n        return count\n\n    return increment\n\n\nclick = make_counter()\nclick()\nclick()\nprint(click())                    # 3: the state lives in the closure\n\nother = make_counter()\nprint(other())                    # 1: each call makes a new closure\n\nlate = [lambda: i for i in range(3)]  # noqa: B023  (ruff warns about this too)\nbound = [lambda i=i: i for i in range(3)]\nprint([f() for f in late], [f() for f in bound])\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/functions/scope",
+      "quiz": "/learn/functions/scope#quiz",
+      "demo": null
+    },
+    {
+      "id": "functions/lambdas",
+      "title": "Lambdas & key functions",
+      "module": "functions",
+      "summary": "One-expression anonymous functions, and where they shine. `sorted(key=...)`, `max(key=...)`, `map` and `filter`, and when a named `def` is better.",
+      "prerequisites": [
+        "functions/def-and-return",
+        "collections/lists"
+      ],
+      "code": "double = lambda num: num * 2  # noqa: E731  (the old file's style; prefer def)\nprint(double(50), double)\n\nusers = [\n    {\"name\": \"cy\", \"age\": 25, \"score\": 90},\n    {\"name\": \"ada\", \"age\": 36, \"score\": 95},\n    {\"name\": \"bo\", \"age\": 17, \"score\": 90},\n]\nprint([u[\"name\"] for u in sorted(users, key=lambda u: u[\"age\"])])\nprint(max(users, key=lambda u: u[\"score\"])[\"name\"])\n\n# score high->low, then name a->z\nboard = sorted(users, key=lambda u: (-u[\"score\"], u[\"name\"]))\nprint([(u[\"name\"], u[\"score\"]) for u in board])\n\nprint(list(map(lambda n: n * n, [1, 2, 3])), list(filter(lambda n: n % 2, range(6))))\nprint(sorted([\"banana\", \"Apple\", \"cherry\"], key=str.lower))   # no lambda needed\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/functions/lambdas",
+      "quiz": "/learn/functions/lambdas#quiz",
+      "demo": null
+    },
+    {
+      "id": "functions/random",
+      "title": "The random module",
+      "module": "functions",
+      "summary": "Dice, shuffles and picks. Plus how to make randomness testable by seeding it or passing in your own `random.Random`.",
+      "prerequisites": [
+        "functions/def-and-return",
+        "collections/lists"
+      ],
+      "code": "import random\nimport secrets\nfrom collections import Counter\n\nprint(random.randint(1, 6), random.choice([\"rock\", \"paper\", \"scissors\"]))\n\nrolls = Counter(random.randint(1, 6) for _ in range(6000))\nprint(sorted(rolls.items()))                 # each face ~1000\n\ncards = [\"A\", \"K\", \"Q\", \"J\"]\nrandom.shuffle(cards)                        # in place; returns None\nprint(cards, random.sample(range(1, 50), 6))\n\nrng = random.Random(42)                      # a seeded generator of our own\nprint([rng.randint(1, 6) for _ in range(5)])\nrng = random.Random(42)\nprint([rng.randint(1, 6) for _ in range(5)])  # identical: same seed\n\nprint(random.choices([\"cherry\", \"bell\", \"7\"], weights=[6, 3, 1], k=3))\nprint(secrets.token_hex(8))                  # for anything security-related\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/functions/random",
+      "quiz": "/learn/functions/random#quiz",
+      "demo": null
+    },
+    {
+      "id": "modules/imports",
+      "title": "Imports & the standard library",
+      "module": "modules",
+      "summary": "`import x`, `from x import y`, aliases, and why `from x import *` bites. Plus a tour of the batteries: math, random, datetime, statistics, json.",
+      "prerequisites": [
+        "functions/def-and-return"
+      ],
+      "code": "from datetime import *  # noqa: F403  (this is the trap)\nfrom math import *  # noqa: F403\n\nprint(datetime.day)  # noqa: F405  the class attribute, not today's day!\nprint(datetime.now().day)             # what was meant  # noqa: F405\n\n\ndef pow(a, b):                        # shadows math.pow / builtins.pow ...  # noqa: A001\n    return \"mine\"\n\n\nprint(pow(2, 3))                      # ...and nobody reading the file can tell\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/modules/imports",
+      "quiz": "/learn/modules/imports#quiz",
+      "demo": null
+    },
+    {
+      "id": "modules/your-own-modules",
+      "title": "Your own modules & __main__",
+      "module": "modules",
+      "summary": "Split code across files, import it, and use `if __name__ == \"__main__\":` so a file works both as a script and as an importable module.",
+      "prerequisites": [
+        "modules/imports"
+      ],
+      "code": "import sys\n\nprint(\"__name__ is\", repr(__name__))\nprint(\"arguments:\", sys.argv[1:])\n\nif __name__ == \"__main__\":\n    print(\"I was run directly, so this block runs.\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/modules/your-own-modules",
+      "quiz": "/learn/modules/your-own-modules#quiz",
+      "demo": null
+    },
+    {
+      "id": "modules/packages",
+      "title": "Packages",
+      "module": "modules",
+      "summary": "Folders of modules. `__init__.py`, absolute vs relative imports, re-exporting a clean public API, `__all__`, and loading modules by name with importlib.",
+      "prerequisites": [
+        "modules/your-own-modules"
+      ],
+      "code": "import store\nfrom store import add_item, apply_discount, cart_total\n\ncart = {}\nadd_item(cart, \"book\", 12.5)\nadd_item(cart, \"pen\", 1.2)\nprint(\"total:\", cart_total(cart))\nprint(\"with 10% off:\", apply_discount(cart_total(cart), 10))\nprint(\"public API:\", store.__all__)\nprint(\"submodule loaded by __init__:\", store.pricing.__name__)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/modules/packages",
+      "quiz": "/learn/modules/packages#quiz",
+      "demo": null,
+      "files": {
+        "store/__init__.py": "\"\"\"The store package: its public API lives here.\"\"\"\n\nfrom .cart import add_item, cart_total\nfrom .pricing import apply_discount\n\n__all__ = [\"add_item\", \"apply_discount\", \"cart_total\"]\n",
+        "store/cart.py": "from .pricing import _round_to_cents   # relative import: same package\n\n\ndef add_item(cart, name, price):\n    cart[name] = cart.get(name, 0) + price\n\n\ndef cart_total(cart):\n    return _round_to_cents(sum(cart.values()))\n",
+        "store/pricing.py": "def apply_discount(price, percent):\n    return round(price * (1 - percent / 100), 2)\n\n\ndef _round_to_cents(value):          # leading underscore: internal helper\n    return round(value, 2)\n"
+      }
+    },
+    {
+      "id": "modules/environments-and-layout",
+      "title": "Virtual environments & project layout",
+      "module": "modules",
+      "summary": "venv, pip and uv in one picture. pyproject.toml, lockfiles, dependency groups, and a project layout that scales from a script to an API.",
+      "prerequisites": [
+        "modules/packages"
+      ],
+      "code": "import sys\nimport sysconfig\n\nprint(\"python:\", sys.version.split()[0])\nprint(\"interpreter:\", sys.executable)\nprint(\"in a virtual env?\", sys.prefix != sys.base_prefix)\nprint(\"packages install into:\", sysconfig.get_paths()[\"purelib\"])\nprint(\"first places imports look:\", sys.path[:3])\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/modules/environments-and-layout",
+      "quiz": "/learn/modules/environments-and-layout#quiz",
+      "demo": null
+    },
+    {
+      "id": "oop/classes-and-objects",
+      "title": "Classes & objects",
+      "module": "oop",
+      "summary": "`class`, `__init__`, `self`, attributes and methods. Python's take on the JS class, without `new` and without `this` magic.",
+      "prerequisites": [
+        "functions/def-and-return",
+        "collections/dictionaries"
+      ],
+      "code": "class Phone:\n    def __init__(self, brand, price, owner):\n        self.brand = brand\n        self.price = price\n        self.owner = owner\n\n    def send_sms(self, number, text):\n        return f\"[{self.brand}] to {number}: {text}\"\n\n    def discount(self, percent):\n        self.price = round(self.price * (1 - percent / 100))\n\n\nmy_phone = Phone(\"Apple\", 100_000, \"Jawad Jisan\")\nprint(my_phone.owner, my_phone.price)\nprint(my_phone.send_sms(\"01700-000000\", \"new phone!\"))\nprint(Phone.send_sms(my_phone, \"01800-000000\", \"same call, explicit self\"))\n\nmy_phone.discount(10)\nprint(my_phone.price)\nprint(my_phone)                              # default repr: not pretty yet\nprint(isinstance(my_phone, Phone), vars(my_phone))\n\ncallback = my_phone.send_sms                 # a bound method keeps its object\nprint(callback(\"999\", \"no bind() needed\"))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/oop/classes-and-objects",
+      "quiz": "/learn/oop/classes-and-objects#quiz",
+      "demo": null
+    },
+    {
+      "id": "oop/class-attributes",
+      "title": "Class vs instance attributes",
+      "module": "oop",
+      "summary": "Data shared by every object vs data owned by one, and the shared-mutable-list bug from the original shop code.",
+      "prerequisites": [
+        "oop/classes-and-objects"
+      ],
+      "code": "class Shop:\n    cart = []                      # class attribute: ONE list for all shops\n\n    def __init__(self, buyer):\n        self.buyer = buyer\n\n    def add_to_cart(self, item):\n        self.cart.append(item)     # mutates the shared list\n\n\njawad, jisan = Shop(\"Jawad\"), Shop(\"Jisan\")\njawad.add_to_cart(\"T-shirt\")\njisan.add_to_cart(\"Mobile\")\nprint(jawad.cart, jawad.cart is jisan.cart)     # both see everything!\n\n\nclass Shopping:\n    tax_rate = 0.05                # fine: an immutable shared default\n\n    def __init__(self, buyer):\n        self.buyer = buyer\n        self.cart = []             # instance attribute: one per object\n\n\nmisha, alif = Shopping(\"Misha\"), Shopping(\"Alif\")\nmisha.cart.append(\"iPhone\")\nprint(misha.cart, alif.cart)\n\nalif.tax_rate = 0.10               # creates an INSTANCE attribute on alif only\nprint(misha.tax_rate, alif.tax_rate, Shopping.tax_rate)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/oop/class-attributes",
+      "quiz": "/learn/oop/class-attributes#quiz",
+      "demo": null
+    },
+    {
+      "id": "oop/encapsulation-and-properties",
+      "title": "Encapsulation & @property",
+      "module": "oop",
+      "summary": "Public, `_protected` and `__private` by convention and name-mangling, plus `@property` for computed and validated attributes.",
+      "prerequisites": [
+        "oop/classes-and-objects"
+      ],
+      "code": "class Bank:\n    def __init__(self, holder, deposit):\n        self.holder = holder            # public\n        self._branch = \"Moon Branch\"    # protected by convention\n        self.__balance = deposit        # name-mangled to _Bank__balance\n\n    def get_balance(self):\n        return self.__balance\n\n\nrafsan = Bank(\"Rafsan\", 1000)\nprint(rafsan.get_balance(), rafsan._Bank__balance)   # \"private\", yet reachable\ntry:\n    print(rafsan.__balance)\nexcept AttributeError as err:\n    print(\"AttributeError:\", err)\n\n\nclass Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance          # goes through the setter below!\n\n    @property\n    def balance(self):\n        return self._balance\n\n    @balance.setter\n    def balance(self, value):\n        if value < 0:\n            raise ValueError(\"balance can't be negative\")\n        self._balance = value\n\n    @property\n    def is_rich(self):                  # computed, read-only\n        return self.balance >= 1_000_000\n\n\nacct = Account(\"Ada\", 500)\nacct.balance += 250\nprint(acct.balance, acct.is_rich)\ntry:\n    acct.balance = -1\nexcept ValueError as err:\n    print(\"ValueError:\", err)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/oop/encapsulation-and-properties",
+      "quiz": "/learn/oop/encapsulation-and-properties#quiz",
+      "demo": null
+    },
+    {
+      "id": "oop/inheritance",
+      "title": "Inheritance & super()",
+      "module": "oop",
+      "summary": "Child classes that reuse and extend a parent. Overriding, `super().__init__`, multi-level chains, and `isinstance`/`issubclass`.",
+      "prerequisites": [
+        "oop/classes-and-objects"
+      ],
+      "code": "class Vehicle:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __repr__(self):\n        return f\"{type(self).__name__}({self.name!r}, price={self.price})\"\n\n    def describe(self):\n        return f\"{self.name} costs {self.price}\"\n\n\nclass Bus(Vehicle):\n    def __init__(self, name, price, seats):\n        super().__init__(name, price)\n        self.seats = seats\n\n    def describe(self):\n        return super().describe() + f\" and seats {self.seats}\"\n\n\nclass ACBus(Bus):\n    def __init__(self, name, price, seats, temperature):\n        super().__init__(name, price, seats)\n        self.temperature = temperature\n\n    def describe(self):\n        return super().describe() + f\", cooled to {self.temperature}C\"\n\n\ngreen_line = ACBus(\"Green Line\", 505_555, 40, 22)\nprint(green_line)                       # __repr__ inherited from Vehicle\nprint(green_line.describe())            # each level adds its part\nprint(isinstance(green_line, Vehicle), issubclass(ACBus, Bus))\nprint([cls.__name__ for cls in ACBus.__mro__])\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/oop/inheritance",
+      "quiz": "/learn/oop/inheritance#quiz",
+      "demo": null
+    },
+    {
+      "id": "oop/multiple-inheritance",
+      "title": "Multiple inheritance & MRO",
+      "module": "oop",
+      "summary": "A class with several parents, the Method Resolution Order that decides who wins, cooperative `super()`, and mixins, the one form of multiple inheritance worth using often.",
+      "prerequisites": [
+        "oop/inheritance"
+      ],
+      "code": "class A:\n    def __init__(self):\n        print(\"A init\")\n\n\nclass B(A):\n    def __init__(self):\n        print(\"B init\")\n        super().__init__()\n\n\nclass C(A):\n    def __init__(self):\n        print(\"C init\")\n        super().__init__()\n\n\nclass D(B, C):                        # the diamond\n    def __init__(self):\n        print(\"D init\")\n        super().__init__()\n\n\nD()                                   # D, B, C, A: each once\nprint([cls.__name__ for cls in D.__mro__])\n\n\nclass ReprMixin:\n    def __repr__(self):\n        fields = \", \".join(f\"{k}={v!r}\" for k, v in vars(self).items())\n        return f\"{type(self).__name__}({fields})\"\n\n\nclass Student(ReprMixin):\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n\n\nprint(Student(\"Alia\", 10))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/oop/multiple-inheritance",
+      "quiz": "/learn/oop/multiple-inheritance#quiz",
+      "demo": null
+    },
+    {
+      "id": "oop/polymorphism-and-duck-typing",
+      "title": "Polymorphism & duck typing",
+      "module": "oop",
+      "summary": "One call, many behaviours. Overridden methods, \"if it quacks like a duck\", Protocols for type checkers, and asking forgiveness instead of permission.",
+      "prerequisites": [
+        "oop/inheritance"
+      ],
+      "code": "import math\nfrom typing import Protocol\n\n\nclass Cat:\n    def make_sound(self):\n        return \"Meow\"\n\n\nclass Dog:\n    def make_sound(self):\n        return \"Woof\"\n\n\nclass Robot:                                  # not an animal at all...\n    def make_sound(self):\n        return \"Beep\"\n\n\nfor thing in [Cat(), Dog(), Robot()]:         # ...but it quacks, so it works\n    print(type(thing).__name__, thing.make_sound())\n\n\nclass HasArea(Protocol):                      # a TS-style interface for type checkers\n    def area(self) -> float: ...\n\n\nclass Square:\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side**2\n\n\nclass Circle:\n    def __init__(self, r):\n        self.r = r\n\n    def area(self):\n        return math.pi * self.r**2\n\n\ndef total_area(shapes: list[HasArea]) -> float:\n    return sum(s.area() for s in shapes)\n\n\nprint(round(total_area([Square(2), Circle(1)]), 2))\n\nfor item in [Square(3), \"not a shape\"]:\n    try:                                      # EAFP\n        print(item.area())\n    except AttributeError:\n        print(f\"{item!r} has no area\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/oop/polymorphism-and-duck-typing",
+      "quiz": "/learn/oop/polymorphism-and-duck-typing#quiz",
+      "demo": null
+    },
+    {
+      "id": "oop/class-and-static-methods",
+      "title": "Class & static methods",
+      "module": "oop",
+      "summary": "`@classmethod` for alternative constructors and class-wide state, `@staticmethod` for helpers that belong with the class, and when a plain function is better.",
+      "prerequisites": [
+        "oop/class-attributes"
+      ],
+      "code": "from datetime import date\n\n\nclass User:\n    count = 0\n\n    def __init__(self, name, email):\n        self.name = name\n        self.email = email\n        User.count += 1\n\n    @classmethod\n    def from_csv(cls, line):\n        name, email = (part.strip() for part in line.split(\",\"))\n        return cls(name, email)\n\n    @staticmethod\n    def is_valid_email(text):\n        return \"@\" in text and \".\" in text.split(\"@\")[-1]\n\n    def __repr__(self):\n        return f\"{type(self).__name__}({self.name!r}, {self.email!r})\"\n\n\nclass Admin(User):\n    pass\n\n\nprint(User.from_csv(\"Ada, ada@x.io\"))\nprint(Admin.from_csv(\"Bo, bo@x.io\"))          # cls -> Admin\nprint(User.is_valid_email(\"nope\"), User.count)\nprint(date.fromisoformat(\"2026-12-20\"), dict.fromkeys(\"ab\", 0))   # stdlib does the same\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/oop/class-and-static-methods",
+      "quiz": "/learn/oop/class-and-static-methods#quiz",
+      "demo": null
+    },
+    {
+      "id": "oop/magic-methods",
+      "title": "Magic (dunder) methods",
+      "module": "oop",
+      "summary": "Make your objects print nicely, compare, add, get measured with len, and work with `in` and `[]`, by implementing `__repr__`, `__eq__`, `__add__`, `__len__` and friends.",
+      "prerequisites": [
+        "oop/classes-and-objects"
+      ],
+      "code": "from functools import total_ordering\n\n\n@total_ordering\nclass Money:\n    def __init__(self, amount, currency=\"USD\"):\n        self.amount = amount\n        self.currency = currency\n\n    def __repr__(self):\n        return f\"Money({self.amount!r}, {self.currency!r})\"\n\n    def __str__(self):\n        return f\"{self.amount:,.2f} {self.currency}\"\n\n    def __eq__(self, other):\n        if not isinstance(other, Money):\n            return NotImplemented\n        return (self.amount, self.currency) == (other.amount, other.currency)\n\n    def __hash__(self):\n        return hash((self.amount, self.currency))\n\n    def __lt__(self, other):\n        if not isinstance(other, Money) or other.currency != self.currency:\n            return NotImplemented\n        return self.amount < other.amount\n\n    def __add__(self, other):\n        if not isinstance(other, Money) or other.currency != self.currency:\n            return NotImplemented\n        return Money(self.amount + other.amount, self.currency)\n\n    def __bool__(self):\n        return self.amount != 0\n\n\nprices = [Money(12.5), Money(3), Money(7.25)]\nprint(prices)                                   # uses __repr__\nprint(f\"cheapest: {min(prices)}\")               # __lt__ + __str__\nprint(sum(prices, Money(0)), Money(3) == Money(3), Money(3) >= Money(2))\nprint(len({Money(1), Money(1)}), bool(Money(0)))\ntry:\n    Money(1) + 5\nexcept TypeError as err:\n    print(\"TypeError:\", err)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/oop/magic-methods",
+      "quiz": "/learn/oop/magic-methods#quiz",
+      "demo": null
+    },
+    {
+      "id": "oop/dataclasses",
+      "title": "Dataclasses",
+      "module": "oop",
+      "summary": "`@dataclass` writes `__init__`, `__repr__` and `__eq__` for you. Defaults, `field(default_factory=list)`, frozen value objects, ordering and `__post_init__` validation.",
+      "prerequisites": [
+        "oop/magic-methods"
+      ],
+      "code": "from dataclasses import asdict, dataclass, field, replace\n\n\n@dataclass\nclass Student:\n    name: str\n    level: int\n    id: int = 0\n    subjects: list[str] = field(default_factory=list)\n\n\nalia = Student(\"Alia\", 10, 9)\nalia.subjects.append(\"math\")\nprint(alia)                                         # generated __repr__\nprint(alia == Student(\"Alia\", 10, 9, [\"math\"]))     # generated __eq__\nprint(asdict(alia), replace(alia, level=11))\n\n\n@dataclass(frozen=True, order=True)\nclass Version:\n    major: int\n    minor: int = 0\n    patch: int = 0\n\n    def __post_init__(self):\n        if min(self.major, self.minor, self.patch) < 0:\n            raise ValueError(\"version parts can't be negative\")\n\n\nprint(sorted([Version(1, 10), Version(1, 2), Version(0, 9, 9)]))\nprint({Version(1): \"first stable\"})                 # frozen -> hashable\ntry:\n    Version(1).major = 2\nexcept AttributeError as err:                       # FrozenInstanceError\n    print(type(err).__name__, err)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/oop/dataclasses",
+      "quiz": "/learn/oop/dataclasses#quiz",
+      "demo": null
+    },
+    {
+      "id": "oop/abstract-classes",
+      "title": "Abstract base classes",
+      "module": "oop",
+      "summary": "`ABC` and `@abstractmethod` define a contract that every subclass must fill in. That turns \"forgot to override\" bugs into an immediate error.",
+      "prerequisites": [
+        "oop/polymorphism-and-duck-typing"
+      ],
+      "code": "from abc import ABC, abstractmethod\nfrom collections.abc import Iterable, Mapping\n\n\nclass PaymentMethod(ABC):\n    @abstractmethod\n    def pay(self, amount): ...\n\n    def receipt(self, amount):\n        return f\"Paid {amount} via {type(self).__name__}: {self.pay(amount)}\"\n\n\nclass Card(PaymentMethod):\n    def pay(self, amount):\n        return \"card charged\"\n\n\nclass MobileWallet(PaymentMethod):\n    def pay(self, amount):\n        return \"wallet debited\"\n\n\nclass Cash(PaymentMethod):          # forgot to implement pay()\n    pass\n\n\nfor method in (Card(), MobileWallet()):\n    print(method.receipt(500))\n\nfor cls in (PaymentMethod, Cash):\n    try:\n        cls()\n    except TypeError as err:\n        print(\"TypeError:\", err)\n\nprint(isinstance([1, 2], Iterable), isinstance({}, Mapping), isinstance(\"x\", Mapping))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/oop/abstract-classes",
+      "quiz": "/learn/oop/abstract-classes#quiz",
+      "demo": null
+    },
+    {
+      "id": "advanced/exceptions",
+      "title": "Exceptions & custom errors",
+      "module": "advanced",
+      "summary": "try / except / else / finally, catching the RIGHT exception, raising your own, custom exception classes, and chaining with `raise ... from`.",
+      "prerequisites": [
+        "oop/inheritance"
+      ],
+      "code": "def safe_divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print(\"can't divide by zero\")\n        return None\n    except TypeError as err:\n        print(\"wrong types:\", err)\n        return None\n    else:\n        print(\"division ok\")\n        return result\n    finally:\n        print(\"finally always runs\")\n\n\nprint(safe_divide(45, 9))\nprint(safe_divide(45, 0))\nprint(safe_divide(\"45\", 9))\n\ntry:\n    result = 45 / zero  # noqa: F821  (a typo a bare except would hide)\nexcept ZeroDivisionError:\n    print(\"division problem\")\nexcept NameError as err:\n    print(\"a real bug, not a math problem:\", err)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/advanced/exceptions",
+      "quiz": "/learn/advanced/exceptions#quiz",
+      "demo": null
+    },
+    {
+      "id": "advanced/decorators",
+      "title": "Decorators",
+      "module": "advanced",
+      "summary": "Functions that wrap functions. `@timer`, `@retry(3)`, `functools.wraps`, and how FastAPI's `@app.get(\"/\")` works under the hood.",
+      "prerequisites": [
+        "functions/scope",
+        "functions/args-kwargs",
+        "functions/lambdas"
+      ],
+      "code": "import functools\nimport time\n\n\ndef timer(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        print(f\"{func.__name__} took {time.perf_counter() - start:.4f}s\")\n        return result\n\n    return wrapper\n\n\ndef retry(times):                         # a decorator FACTORY: takes arguments...\n    def decorator(func):                  # ...and returns the real decorator\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            for attempt in range(1, times + 1):\n                try:\n                    return func(*args, **kwargs)\n                except ConnectionError as err:\n                    print(f\"attempt {attempt} failed: {err}\")\n            raise ConnectionError(f\"gave up after {times} attempts\")\n\n        return wrapper\n\n    return decorator\n\n\n@timer\ndef total(n):\n    \"\"\"Add up 0..n-1.\"\"\"\n    return sum(range(n))\n\n\nprint(total(1_000_000), total.__name__, total.__doc__)\n\ncalls = iter([ConnectionError(\"timeout\"), ConnectionError(\"reset\"), \"200 OK\"])\n\n\n@retry(times=3)\ndef fetch():\n    outcome = next(calls)\n    if isinstance(outcome, Exception):\n        raise outcome\n    return outcome\n\n\nprint(fetch())\n\n\n@functools.cache                          # memoisation from the standard library\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\n\nprint(fib(80))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/advanced/decorators",
+      "quiz": "/learn/advanced/decorators#quiz",
+      "demo": "decorator"
+    },
+    {
+      "id": "advanced/iterators-and-generators",
+      "title": "Iterators & generators",
+      "module": "advanced",
+      "summary": "How `for` really works, `yield` for lazy sequences, generator expressions, and itertools. Process a 10 GB log file with constant memory.",
+      "prerequisites": [
+        "control-flow/for-loops-and-range",
+        "oop/magic-methods"
+      ],
+      "code": "import itertools\n\n\ndef countdown(n):\n    print(\"  (generator starts)\")\n    while n > 0:\n        yield n\n        n -= 1\n    print(\"  (generator done)\")\n\n\ngen = countdown(3)            # nothing printed yet: the body hasn't started\nprint(next(gen))              # runs until the first yield\nprint(list(gen))              # the rest\nprint(list(gen))              # [] : exhausted\n\n\ndef fetch_pages():            # a fake paginated API\n    pages = [[\"a\", \"b\"], [\"c\"], [\"d\", \"e\"]]\n    for number, page in enumerate(pages, start=1):\n        print(f\"  fetching page {number}\")\n        yield from page\n\n\nfor item in itertools.islice(fetch_pages(), 3):   # stops early: page 3 never fetched\n    print(item)\n\nevens = (n for n in itertools.count() if n % 2 == 0)\nprint(list(itertools.islice(evens, 5)))\nprint(list(itertools.batched(\"ABCDEFG\", 3)), list(itertools.pairwise([1, 4, 9])))\nprint(list(itertools.accumulate([5, 10, -3])))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/advanced/iterators-and-generators",
+      "quiz": "/learn/advanced/iterators-and-generators#quiz",
+      "demo": "generator"
+    },
+    {
+      "id": "advanced/context-managers",
+      "title": "Context managers (with)",
+      "module": "advanced",
+      "summary": "`with` guarantees cleanup: files closed, locks released, transactions rolled back. Write your own with `__enter__`/`__exit__` or `@contextmanager`.",
+      "prerequisites": [
+        "advanced/exceptions",
+        "advanced/iterators-and-generators"
+      ],
+      "code": "import time\nfrom contextlib import contextmanager, suppress\n\n\n@contextmanager\ndef timer(label):\n    start = time.perf_counter()\n    try:\n        yield                                      # the with-block runs here\n    finally:\n        print(f\"{label}: {time.perf_counter() - start:.4f}s\")\n\n\nwith timer(\"sum\"):\n    total = sum(range(1_000_000))\n\n\nclass Transaction:\n    def __init__(self, db):\n        self.db = db\n\n    def __enter__(self):\n        self.snapshot = dict(self.db)\n        return self.db\n\n    def __exit__(self, exc_type, exc, tb):\n        if exc_type is not None:                   # something failed: roll back\n            self.db.clear()\n            self.db.update(self.snapshot)\n            print(f\"rolled back after {exc_type.__name__}\")\n        return False                               # don't swallow the error\n\n\naccounts = {\"ada\": 100, \"bo\": 50}\ntry:\n    with Transaction(accounts) as db:\n        db[\"ada\"] -= 70\n        db[\"bo\"] += 70\n        raise RuntimeError(\"network died mid-transfer\")\nexcept RuntimeError:\n    pass\nprint(accounts)                                    # unchanged\n\nwith suppress(KeyError):                           # ignore one specific error\n    del accounts[\"nobody\"]\nprint(\"still running\")\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/advanced/context-managers",
+      "quiz": "/learn/advanced/context-managers#quiz",
+      "demo": null
+    },
+    {
+      "id": "advanced/type-hints",
+      "title": "Type hints",
+      "module": "advanced",
+      "summary": "TypeScript-style annotations for Python. Built-in generics, `X | None`, TypedDict, Literal, Callable, generics with `[T]`, and why hints don't run but still matter (editors, mypy/pyright, FastAPI, Pydantic).",
+      "prerequisites": [
+        "functions/arguments",
+        "oop/classes-and-objects"
+      ],
+      "code": "from collections.abc import Callable\nfrom typing import Literal, TypedDict, get_type_hints\n\n\nclass User(TypedDict):\n    name: str\n    age: int\n    email: str | None\n\n\nMethod = Literal[\"GET\", \"POST\"]\n\n\ndef request(method: Method, url: str, retries: int = 0) -> dict[str, str]:\n    return {\"method\": method, \"url\": url}\n\n\ndef apply[T, R](items: list[T], func: Callable[[T], R]) -> list[R]:\n    return [func(item) for item in items]\n\n\ndef first[T](items: list[T]) -> T | None:\n    return items[0] if items else None\n\n\nada: User = {\"name\": \"Ada\", \"age\": 36, \"email\": None}\nprint(request(\"GET\", \"/users\"), apply([1, 2, 3], str), first([\"x\", \"y\"]))\nprint(get_type_hints(request))           # what FastAPI-style tools read\nprint(request(42, 99))                   # NOT enforced at runtime: still runs!\nprint(ada)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/advanced/type-hints",
+      "quiz": "/learn/advanced/type-hints#quiz",
+      "demo": null
+    },
+    {
+      "id": "files-time/paths",
+      "title": "Paths with pathlib",
+      "module": "files-time",
+      "summary": "`Path` objects instead of string juggling: joining with `/`, names and suffixes, listing and globbing folders, and creating directories safely on every OS.",
+      "prerequisites": [
+        "modules/imports",
+        "strings/string-methods"
+      ],
+      "code": "from pathlib import Path\n\nhere = Path.cwd()\nconfig = here / \"project\" / \"config\" / \"settings.json\"\nprint(config.name, config.stem, config.suffix, config.parent.name)\n\n(here / \"project\" / \"data\").mkdir(parents=True, exist_ok=True)       # like mkdir -p\nfor name in [\"jan.csv\", \"feb.csv\", \"notes.txt\"]:\n    (here / \"project\" / \"data\" / name).write_text(\"x\\n\", encoding=\"utf-8\")\n\ndata = here / \"project\" / \"data\"\nprint(sorted(p.name for p in data.iterdir()))\nprint(sorted(p.name for p in data.glob(\"*.csv\")))\nprint([p.relative_to(here).as_posix() for p in sorted(here.joinpath(\"project\").rglob(\"*.txt\"))])\n\nprint(config.exists(), (data / \"jan.csv\").exists(), config.with_suffix(\".toml\").name)\n\nfor p in data.iterdir():                  # tidy up\n    p.unlink()\ndata.rmdir()\n(here / \"project\").rmdir()\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/files-time/paths",
+      "quiz": "/learn/files-time/paths#quiz",
+      "demo": null
+    },
+    {
+      "id": "files-time/text-files",
+      "title": "Reading & writing text files",
+      "module": "files-time",
+      "summary": "`with open(...)` and the modes r/w/a/x, always passing `encoding=\"utf-8\"`, reading line by line, and the classic bug in the original message.txt.",
+      "prerequisites": [
+        "files-time/paths",
+        "advanced/context-managers"
+      ],
+      "code": "from pathlib import Path\n\npath = Path(\"message.txt\")\n\nwith open(path, \"w\", encoding=\"utf-8\") as f:      # creates / truncates\n    f.write(\"I love Python\")                     # no newline added...\n    f.write(\"I love Python\\n\")                   # ...so these run together\n\nwith open(path, \"a\", encoding=\"utf-8\") as f:\n    print(\"appended line\", file=f)               # print adds the \\n\n    f.write(\"ভালোবাসা ❤\\n\")                        # utf-8 handles any text\n\nwith open(path, encoding=\"utf-8\") as f:\n    for number, line in enumerate(f, start=1):\n        print(number, repr(line))                # note the trailing \\n\n\nprint(path.read_text(encoding=\"utf-8\").splitlines())\npath.unlink()\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/files-time/text-files",
+      "quiz": "/learn/files-time/text-files#quiz",
+      "demo": null
+    },
+    {
+      "id": "files-time/csv",
+      "title": "CSV files",
+      "module": "files-time",
+      "summary": "Spreadsheets as code. `csv.reader`/`writer`, `DictReader`/`DictWriter`, `newline=\"\"`, quoting commas inside fields, and converting the strings you read into numbers.",
+      "prerequisites": [
+        "files-time/text-files",
+        "collections/dictionaries"
+      ],
+      "code": "import csv\nimport io\nfrom pathlib import Path\n\npath = Path(\"scores.csv\")\nrows = [\n    {\"name\": \"Ada, Countess of Lovelace\", \"score\": 95},\n    {\"name\": \"Bo\", \"score\": 9},\n    {\"name\": 'Cy \"the coder\"', \"score\": 10},\n]\n\nwith open(path, \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    writer = csv.DictWriter(f, fieldnames=[\"name\", \"score\"])\n    writer.writeheader()\n    writer.writerows(rows)\n\nprint(path.read_text(encoding=\"utf-8\"))            # see the automatic quoting\n\nwith open(path, newline=\"\", encoding=\"utf-8\") as f:\n    records = list(csv.DictReader(f))\n\nprint([r[\"score\"] for r in sorted(records, key=lambda r: r[\"score\"])])        # strings!\nprint([r[\"name\"] for r in sorted(records, key=lambda r: int(r[\"score\"]), reverse=True)])\n\ntext = \"city;temp\\nDhaka;31\\nOslo;-2\\n\"                                         # CSV from a string\nprint([(r[\"city\"], int(r[\"temp\"])) for r in csv.DictReader(io.StringIO(text), delimiter=\";\")])\npath.unlink()\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/files-time/csv",
+      "quiz": "/learn/files-time/csv#quiz",
+      "demo": null
+    },
+    {
+      "id": "files-time/json",
+      "title": "JSON",
+      "module": "files-time",
+      "summary": "`json.loads`/`dumps` and `load`/`dump`, how Python types map to JSON, pretty-printing, and saving app state to a file. The bread and butter of APIs and LLM tool calls.",
+      "prerequisites": [
+        "files-time/text-files",
+        "collections/dictionaries"
+      ],
+      "code": "import json\nfrom datetime import date\nfrom pathlib import Path\n\nraw = '{\"user\": \"ada\", \"theme\": \"dark\", \"volume\": 7, \"beta\": false, \"last_file\": null}'\nsettings = json.loads(raw)\nprint(type(settings), settings)                     # a plain dict; false -> False, null -> None\n\nsettings[\"volume\"] += 1\nsettings[\"recent\"] = (\"a.py\", \"b.py\")               # a tuple is written as a JSON array\nprint(json.dumps(settings, indent=2, sort_keys=True))\n\npath = Path(\"settings.json\")\nwith open(path, \"w\", encoding=\"utf-8\") as f:        # dump/load = files\n    json.dump(settings, f, indent=2, ensure_ascii=False)\nprint(json.loads(path.read_text(encoding=\"utf-8\"))[\"recent\"])   # came back as a list\npath.unlink()\n\nprint(json.loads(json.dumps({1: \"one\"})))           # int keys come back as strings\n\ntry:\n    json.dumps({\"today\": date(2026, 12, 21)})\nexcept TypeError as err:\n    print(\"TypeError:\", err)\nprint(json.dumps({\"today\": date(2026, 12, 21).isoformat()}))\n\ntry:\n    json.loads(\"{'a': True}\")                       # Python repr, not JSON\nexcept json.JSONDecodeError as err:\n    print(\"JSONDecodeError:\", err)\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/files-time/json",
+      "quiz": "/learn/files-time/json#quiz",
+      "demo": null
+    },
+    {
+      "id": "files-time/dates-times",
+      "title": "Dates & times",
+      "module": "files-time",
+      "summary": "`datetime`, `date` and `timedelta`, date arithmetic, `strftime`/`strptime`, naive vs aware datetimes and time zones, plus `time.sleep` and `perf_counter`.",
+      "prerequisites": [
+        "modules/imports",
+        "basics/fstrings-and-format-specifiers"
+      ],
+      "code": "import time\nfrom datetime import UTC, date, datetime, timedelta, timezone\n\ntoday = date.today()\nnew_year = date(today.year + 1, 1, 1)\nprint(f\"{(new_year - today).days} days until {new_year:%d %B %Y}\")\n\nnow = datetime.now()\nprint(now.strftime(\"%A %d %b %Y, %I:%M %p\"))\nprint(now + timedelta(hours=36, minutes=15))\n\nmeeting = datetime.strptime(\"2026-12-21 09:30\", \"%Y-%m-%d %H:%M\")\nprint(meeting, \"| ISO:\", meeting.isoformat())\n\nutc_now = datetime.now(UTC)                         # aware\ndhaka = timezone(timedelta(hours=6), \"Dhaka\")\nprint(\"UTC  :\", utc_now.strftime(\"%H:%M %Z\"))\nprint(\"Dhaka:\", utc_now.astimezone(dhaka).strftime(\"%H:%M %Z\"))\n\ntry:\n    from zoneinfo import ZoneInfo\n\n    new_york = ZoneInfo(\"America/New_York\")\n    print(\"NYC  :\", utc_now.astimezone(new_york).strftime(\"%H:%M %Z\"))\nexcept Exception as err:  # ZoneInfoNotFoundError on Windows without tzdata\n    print(\"zoneinfo needs tzdata here:\", type(err).__name__)\n\ntry:\n    print(now < utc_now)\nexcept TypeError as err:\n    print(\"TypeError:\", err)\n\ngap = timedelta(days=1, seconds=5)\nprint(gap.seconds, gap.total_seconds())             # 5 vs 86405.0\n\nstart = time.perf_counter()\ntotal = sum(range(5_000_000))\nprint(f\"summed in {time.perf_counter() - start:.3f}s\")\n",
+      "runnable": true,
+      "packages": [
+        "tzdata"
+      ],
+      "lesson": "/learn/files-time/dates-times",
+      "quiz": "/learn/files-time/dates-times#quiz",
+      "demo": null
+    },
+    {
+      "id": "concurrency-web/threading",
+      "title": "Threads",
+      "module": "concurrency-web",
+      "summary": "`ThreadPoolExecutor` for doing many slow I/O calls at once, why the GIL means threads don't speed up CPU work, and `Lock` for shared state. Runs locally, because browsers can't start Python threads.",
+      "prerequisites": [
+        "functions/def-and-return",
+        "modules/imports"
+      ],
+      "code": "import threading\nimport time\nfrom concurrent.futures import ThreadPoolExecutor, as_completed\n\n\ndef download(n):\n    time.sleep(0.1)  # pretend this is a network call: the thread waits, the GIL is released\n    return f\"file{n}\"\n\n\nstart = time.perf_counter()\none_by_one = [download(n) for n in range(10)]\nprint(f\"loop: {time.perf_counter() - start:.2f}s\")\n\nstart = time.perf_counter()\nwith ThreadPoolExecutor(max_workers=10) as pool:\n    together = list(pool.map(download, range(10)))\nprint(f\"pool: {time.perf_counter() - start:.2f}s, same results: {together == one_by_one}\")\n\n\ndef crunch(n):\n    return sum(i * i for i in range(n))  # CPU-bound: threads don't help\n\n\nstart = time.perf_counter()\nwith ThreadPoolExecutor(max_workers=4) as pool:\n    list(pool.map(crunch, [2_000_000] * 4))\nprint(f\"CPU work in 4 threads: {time.perf_counter() - start:.2f}s (try it in a plain loop too)\")\n\n\ndef flaky(n):\n    time.sleep(0.05 * (5 - n))\n    if n == 2:\n        raise ValueError(\"server said no\")\n    return n\n\n\nwith ThreadPoolExecutor() as pool:\n    futures = {pool.submit(flaky, n): n for n in range(5)}\n    for future in as_completed(futures):  # in finishing order, not submit order\n        try:\n            print(\"done\", futures[future], \"->\", future.result())\n        except ValueError as err:\n            print(\"failed\", futures[future], \"->\", err)\n\ncount = 0\nlock = threading.Lock()\n\n\ndef add_many():\n    global count\n    for _ in range(100_000):\n        with lock:\n            count += 1\n\n\nthreads = [threading.Thread(target=add_many) for _ in range(4)]\nfor t in threads:\n    t.start()\nfor t in threads:\n    t.join()\nprint(\"count with a lock:\", count)\n",
+      "runnable": false,
+      "packages": [],
+      "lesson": "/learn/concurrency-web/threading",
+      "quiz": "/learn/concurrency-web/threading#quiz",
+      "demo": null
+    },
+    {
+      "id": "concurrency-web/async-await",
+      "title": "async / await",
+      "module": "concurrency-web",
+      "summary": "Coroutines, `asyncio.run`, `gather` (Promise.all), `TaskGroup`, timeouts and limiting concurrency with a `Semaphore`. The model behind FastAPI and async LLM clients.",
+      "prerequisites": [
+        "advanced/iterators-and-generators",
+        "concurrency-web/threading"
+      ],
+      "code": "import asyncio\nimport time\n\n\nasync def call_llm(prompt, seconds):\n    await asyncio.sleep(seconds)  # stands in for a network call\n    return f\"answer to {prompt!r}\"\n\n\nasync def main():\n    start = time.perf_counter()\n    for p in [\"a\", \"b\", \"c\"]:\n        await call_llm(p, 0.3)  # sequential: ~0.9 s\n    print(f\"one by one: {time.perf_counter() - start:.1f}s\")\n\n    start = time.perf_counter()\n    answers = await asyncio.gather(*(call_llm(p, 0.3) for p in [\"a\", \"b\", \"c\"]))\n    print(f\"gather:     {time.perf_counter() - start:.1f}s\", answers)\n\n    async with asyncio.TaskGroup() as tg:  # structured concurrency\n        t1 = tg.create_task(call_llm(\"x\", 0.2))\n        t2 = tg.create_task(call_llm(\"y\", 0.1))\n    print(\"task group:\", t1.result(), \"|\", t2.result())\n\n    try:\n        async with asyncio.timeout(0.1):\n            await call_llm(\"slow\", 1)\n    except TimeoutError:\n        print(\"timed out after 0.1s\")\n\n    async def failing():\n        raise ValueError(\"rate limited\")\n\n    print(await asyncio.gather(call_llm(\"ok\", 0), failing(), return_exceptions=True))\n\n    limit = asyncio.Semaphore(2)\n    running = 0\n\n    async def polite(n):\n        nonlocal running\n        async with limit:  # at most 2 at a time\n            running += 1\n            print(f\"  start {n} (running: {running})\")\n            await asyncio.sleep(0.1)\n            running -= 1\n\n    await asyncio.gather(*(polite(n) for n in range(5)))\n\n\nasyncio.run(main())\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/concurrency-web/async-await",
+      "quiz": "/learn/concurrency-web/async-await#quiz",
+      "demo": null
+    },
+    {
+      "id": "concurrency-web/http-requests",
+      "title": "HTTP requests",
+      "module": "concurrency-web",
+      "summary": "`requests` for GET and POST: query params, JSON bodies, headers, **timeouts**, `raise_for_status`, sessions and retries. Plus how to test HTTP code without the network.",
+      "prerequisites": [
+        "files-time/json",
+        "advanced/exceptions"
+      ],
+      "code": "import requests\n\nBASE = \"https://api.open-meteo.com/v1/forecast\"\ncities = {\"Dhaka\": (23.71, 90.41), \"London\": (51.51, -0.13), \"Tokyo\": (35.68, 139.69)}\n\nwith requests.Session() as session:  # reuses the connection for all three calls\n    for city, (lat, lon) in cities.items():\n        r = session.get(\n            BASE,\n            params={\"latitude\": lat, \"longitude\": lon, \"current\": \"temperature_2m,wind_speed_10m\"},\n            timeout=10,\n        )\n        r.raise_for_status()\n        now = r.json()[\"current\"]\n        print(f\"{city:<7} {now['temperature_2m']:>5}°C  wind {now['wind_speed_10m']} km/h\")\n\nprint(r.url)  # see how params= built the query string\n\nbad = requests.get(BASE, params={\"latitude\": 999}, timeout=10)\nprint(bad.status_code, bad.ok)  # 400 False, and nothing was raised yet\ntry:\n    bad.raise_for_status()\nexcept requests.HTTPError as err:\n    print(\"HTTPError:\", err.response.status_code, err.response.json().get(\"reason\"))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/concurrency-web/http-requests",
+      "quiz": "/learn/concurrency-web/http-requests#quiz",
+      "demo": null
+    },
+    {
+      "id": "concurrency-web/json-apis",
+      "title": "Working with JSON APIs",
+      "module": "concurrency-web",
+      "summary": "Real API responses are nested, paginated and sometimes missing fields. Digging safely with `.get`, shaping responses into dataclasses, walking pages with a generator, and caching with a TTL.",
+      "prerequisites": [
+        "concurrency-web/http-requests",
+        "collections/comprehensions"
+      ],
+      "code": "from dataclasses import dataclass\n\nimport requests\n\nGEO = \"https://geocoding-api.open-meteo.com/v1/search\"\n\n\n@dataclass\nclass Place:\n    name: str\n    region: str\n    country: str\n    lat: float\n    lon: float\n\n    @classmethod\n    def from_api(cls, raw):\n        return cls(\n            name=raw[\"name\"],\n            region=raw.get(\"admin1\", \"?\"),  # optional in the API\n            country=raw.get(\"country\", \"?\"),\n            lat=raw[\"latitude\"],\n            lon=raw[\"longitude\"],\n        )\n\n\ndef search(name, count=5):\n    r = requests.get(GEO, params={\"name\": name, \"count\": count}, timeout=10)\n    r.raise_for_status()\n    return [Place.from_api(raw) for raw in r.json().get(\"results\", [])]\n\n\nfor place in search(\"Paris\"):\n    print(f\"{place.name}, {place.region}, {place.country}  ({place.lat:.2f}, {place.lon:.2f})\")\n\nprint(search(\"Qwxzzy\"))  # nothing matched: the API leaves out \"results\" entirely\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/concurrency-web/json-apis",
+      "quiz": "/learn/concurrency-web/json-apis#quiz",
+      "demo": null
+    },
+    {
+      "id": "concurrency-web/env-vars",
+      "title": "Env vars & API keys",
+      "module": "concurrency-web",
+      "summary": "Keeping secrets out of code: `os.environ` and `os.getenv`, `.env` files with python-dotenv, failing fast on missing config, typed settings, and never logging a key.",
+      "prerequisites": [
+        "concurrency-web/http-requests",
+        "modules/environments-and-layout"
+      ],
+      "code": "import os\nfrom dataclasses import dataclass, field\n\nos.environ[\"DEMO_API_KEY\"] = \"sk-demo-1234567890abcd\"  # pretend the shell or .env set this\nos.environ[\"DEMO_DEBUG\"] = \"false\"\n\nprint(repr(os.getenv(\"DEMO_MISSING\")))  # None\nprint(os.getenv(\"DEMO_PORT\", \"8000\"), type(os.getenv(\"DEMO_PORT\", \"8000\")))  # always str\nprint(\"bool('false') is\", bool(os.environ[\"DEMO_DEBUG\"]))  # the classic trap\n\ntry:\n    os.environ[\"DEMO_MISSING\"]\nexcept KeyError as err:\n    print(\"KeyError:\", err)\n\n\ndef mask(secret):\n    return secret[:4] + \"…\" + secret[-4:] if len(secret) > 12 else \"****\"\n\n\n@dataclass(frozen=True)\nclass Settings:\n    api_key: str = field(repr=False)  # never shows up in print/logs\n    model: str = \"claude-sonnet-5-5\"\n    debug: bool = False\n    port: int = 8000\n\n    @classmethod\n    def from_env(cls, env=os.environ):\n        missing = [name for name in [\"DEMO_API_KEY\"] if not env.get(name)]\n        if missing:\n            raise SystemExit(f\"Missing environment variables: {', '.join(missing)}\")\n        return cls(\n            api_key=env[\"DEMO_API_KEY\"],\n            model=env.get(\"DEMO_MODEL\", cls.model),\n            debug=env.get(\"DEMO_DEBUG\", \"\").lower() in {\"1\", \"true\", \"yes\", \"on\"},\n            port=int(env.get(\"DEMO_PORT\", cls.port)),\n        )\n\n\nsettings = Settings.from_env()\nprint(settings)  # api_key is hidden\nprint(\"using key\", mask(settings.api_key))\n",
+      "runnable": true,
+      "packages": [],
+      "lesson": "/learn/concurrency-web/env-vars",
+      "quiz": "/learn/concurrency-web/env-vars#quiz",
+      "demo": null
+    }
+  ]
+}

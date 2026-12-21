@@ -3,6 +3,7 @@ title: CSV files
 summary: Spreadsheets as code. `csv.reader`/`writer`, `DictReader`/`DictWriter`, `newline=""`, quoting commas inside fields, and converting the strings you read into numbers.
 runtime: browser
 originals: [basics__file.py]
+requires: [files-time/text-files, collections/dictionaries]
 ---
 
 ## The idea

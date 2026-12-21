@@ -2,6 +2,7 @@
 title: 2D collections
 summary: Grids as lists of lists, records as lists of dicts, the `[[0] * 3] * 3` trap, and transposing with `zip(*grid)`.
 runtime: browser
+requires: [collections/lists, control-flow/nested-loops]
 ---
 
 ## The idea

@@ -2,6 +2,7 @@
 title: Class & static methods
 summary: "`@classmethod` for alternative constructors and class-wide state, `@staticmethod` for helpers that belong with the class, and when a plain function is better."
 runtime: browser
+requires: [oop/class-attributes]
 ---
 
 ## The idea

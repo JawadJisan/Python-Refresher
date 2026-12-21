@@ -3,6 +3,7 @@ title: Lambdas & key functions
 summary: One-expression anonymous functions, and where they shine. `sorted(key=...)`, `max(key=...)`, `map` and `filter`, and when a named `def` is better.
 runtime: browser
 originals: [basics__lembda.py]
+requires: [functions/def-and-return, collections/lists]
 ---
 
 ## The idea

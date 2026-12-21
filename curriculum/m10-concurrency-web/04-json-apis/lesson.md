@@ -2,6 +2,7 @@
 title: Working with JSON APIs
 summary: Real API responses are nested, paginated and sometimes missing fields. Digging safely with `.get`, shaping responses into dataclasses, walking pages with a generator, and caching with a TTL.
 runtime: browser
+requires: [concurrency-web/http-requests, collections/comprehensions]
 ---
 
 ## The idea

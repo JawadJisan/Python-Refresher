@@ -3,6 +3,7 @@ title: Magic (dunder) methods
 summary: Make your objects print nicely, compare, add, get measured with len, and work with `in` and `[]`, by implementing `__repr__`, `__eq__`, `__add__`, `__len__` and friends.
 runtime: browser
 originals: [classobj__school.py]
+requires: [oop/classes-and-objects]
 ---
 
 ## The idea

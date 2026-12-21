@@ -2,6 +2,7 @@
 title: Paths with pathlib
 summary: "`Path` objects instead of string juggling: joining with `/`, names and suffixes, listing and globbing folders, and creating directories safely on every OS."
 runtime: browser
+requires: [modules/imports, strings/string-methods]
 ---
 
 ## The idea

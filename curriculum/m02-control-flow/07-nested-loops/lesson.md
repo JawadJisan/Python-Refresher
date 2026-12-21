@@ -3,6 +3,7 @@ title: Nested loops
 summary: Loops inside loops for grids, pairs and patterns, and how to keep the inner loop's work from exploding.
 runtime: browser
 originals: [basics__problem.py]
+requires: [control-flow/for-loops-and-range]
 ---
 
 ## The idea

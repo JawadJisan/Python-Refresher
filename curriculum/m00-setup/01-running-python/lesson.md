@@ -3,6 +3,7 @@ title: "Running Python: REPL, scripts, uv"
 summary: Python's version of `node`, `node file.js` and `npm`, plus the print-vs-return habit to unlearn.
 runtime: browser
 originals: [basics__main.py]
+requires: []
 ---
 
 ## The idea

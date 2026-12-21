@@ -2,6 +2,8 @@
 title: Indexing & slicing
 summary: Negative indexes, `[start:stop:step]` slices that never raise IndexError, and `[::-1]`, the one-character reverse.
 runtime: browser
+requires: [strings/string-methods]
+demo: slice
 ---
 
 ## The idea

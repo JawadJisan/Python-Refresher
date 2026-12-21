@@ -2,6 +2,7 @@
 title: Type hints
 summary: TypeScript-style annotations for Python. Built-in generics, `X | None`, TypedDict, Literal, Callable, generics with `[T]`, and why hints don't run but still matter (editors, mypy/pyright, FastAPI, Pydantic).
 runtime: browser
+requires: [functions/arguments, oop/classes-and-objects]
 ---
 
 ## The idea

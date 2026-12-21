@@ -3,6 +3,7 @@ title: Comprehensions
 summary: "`map` + `filter` in one readable line: list, dict and set comprehensions, plus where the `if` goes (and where `if ... else` goes)."
 runtime: browser
 originals: [basics__listComprehension.py]
+requires: [collections/lists, collections/dictionaries]
 ---
 
 ## The idea

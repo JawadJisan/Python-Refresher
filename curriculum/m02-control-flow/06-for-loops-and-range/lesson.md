@@ -3,6 +3,8 @@ title: for loops & range
 summary: "`for` is always for-each. `range()` replaces `for (let i = 0; ...)`, and `enumerate()` gives you the index too."
 runtime: browser
 originals: [basics__forLoop.py]
+requires: [control-flow/if-elif-else]
+demo: for
 ---
 
 ## The idea

@@ -9,6 +9,7 @@ import Quiz from "@/components/Quiz";
 import Toc from "@/components/Toc";
 import Highlighted from "@/components/Highlighted";
 import { getCourse, getLesson, getModule, getNeighbours, getTestingHelperSource } from "@/lib/content";
+import { getPrerequisites } from "@/lib/concepts";
 import { highlight } from "@/lib/highlight";
 import type { Heading } from "@/lib/types";
 import Inline from "@/components/Inline";
@@ -37,6 +38,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[module]/
   const { prev, next } = getNeighbours(lesson.id);
   const helper = getTestingHelperSource();
   const hasQuiz = lesson.quiz.length > 0;
+  const prerequisites = getPrerequisites(lesson.id);
   const codeHtml = Object.fromEntries(
     await Promise.all(
       lesson.quiz.flatMap((q, i) => (q.code ? [highlight(q.code, "python").then((html) => [i, html] as const)] : [])),
@@ -73,7 +75,20 @@ export default async function LessonPage({ params }: PageProps<"/learn/[module]/
           )}
           <LessonStatus id={lesson.id} exercises={lesson.exercises.length} quiz={hasQuiz} />
           <CopyLink />
+          <Link href={`/map#tree/${lesson.id}`} className="btn">
+            🗺 See on concept map
+          </Link>
         </div>
+        {prerequisites.length > 0 && (
+          <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted">
+            <span className="font-semibold text-ink">Learn first:</span>
+            {prerequisites.map((p) => (
+              <Link key={p.id} href={p.href} className="chip hover:border-accent hover:text-accent">
+                <Inline text={p.title} />
+              </Link>
+            ))}
+          </p>
+        )}
 
         <div className="prose mt-8">
           <Markdown files={lesson.examples} runtime={lesson.runtime} packages={lesson.packages} baseDir={lesson.dir}>

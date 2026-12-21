@@ -3,6 +3,7 @@ title: f-strings & format specifiers
 summary: Template literals with superpowers. Learn the `:` mini-language for decimals, commas, padding and alignment.
 runtime: browser
 originals: [cs50__calculator.py, cs50__print.py]
+requires: [basics/variables-and-types]
 ---
 
 ## The idea

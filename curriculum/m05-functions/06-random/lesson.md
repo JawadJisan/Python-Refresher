@@ -2,6 +2,7 @@
 title: The random module
 summary: Dice, shuffles and picks. Plus how to make randomness testable by seeding it or passing in your own `random.Random`.
 runtime: browser
+requires: [functions/def-and-return, collections/lists]
 ---
 
 ## The idea

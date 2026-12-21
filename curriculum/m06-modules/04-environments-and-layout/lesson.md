@@ -2,6 +2,7 @@
 title: Virtual environments & project layout
 summary: venv, pip and uv in one picture. pyproject.toml, lockfiles, dependency groups, and a project layout that scales from a script to an API.
 runtime: browser
+requires: [modules/packages]
 ---
 
 ## The idea

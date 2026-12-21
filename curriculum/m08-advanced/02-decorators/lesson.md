@@ -2,6 +2,8 @@
 title: Decorators
 summary: Functions that wrap functions. `@timer`, `@retry(3)`, `functools.wraps`, and how FastAPI's `@app.get("/")` works under the hood.
 runtime: browser
+requires: [functions/scope, functions/args-kwargs, functions/lambdas]
+demo: decorator
 ---
 
 ## The idea

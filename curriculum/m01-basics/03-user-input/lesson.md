@@ -3,6 +3,7 @@ title: User input
 summary: input() always returns a str. Clean it, cast it, and keep the I/O away from your logic.
 runtime: browser
 originals: [basics__input.py, cs50__print.py]
+requires: [basics/type-casting]
 ---
 
 ## The idea

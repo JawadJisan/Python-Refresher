@@ -3,6 +3,7 @@ title: Unpacking
 summary: Destructuring without braces. `a, b = b, a`, starred `first, *rest`, and `*`/`**` to spread into lists, calls and dicts.
 runtime: browser
 originals: [basics__tuples.py]
+requires: [collections/tuples]
 ---
 
 ## The idea

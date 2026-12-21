@@ -3,6 +3,7 @@ title: Reading & writing text files
 summary: "`with open(...)` and the modes r/w/a/x, always passing `encoding=\"utf-8\"`, reading line by line, and the classic bug in the original message.txt."
 runtime: browser
 originals: [basics__file.py, message.txt]
+requires: [files-time/paths, advanced/context-managers]
 ---
 
 ## The idea
