@@ -15,6 +15,26 @@ export function getConceptMap(): ConceptMapData {
   return cache;
 }
 
+/**
+ * The map without its heavy parts (example code, summaries), for pages that only draw the shape of the course,
+ * like the home page's multiverse hero.
+ */
+export function getConceptOutline(): ConceptMapData {
+  const { modules, concepts } = getConceptMap();
+  return {
+    modules,
+    concepts: concepts.map((c) => ({
+      ...c,
+      summary: "",
+      code: "",
+      files: undefined,
+      packages: [],
+      quiz: null,
+      demo: null,
+    })),
+  };
+}
+
 /** Prerequisites of one lesson, with titles, for the lesson page's "Learn first" row. */
 export function getPrerequisites(lessonId: string): { id: string; title: string; href: string }[] {
   const { concepts } = getConceptMap();

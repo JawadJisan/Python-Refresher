@@ -306,6 +306,29 @@ body {
 .mv-x:hover { background: var(--line); color: var(--ink); }
 .cm-hint { z-index: 2; }
 
+/* home hero: the multiverse behind the headline (stacked above the text on small screens) */
+.mv-hero { position: relative; overflow: hidden; background: #05080f; color: #fff; }
+.mv-hero-stage { position: relative; height: 300px; }
+.mv-hero-copy { position: relative; z-index: 2; padding-block: 2rem 3rem; }
+.mv-hero-eyebrow { color: #ffd43b; }
+.mv-hero-btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; font-size: 1rem; font-weight: 700;
+}
+.mv-hero-btn-ghost { border: 1px solid rgba(255, 255, 255, 0.4); color: #fff; }
+.mv-hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.mv-hero .mv-tip { display: none; }
+@media (min-width: 768px) {
+  .mv-hero { display: flex; align-items: center; min-height: clamp(520px, 76vh, 760px); }
+  .mv-hero-stage { position: absolute; inset: 0; height: auto; }
+  /* Darken the left side so the headline reads over the stars; let clicks through to the planets */
+  .mv-hero::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(5, 8, 15, 0.9) 0%, rgba(5, 8, 15, 0.55) 34%, rgba(5, 8, 15, 0) 58%);
+  }
+  .mv-hero-copy { pointer-events: none; padding-block: 4rem; }
+  .mv-hero-copy a { pointer-events: auto; }
+}
+
 /* guided tour */
 .cm-tour {
   position: absolute; left: max(2vw, 12px); bottom: 14px; z-index: 4; width: min(440px, calc(100% - 24px));

@@ -140,6 +140,7 @@ function Universe(props: SceneProps) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const gl = useThree((s) => s.gl);
   const size = useThree((s) => s.size);
+  const getState = useThree((s) => s.get);
   const controls = useRef<OrbitControlsImpl>(null);
 
   const n = layout.moons.length;
@@ -319,7 +320,7 @@ function Universe(props: SceneProps) {
     latest.current.onReady(api);
     if (process.env.NODE_ENV !== "production") {
       // For checking the scene from the browser console / automated tests
-      (window as unknown as { __mv?: object }).__mv = { api, camera, controls, layout, pos: scene.pos };
+      (window as unknown as { __mv?: object }).__mv = { api, camera, controls, layout, pos: scene.pos, getState };
     }
     // Full view: swoop in from far away on first load
     if (full) apiRef.current.goHome();
@@ -451,7 +452,7 @@ function Universe(props: SceneProps) {
       }
       linkOn[li] = on ? 1 : 0;
       linkStrong[li] = isStrong ? 1 : 0;
-      const bright = on ? (isStrong ? 0.95 : l.cross ? 0.2 : 0.15) : 0.025;
+      const bright = (on ? (isStrong ? 0.95 : l.cross ? 0.2 : 0.15) : 0.025) * (full ? 1 : 0.7);
       const lc = isStrong ? YELLOW : scene.linkColor[li];
       bezier(a, c, b, 0, prev);
       for (let s = 1; s <= SEG; s++) {
